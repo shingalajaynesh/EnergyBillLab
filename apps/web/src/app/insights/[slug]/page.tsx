@@ -14,6 +14,8 @@ import {
   INSIGHT_CATEGORIES,
 } from '@/content/insights';
 import { INSIGHT_VISUAL_CONFIGS } from '@/content/insights/visuals';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
+import { getInsightRateUpdate } from '@/lib/insight-rate-update';
 import { getMaxValidPublicationDate } from '@/lib/insights-validation';
 import { createPageMetadata } from '@/lib/metadata';
 import { createInsightArticleStructuredData, serializeStructuredData } from '@/lib/structured-data';
@@ -202,6 +204,10 @@ export default async function InsightDetailPage(props: InsightPageProps) {
   });
 
   const visualConfig = INSIGHT_VISUAL_CONFIGS[article.slug];
+  const rateUpdate = getInsightRateUpdate(article.costBenchmark, {
+    rateCentsPerKwh: CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh,
+    period: CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod,
+  });
 
   return (
     <>
@@ -238,6 +244,16 @@ export default async function InsightDetailPage(props: InsightPageProps) {
               ) : null}
             </div>
           </header>
+
+          {rateUpdate ? (
+            <aside
+              className={styles.rateUpdateNote}
+              role="note"
+              aria-label="Electricity rate update"
+            >
+              <strong>Rate update:</strong> {rateUpdate.message}
+            </aside>
+          ) : null}
 
           <div className={styles.summaryBox}>
             <div className={styles.summaryHeading}>Direct Answer & Summary</div>

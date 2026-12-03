@@ -21,13 +21,12 @@ describe('August 2026 Summer Thermostat Setting Cooling Cost Benchmark Insight',
     expect(found?.id).toBe('august-2026-summer-thermostat-setting-cooling-cost-benchmark');
   });
 
-  it('3. is included in published insights', () => {
+  it('3. is archived and excluded from published insights', () => {
     const published = getPublishedInsights('2026-08-18T00:00:00.000Z');
     const found = published.find(
       (item) => item.slug === 'august-2026-summer-thermostat-setting-cooling-cost-benchmark',
     );
-    expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found).toBeUndefined();
   });
 
   it('4. activates home-energy-costs category with published articles', () => {

@@ -83,6 +83,12 @@ export interface InsightRecord {
   bodyParagraphs?: string[];
   canonicalTopic: string;
   category: InsightCategory;
+  /**
+   * U.S. residential electricity rate (¢/kWh) the article's cost figures were calculated at,
+   * with its EIA data month. When it differs from the current canonical benchmark, the article
+   * page shows an automatic rate-update note instead of silently presenting older figures.
+   */
+  costBenchmark?: { rateCentsPerKwh: number; period: string };
   featuredImage?: string;
   geography: 'united-states' | (string & {}) | null;
   id: string;

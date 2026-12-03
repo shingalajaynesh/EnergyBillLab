@@ -34,12 +34,12 @@ describe('August 2026 U.S. Census Division Electricity Rate Breakdown Insight', 
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates electricity-rates category with at least 3 published articles', () => {
+  it('4. activates electricity-rates category with at least 2 published articles', () => {
     const electricityRatesInsights = getInsightsByCategory(
       'electricity-rates',
       '2026-08-03T12:00:00.000Z',
     );
-    expect(electricityRatesInsights.length).toBeGreaterThanOrEqual(3);
+    expect(electricityRatesInsights.length).toBeGreaterThanOrEqual(2);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

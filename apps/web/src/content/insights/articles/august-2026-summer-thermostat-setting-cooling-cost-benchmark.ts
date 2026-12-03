@@ -15,7 +15,7 @@ export const august2026SummerThermostatSettingCoolingCostBenchmark: InsightRecor
   metaTitle: 'Summer Thermostat Cost Curve: 72°F vs 75°F vs 78°F AC Bill Benchmark | EnergyBillLab',
   metaDescription:
     'Compare measured AC runtime on similar days and estimate the cost difference using your electricity price.',
-  status: 'published',
+  status: 'archived',
   publishedAt: '2026-08-18',
   updatedAt: '2026-11-17',
   category: 'home-energy-costs',

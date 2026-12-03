@@ -25,18 +25,17 @@ describe('August 2026 Rooftop Solar NEM 3.0 Net Billing Export Value Benchmark I
     );
   });
 
-  it('3. is included in published insights', () => {
+  it('3. is archived and excluded from published insights', () => {
     const published = getPublishedInsights('2026-08-15T00:00:00.000Z');
     const found = published.find(
       (item) => item.slug === 'august-2026-rooftop-solar-nem-3-net-billing-export-value-benchmark',
     );
-    expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found).toBeUndefined();
   });
 
   it('4. activates solar category with published articles', () => {
     const solarInsights = getInsightsByCategory('solar', '2026-08-15T00:00:00.000Z');
-    expect(solarInsights.length).toBeGreaterThanOrEqual(2);
+    expect(solarInsights.length).toBeGreaterThanOrEqual(1);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

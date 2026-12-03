@@ -65,6 +65,27 @@ export default function GuideApplianceUsagePage() {
     },
   ];
 
+  // Small electronics & kitchen devices (consolidated from former single-device guides).
+  // kWh = watts × hours/day × 30 days ÷ 1,000 — one stated assumption per device.
+  const smallDeviceRows = [
+    { name: 'Laptop (office work & browsing)', watts: 30, hoursPerDay: 8, usage: '8 hours/day' },
+    { name: 'Wi-Fi router + modem', watts: 10, hoursPerDay: 24, usage: 'Always on (24 hours/day)' },
+    {
+      name: 'Gaming PC + monitor (while gaming)',
+      watts: 500,
+      hoursPerDay: 4,
+      usage: '4 hours/day of gaming',
+    },
+    { name: '65" OLED TV', watts: 150, hoursPerDay: 4, usage: '4 hours/day' },
+    {
+      name: 'Microwave (outlet input power)',
+      watts: 1200,
+      hoursPerDay: 10 / 60,
+      usage: '10 minutes/day',
+    },
+    { name: 'Air fryer', watts: 1500, hoursPerDay: 20 / 60, usage: '20 minutes/day' },
+  ].map((row) => ({ ...row, kwh: (row.watts * row.hoursPerDay * 30) / 1000 }));
+
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
@@ -167,7 +188,90 @@ export default function GuideApplianceUsagePage() {
       </section>
 
       <section className={styles.section}>
-        <h2>5. Engine-Verified Calculation Example</h2>
+        <h2>5. Electronics & Small Kitchen Appliances Compared</h2>
+        <p>
+          Small devices are where nameplate wattage misleads people most. A microwave or air fryer
+          draws more power than a gaming PC, but runs for minutes instead of hours. An always-on
+          router draws very little, but never stops. The table below puts them side by side using
+          one usage assumption per device and the same {DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH}¢/kWh
+          benchmark ({DEFAULT_ELECTRICITY_BENCHMARK_DISCLOSURE}):
+        </p>
+        <div className={styles.tableWrapper}>
+          <table aria-label="Electronics and Small Kitchen Appliance Electricity Use">
+            <caption>
+              Electronics & Small Kitchen Appliances: Monthly kWh and Cost (30 days)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Device</th>
+                <th scope="col">Typical Draw While On</th>
+                <th scope="col">Usage Assumption</th>
+                <th scope="col">Est. Monthly kWh</th>
+                <th scope="col">Est. Monthly Cost (@ {DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH}¢)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {smallDeviceRows.map((row) => (
+                <tr key={row.name}>
+                  <td>{row.name}</td>
+                  <td>{row.watts.toLocaleString('en-US')} W</td>
+                  <td>{row.usage}</td>
+                  <td>{row.kwh.toFixed(2)} kWh</td>
+                  <td>${(row.kwh * rateDollars).toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>
+            <strong>Charger and power-supply ratings are maximums.</strong> A 65W or 100W laptop
+            charger rarely delivers that much; typical office work draws 15W–45W. The same applies
+            to a gaming PC&apos;s 750W–850W power supply, which runs closer to 300W–600W while
+            gaming and 50W–100W while browsing.
+          </li>
+          <li>
+            <strong>Always-on devices add up.</strong> A 10W router and modem uses about 7.2 kWh a
+            month because it runs 720 hours. A three-node mesh Wi-Fi system can draw two to three
+            times that. A microwave clock (2W–4W) and a smart TV in network standby (0.5W–2W) are
+            small, constant loads of the same kind; see our{' '}
+            <Link href="/guides/what-is-vampire-power-and-how-much-does-it-cost">
+              vampire power guide
+            </Link>
+            .
+          </li>
+          <li>
+            <strong>Microwave input vs. output watts.</strong> A microwave sold as 1,000W usually
+            means cooking output; it draws roughly 1,100W–1,800W from the outlet. Use the input
+            figure (on the label or in the manual) when estimating cost.
+          </li>
+          <li>
+            <strong>Air fryer vs. oven.</strong> An air fryer (1,400W–1,800W) heats a 3–6 quart
+            chamber in 2–3 minutes, so it usually uses less energy than a full-size oven for one or
+            two servings. For multi-rack family meals the oven is often more efficient per serving;
+            compare with our{' '}
+            <Link href="/guides/how-much-does-it-cost-to-run-an-electric-oven">
+              electric oven cost guide
+            </Link>
+            .
+          </li>
+          <li>
+            <strong>Screen size and mode drive TV cost.</strong> LED/LCD TVs typically draw
+            30W–120W; large OLED sets in HDR mode can reach 100W–220W. Lowering brightness or using
+            an energy-saving picture mode is the biggest lever.
+          </li>
+        </ul>
+        <p>
+          To model your own device and hours, use the{' '}
+          <Link href="/tools/appliance-energy-cost-calculator">
+            Appliance Energy Cost Calculator
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>6. Engine-Verified Calculation Example</h2>
         <div className={styles.workedExampleCard}>
           <h3>
             Calculation Case Study: 1,500W Appliance (8 hrs/day at{' '}

@@ -5,6 +5,7 @@ export const august2026HomeBatteryStorageUsableCapacityRoundTripEfficiencyBenchm
     id: 'insight-2026-08-01-august-home-battery-storage-usable-capacity-benchmark',
     slug: 'august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark',
     status: 'published',
+    costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
     title: 'August 2026 Home Battery Storage Usable Capacity & Round-Trip Efficiency Benchmark',
     metaTitle: 'August 2026 Home Battery Storage Usable Capacity & Efficiency Benchmark',
     metaDescription:

@@ -4,6 +4,7 @@ export const may2026HeatPumpWaterHeaterSavingsBenchmark: InsightRecord = {
   id: 'insight-2026-07-30-may-heat-pump-water-heater-savings-benchmark',
   slug: 'may-2026-heat-pump-water-heater-savings-benchmark',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'May 2026 Heat Pump Water Heater Savings Benchmark',
   metaTitle: 'May 2026 Heat Pump Water Heater Savings Benchmark',
   metaDescription:

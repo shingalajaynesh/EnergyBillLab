@@ -9,6 +9,7 @@ export const august2026DuctlessMiniSplitHeatPumpOperatingCostBenchmark: InsightR
   metaDescription:
     'Ductless mini-split operating cost benchmark using May 2026 EIA data. A 12,000 BTU unit at 22 SEER2 costs $24.14/mo to cool vs $49.52/mo for ducted central AC.',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-17',
   updatedAt: '2026-11-17',
   category: 'home-energy-costs',

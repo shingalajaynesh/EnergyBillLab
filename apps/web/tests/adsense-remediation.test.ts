@@ -290,7 +290,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
         (i) => i.slug === 'august-2026-state-residential-electricity-price-spread-benchmark',
       );
       expect(insight).toBeDefined();
-      expect(insight?.status).toBe('published');
+      expect(insight?.status).toBe('archived');
       expect(insight?.reportingPeriod).toBe('May 2026');
       expect(insight?.title).toContain('May 2026 EIA Benchmark');
       expect(insight?.summary).toContain('4.21x nationwide');
@@ -425,14 +425,14 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
   });
 
   describe('7. Sitemap & Robots Index Integrity', () => {
-    it('has exactly 159 unique indexable URLs in sitemap', () => {
+    it('has exactly 148 unique indexable URLs in sitemap', () => {
       const entries = sitemap();
-      expect(entries).toHaveLength(159);
+      expect(entries).toHaveLength(148);
 
       // Verify no duplicates
       const urls = entries.map((e) => e.url);
       const uniqueUrls = new Set(urls);
-      expect(uniqueUrls.size).toBe(159);
+      expect(uniqueUrls.size).toBe(148);
     });
 
     it('excludes directory hubs (/research, /insights/category/*) from sitemap', () => {
@@ -458,7 +458,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
       );
     });
 
-    it('reconciles the exact sitemap universe breakdown (13 core/trust + 1 author + 4 hubs + 51 state pages/map + 16 tools + 50 guides + 1 report + 23 insights = 159 total)', () => {
+    it('reconciles the exact sitemap universe breakdown (13 core/trust + 1 author + 4 hubs + 51 state pages/map + 16 tools + 42 guides + 1 report + 20 insights = 148 total)', () => {
       const entries = sitemap();
       const urls = entries.map((e) => e.url);
 
@@ -511,7 +511,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
           u.startsWith('https://energybilllab.com/guides/') &&
           u !== 'https://energybilllab.com/guides',
       );
-      expect(guideUrls).toHaveLength(50);
+      expect(guideUrls).toHaveLength(42);
 
       const researchUrls = urls.filter((u) => u.startsWith('https://energybilllab.com/research/'));
       expect(researchUrls).toHaveLength(1);
@@ -522,7 +522,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
           u !== 'https://energybilllab.com/insights' &&
           !u.includes('/insights/category/'),
       );
-      expect(insightUrls).toHaveLength(23);
+      expect(insightUrls).toHaveLength(20);
 
       const totalCount =
         coreTrustUrls.length +
@@ -534,15 +534,15 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
         researchUrls.length +
         insightUrls.length;
 
-      expect(totalCount).toBe(159);
-      expect(urls).toHaveLength(159);
+      expect(totalCount).toBe(148);
+      expect(urls).toHaveLength(148);
     });
   });
 
   describe('8. Strengthened Canonical Guides & Deterministic Math', () => {
-    it('confirms all 50 energy guides are registered and valid', () => {
+    it('confirms all 42 energy guides are registered and valid', () => {
       const slugs = Object.keys(energyGuides);
-      expect(slugs).toHaveLength(50);
+      expect(slugs).toHaveLength(42);
     });
 
     it('verifies appliance guides disclose benchmark rate and use canonical constants', () => {

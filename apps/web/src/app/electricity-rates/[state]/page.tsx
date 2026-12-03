@@ -19,15 +19,14 @@ import {
   RateHistoryTable,
   RateSummaryGrid,
   StateDriverGrid,
+  StateRateAnalysisSection,
 } from '@/features/state-rates/components/state-rate-components';
+import { buildStateRateAnalysis } from '@/features/state-rates/state-rate-analysis';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getStatePageData } from '@/lib/server/get-state-page-data';
-import {
-  createDatasetStructuredData,
-  createFaqStructuredData,
-  serializeStructuredData,
-} from '@/lib/structured-data';
+import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
+import { createDatasetStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 import styles from './state-page.module.css';
 
@@ -66,7 +65,10 @@ export default async function StateElectricityRatePage({ params }: Props) {
     notFound();
   }
 
-  const pageData = await getStatePageData(normalizedSlug);
+  const [pageData, ratesSnapshot] = await Promise.all([
+    getStatePageData(normalizedSlug),
+    getStateRatesSnapshot(),
+  ]);
 
   if (!pageData) {
     notFound();
@@ -93,11 +95,18 @@ export default async function StateElectricityRatePage({ params }: Props) {
   ];
 
   const approvedRelatedSlugs = config.relatedStateSlugs.filter((s) => isApprovedStateSlug(s));
-  const rateMethod = `The U.S. Energy Information Administration divides residential electricity revenue by residential electricity sales in ${config.name}. The result is shown in cents per kWh.`;
-  const billDifferences =
-    'Your effective cost per kWh can differ because of your rate plan, delivery charges, taxes, or how fixed fees are spread across your usage.';
-  const updateSchedule =
-    'EIA publishes monthly data. Energy Bill Lab imports and validates new releases. The reporting month shown on this page identifies the data used.';
+  const analysis = buildStateRateAnalysis({
+    stateCode: config.code,
+    stateName: config.name,
+    history: pageData.history,
+    allRates: ratesSnapshot.rates,
+    relatedStateCodes: approvedRelatedSlugs
+      .map((s) => PUBLISHED_STATES[s]?.code)
+      .filter((code): code is string => Boolean(code)),
+  });
+
+  const monthlyRateNote =
+    'This is a monthly reporting rate snapshot rather than a single calendar-year average. Your own bill also includes fixed customer charges, delivery tariffs, and taxes that vary by utility.';
 
   return (
     <PageContainer>
@@ -119,33 +128,20 @@ export default async function StateElectricityRatePage({ params }: Props) {
             </div>
           ) : null}
 
-          {/* EIA Query Relevance Section */}
-          <section className={styles.sectionCard} aria-labelledby="eia-query-relevance-heading">
-            <h2 id="eia-query-relevance-heading" className={styles.sectionTitle}>
-              {config.name} Residential Electricity Price from EIA Data
+          <StateRateAnalysisSection stateName={config.name} analysis={analysis} />
+
+          {/* About This Rate */}
+          <section className={styles.sectionCard} aria-labelledby="about-rate-heading">
+            <h2 id="about-rate-heading" className={styles.sectionTitle}>
+              About the {config.name} Rate Shown
             </h2>
-            <p className={styles.sectionIntro}>
-              The residential electricity rate displayed for {config.name} is compiled directly from
-              the U.S. Energy Information Administration (EIA) Form EIA-861M Monthly Retail Sales
-              dataset:
-            </p>
             <ul className={styles.factorsList}>
               <li>
-                <strong>Reporting Period:</strong> The latest verified figure reflects{' '}
-                {pageData.latestSourceMonthFormatted} monthly retail utility sales.
+                <strong>Reporting Period:</strong> {pageData.latestSourceMonthFormatted} (U.S. EIA
+                Form EIA-861M, residential revenue divided by residential kWh sales).
               </li>
               <li>
-                <strong>Unit of Measurement:</strong> All rates are expressed in cents per
-                kilowatt-hour (¢/kWh), representing total residential revenue divided by total kWh
-                sales.
-              </li>
-              <li>
-                <strong>Monthly Rate vs. Annual Average:</strong> The figure displayed is a monthly
-                reporting rate snapshot rather than a single calendar-year average.
-              </li>
-              <li>
-                <strong>Historical Monthly Rates:</strong> Historical monthly values from prior
-                reporting periods are displayed in the rate history table below.
+                <strong>Monthly Rate vs. Annual Average:</strong> {monthlyRateNote}
               </li>
             </ul>
           </section>
@@ -161,116 +157,11 @@ export default async function StateElectricityRatePage({ params }: Props) {
       {/* State Market Drivers Grid */}
       <StateDriverGrid config={config} />
 
-      {/* Educational & Rate Guide Contextual Section */}
-      <section className={styles.sectionCard} aria-labelledby="rate-guides-heading">
-        <h2 id="rate-guides-heading" className={styles.sectionTitle}>
-          Understand & Lower Your {config.name} Electricity Bill
-        </h2>
-        <p className={styles.sectionIntro}>
-          Compare {config.name}&apos;s average residential electricity rate against national
-          benchmarks, calculate your true effective cost per kWh, and analyze statement charges:
-        </p>
-        <ul className={styles.factorsList}>
-          <li>
-            <Link
-              href="/research/us-residential-electricity-rate-report"
-              style={{ fontWeight: 600, color: '#1677ff' }}
-            >
-              U.S. National Electricity-Rate Benchmark Report
-            </Link>
-            : Compare {config.name}&apos;s rate ranking and price movements against all 50 U.S.
-            states.
-          </li>
-          <li>
-            <Link
-              href="/guides/how-to-calculate-electricity-cost-per-kwh-from-your-bill"
-              style={{ fontWeight: 600, color: '#1677ff' }}
-            >
-              How to Calculate Your Effective Cost per kWh
-            </Link>
-            : Step-by-step formula for calculating your true all-in electricity rate from monthly
-            statement dollars.
-          </li>
-          <li>
-            <Link
-              href="/guides/how-to-read-an-electric-bill-line-by-line"
-              style={{ fontWeight: 600, color: '#1677ff' }}
-            >
-              How to Read Your Electric Bill Line by Line
-            </Link>
-            : Understand supply charges, delivery tariffs, customer fees, and seasonal riders.
-          </li>
-        </ul>
-      </section>
-
-      {/* Why Bills Differ Section */}
-      <section className={styles.sectionCard} aria-labelledby="bill-variance-heading">
-        <h2 id="bill-variance-heading" className={styles.sectionTitle}>
-          Why Your Individual Electric Bill May Differ
-        </h2>
-        <p className={styles.sectionIntro}>
-          Statewide average rates compiled by the U.S. EIA reflect overall residential revenue
-          divided by total sales. Your actual monthly electricity bill in {config.name} will vary
-          based on:
-        </p>
-        <ul className={styles.factorsList}>
-          <li>
-            <strong>Fixed Monthly Customer Charges:</strong> Basic meter account service fees
-            assessed regardless of kWh consumption.
-          </li>
-          <li>
-            <strong>Delivery & Distribution Tariffs:</strong> Regulated transmission charges set by
-            state utility commissions.
-          </li>
-          <li>
-            <strong>Time-of-Use (TOU) Pricing:</strong> Higher peak-period demand rates during hot
-            afternoon or winter evening hours.
-          </li>
-          <li>
-            <strong>Local Taxes & Clean Energy Riders:</strong> Municipal taxes and clean energy
-            fund surcharges.
-          </li>
-        </ul>
-      </section>
-
-      {/* Frequently Asked Questions Section */}
-      <section className={styles.sectionCard} aria-labelledby="state-faq-heading">
-        <h2 id="state-faq-heading" className={styles.sectionTitle}>
-          Frequently Asked Questions About {config.name} Electricity Rates
-        </h2>
-        <div className={styles.factorsList}>
-          <div style={{ marginBottom: 16 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f1f1f', marginBottom: 4 }}>
-              How is the {config.name} average residential electricity rate calculated?
-            </h3>
-            <p style={{ fontSize: 14, color: '#595959', margin: 0, lineHeight: 1.6 }}>
-              {rateMethod}
-            </p>
-          </div>
-          <div style={{ marginBottom: 16 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f1f1f', marginBottom: 4 }}>
-              Why is my electric bill in {config.name} higher than the state average?
-            </h3>
-            <p style={{ fontSize: 14, color: '#595959', margin: 0, lineHeight: 1.6 }}>
-              {billDifferences}
-            </p>
-          </div>
-          <div style={{ marginBottom: 16 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f1f1f', marginBottom: 4 }}>
-              How often are {config.name} electricity rate datasets updated?
-            </h3>
-            <p style={{ fontSize: 14, color: '#595959', margin: 0, lineHeight: 1.6 }}>
-              {updateSchedule}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Calculator CTA Box */}
       <CalculatorCtaBox stateName={config.name} />
 
       {/* Compare Other Approved States */}
-      {approvedRelatedSlugs.length > 0 ? (
+      {approvedRelatedSlugs.length > 0 && analysis.neighbors.length === 0 ? (
         <section className={styles.sectionCard} aria-labelledby="related-states-heading">
           <h2 id="related-states-heading" className={styles.sectionTitle}>
             Compare Electricity Rates in Neighboring & Related States
@@ -339,27 +230,6 @@ export default async function StateElectricityRatePage({ params }: Props) {
                   ? pageData.provenance.sourcePeriod
                   : '2024/2026',
             }),
-          ),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(
-            createFaqStructuredData([
-              {
-                question: `How is the ${config.name} average residential electricity rate calculated?`,
-                answer: rateMethod,
-              },
-              {
-                question: `Why is my electric bill in ${config.name} higher than the state average?`,
-                answer: billDifferences,
-              },
-              {
-                question: `How often are ${config.name} electricity rate datasets updated?`,
-                answer: updateSchedule,
-              },
-            ]),
           ),
         }}
       />

@@ -223,3 +223,14 @@
 .dataTable tbody tr:hover td {
   background-color: #f8fafc;
 }
+
+.rateUpdateNote {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #78350f;
+}

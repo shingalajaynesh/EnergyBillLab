@@ -10,6 +10,7 @@ export const august2026InductionVsElectricVsGasCooktopEnergyCostBenchmark: Insig
   metaDescription:
     'Cooktop operating cost benchmark using May 2026 EIA data. Induction is 85% efficient ($94.23/yr) vs radiant electric ($108.43/yr) and natural gas ($62.56/yr).',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-15',
   updatedAt: '2026-11-17',
   category: 'appliances',

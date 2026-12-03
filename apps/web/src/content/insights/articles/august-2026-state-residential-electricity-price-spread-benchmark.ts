@@ -26,7 +26,7 @@ export const MAY_2026_SPREAD_EXAMPLES = [
 export const august2026StateResidentialElectricityPriceSpreadBenchmark: InsightRecord = {
   id: 'insight-2026-08-01-august-state-electricity-price-spread-benchmark',
   slug: 'august-2026-state-residential-electricity-price-spread-benchmark',
-  status: 'published',
+  status: 'archived',
   title: 'State Electricity Price Differences (May 2026 EIA Benchmark)',
   metaTitle: 'U.S. State Electricity Price Spread & Cost Disparity Report (EIA Benchmark)',
   metaDescription:

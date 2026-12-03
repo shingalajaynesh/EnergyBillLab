@@ -8,7 +8,7 @@ export const SOLAR_CREDIT_EXAMPLES = [
 export const august2026RooftopSolarNem3NetBillingExportValueBenchmark: InsightRecord = {
   id: 'insight-2026-08-14-august-rooftop-solar-nem-3-net-billing-export-value-benchmark',
   slug: 'august-2026-rooftop-solar-nem-3-net-billing-export-value-benchmark',
-  status: 'published',
+  status: 'archived',
   title: 'August 2026 Rooftop Solar NEM 3.0 Net Billing Export Value Benchmark',
   metaTitle: 'August 2026 Rooftop Solar NEM 3.0 Net Billing Value Benchmark',
   metaDescription:

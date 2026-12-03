@@ -34,6 +34,63 @@ const nextConfig: NextConfig = {
         destination: '/natural-gas-rates',
         permanent: true,
       },
+      // Archived overlapping Insights (December 2026 AdSense content remediation)
+      {
+        source: '/insights/august-2026-state-residential-electricity-price-spread-benchmark',
+        destination: '/research/us-residential-electricity-rate-report',
+        permanent: true,
+      },
+      {
+        source: '/insights/august-2026-summer-thermostat-setting-cooling-cost-benchmark',
+        destination: '/guides/should-you-turn-off-the-air-conditioner-when-away',
+        permanent: true,
+      },
+      {
+        source: '/insights/august-2026-rooftop-solar-nem-3-net-billing-export-value-benchmark',
+        destination: '/guides/how-net-metering-affects-your-electric-bill',
+        permanent: true,
+      },
+      // Consolidated thin/overlapping guides (December 2026 AdSense content remediation)
+      {
+        source: '/guides/how-much-electricity-does-a-laptop-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-a-wifi-router-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-a-gaming-pc-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-a-television-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-a-microwave-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-an-air-fryer-use',
+        destination: '/guides/how-much-electricity-do-household-appliances-use',
+        permanent: true,
+      },
+      {
+        source: '/guides/peak-vs-off-peak-electricity-hours-explained',
+        destination: '/guides/what-is-a-time-of-use-electricity-rate',
+        permanent: true,
+      },
+      {
+        source: '/guides/how-much-electricity-does-a-portable-air-conditioner-use',
+        destination: '/guides/how-much-electricity-does-a-window-air-conditioner-use',
+        permanent: true,
+      },
       // Consolidated Appliance Insights (HTTP 308 Permanent Redirects to Canonical Guides via permanent: true)
       {
         source: '/insights/august-2026-electric-clothes-dryer-kwh-operating-cost-benchmark',

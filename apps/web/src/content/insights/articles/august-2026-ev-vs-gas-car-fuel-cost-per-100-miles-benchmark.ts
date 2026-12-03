@@ -29,6 +29,7 @@ export const august2026EvVsGasCarFuelCostPer100MilesBenchmark: InsightRecord = {
   metaDescription:
     'Compare home charging, mixed charging, and gasoline for the same 100 miles. Calculate the electricity price at which the EV and gas car cost the same to fuel.',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-26',
   updatedAt: '2026-11-17',
   category: 'home-energy-costs',

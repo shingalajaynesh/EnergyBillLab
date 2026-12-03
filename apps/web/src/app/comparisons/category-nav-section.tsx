@@ -95,11 +95,6 @@ const CATEGORY_DATA: CategoryData[] = [
         route: '/guides/how-much-electricity-does-a-window-air-conditioner-use',
       },
       {
-        title: 'Portable Air Conditioner Efficiency & Energy Guide',
-        description: 'Single-hose vs dual-hose exhaust heat re-entry and compressor duty cycle.',
-        route: '/guides/how-much-electricity-does-a-portable-air-conditioner-use',
-      },
-      {
         title: 'Ductless Mini-Split Power Draw & Cost Guide',
         description: 'Multi-zone inverter compressor control and zero-duct-loss savings.',
         route: '/guides/how-much-electricity-does-a-ductless-mini-split-use',
@@ -125,10 +120,10 @@ const CATEGORY_DATA: CategoryData[] = [
     },
     guides: [
       {
-        title: 'Air Fryer Electricity Usage & Cost Guide',
+        title: 'Small Appliances & Electronics Compared',
         description:
-          'Comparing 1,500W rapid convection cooking to 3,500W electric oven preheating.',
-        route: '/guides/how-much-electricity-does-an-air-fryer-use',
+          'Air fryer, microwave, laptop, gaming PC, TV, and router kWh side by side at one rate.',
+        route: '/guides/how-much-electricity-do-household-appliances-use',
       },
       {
         title: 'Electric Oven Power & Baking Cost Guide',
@@ -136,19 +131,9 @@ const CATEGORY_DATA: CategoryData[] = [
         route: '/guides/how-much-does-it-cost-to-run-an-electric-oven',
       },
       {
-        title: 'Microwave Power Draw & Cooking Cost Guide',
-        description: 'Magnetron power draw, cooking time efficiency, and standby standby power.',
-        route: '/guides/how-much-electricity-does-a-microwave-use',
-      },
-      {
         title: 'Dishwasher kWh Consumption Guide',
         description: 'Internal water heater element draw, dry cycle heater, and wash cycle kWh.',
         route: '/guides/how-much-electricity-does-a-dishwasher-use',
-      },
-      {
-        title: 'Desktop Gaming PC Wattage & Electricity Cost Guide',
-        description: 'Evaluating multi-hundred-watt GPU/CPU gaming rigs against efficient laptops.',
-        route: '/guides/how-much-electricity-does-a-gaming-pc-use',
       },
     ],
   },
@@ -175,11 +160,6 @@ const CATEGORY_DATA: CategoryData[] = [
         title: 'Time-of-Use Electricity Rate Guide for EV Owners',
         description: 'Overnight off-peak charging windows, automated timers, and rate savings.',
         route: '/guides/what-is-a-time-of-use-electricity-rate',
-      },
-      {
-        title: 'Peak vs Off-Peak Electricity Hours Explained',
-        description: 'Understanding utility rate schedules, demand windows, and load shifting.',
-        route: '/guides/peak-vs-off-peak-electricity-hours-explained',
       },
       {
         title: 'How to Calculate Electricity Cost Per kWh From Your Bill',

@@ -15,6 +15,7 @@ import {
 
 import type { PublishedStateConfig } from '@/config/published-states';
 import type { StatePageViewModel } from '@/lib/server/get-state-page-data';
+import { monthLabel, type StateRateAnalysis } from '@/features/state-rates/state-rate-analysis';
 
 import styles from './state-rate-components.module.css';
 
@@ -381,6 +382,75 @@ export function CalculatorCtaBox({ stateName }: { stateName: string }) {
           Air Conditioner Calculator
         </Link>
       </div>
+    </section>
+  );
+}
+
+/* 9. Data-Derived State Rate Analysis */
+export function StateRateAnalysisSection({
+  stateName,
+  analysis,
+}: {
+  stateName: string;
+  analysis: StateRateAnalysis;
+}) {
+  if (analysis.findings.length === 0) return null;
+
+  return (
+    <section className={styles.sectionCard} aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading" className={styles.sectionTitle}>
+        What the {stateName} Rate Data Shows
+      </h2>
+      <p className={styles.sectionIntro}>
+        Findings calculated from official U.S. EIA monthly residential rates for {stateName}. Each
+        figure is computed directly from the reported data on this page.
+      </p>
+      <ul className={styles.findingsList}>
+        {analysis.findings.map((finding) => (
+          <li key={finding}>{finding}</li>
+        ))}
+      </ul>
+
+      {analysis.neighbors.length > 0 && analysis.neighborPeriod ? (
+        <div className={styles.tableScrollContainer}>
+          <table className={styles.dataTable}>
+            <caption>
+              {stateName} compared with related states, {monthLabel(analysis.neighborPeriod)}{' '}
+              (energy charge difference at 1,000 kWh per month)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">State</th>
+                <th scope="col">Average Rate (¢/kWh)</th>
+                <th scope="col">Difference vs. {stateName}</th>
+                <th scope="col">Monthly Difference at 1,000 kWh</th>
+              </tr>
+            </thead>
+            <tbody>
+              {analysis.neighbors.map((n) => (
+                <tr key={n.code}>
+                  <td style={{ fontWeight: 600 }}>
+                    <Link href={`/electricity-rates/${n.slug}`}>{n.name}</Link>
+                  </td>
+                  <td>{n.priceCentsPerKwh.toFixed(2)} ¢/kWh</td>
+                  <td>
+                    {n.differenceCents > 0 ? '+' : ''}
+                    {n.differenceCents.toFixed(2)} ¢
+                  </td>
+                  <td>
+                    {n.monthlyDifferenceAt1000KwhUsd > 0
+                      ? '+'
+                      : n.monthlyDifferenceAt1000KwhUsd < 0
+                        ? '−'
+                        : ''}
+                    ${Math.abs(n.monthlyDifferenceAt1000KwhUsd).toFixed(2)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
     </section>
   );
 }

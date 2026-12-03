@@ -21,7 +21,6 @@ import { getFooterGroups, publicRoutes, sitemapRoutes } from '@/lib/routes';
 const BATCH_5_SLUGS = [
   'how-to-read-an-electric-bill-line-by-line',
   'what-is-a-time-of-use-electricity-rate',
-  'peak-vs-off-peak-electricity-hours-explained',
   'fixed-vs-variable-electricity-rates',
   'what-is-a-demand-charge-on-an-electric-bill',
   'estimated-vs-actual-meter-reading',
@@ -31,23 +30,23 @@ const BATCH_5_SLUGS = [
   'how-net-metering-affects-your-electric-bill',
 ];
 
-describe('Fifty Energy Guides Architecture & Integrity', () => {
-  it('defines aggregate 50 guide definitions (10 Batch 1 + 10 Batch 2 + 10 Batch 3 + 10 Batch 4 + 10 Batch 5) with 0 duplicate slugs', () => {
-    expect(guideSlugs).toHaveLength(50);
-    expect(new Set(guideSlugs).size).toBe(50);
-    expect(GUIDE_ROUTES).toHaveLength(50);
+describe('Energy Guides Architecture & Integrity', () => {
+  it('defines 42 guide definitions (50 published, 8 consolidated Dec 2026) with 0 duplicate slugs', () => {
+    expect(guideSlugs).toHaveLength(42);
+    expect(new Set(guideSlugs).size).toBe(42);
+    expect(GUIDE_ROUTES).toHaveLength(42);
 
     BATCH_5_SLUGS.forEach((slug) => {
       expect(guideSlugs).toContain(slug);
     });
   });
 
-  it('registers all fifty guide routes in publicRoutes and sitemapRoutes', () => {
+  it('registers all guide routes in publicRoutes and sitemapRoutes', () => {
     const publicHrefs = publicRoutes.map((r) => r.href);
     const sitemapHrefs = sitemapRoutes.map((r) => r.href);
 
-    expect(guideSlugs).toHaveLength(50);
-    expect(new Set(guideSlugs).size).toBe(50);
+    expect(guideSlugs).toHaveLength(42);
+    expect(new Set(guideSlugs).size).toBe(42);
 
     guideSlugs.forEach((slug) => {
       const guideHref = `/guides/${slug}` as const;
@@ -59,7 +58,7 @@ describe('Fifty Energy Guides Architecture & Integrity', () => {
     });
   });
 
-  it('marks all fifty guide routes as ad-eligible and rejects unknown guide routes', () => {
+  it('marks all guide routes as ad-eligible and rejects unknown guide routes', () => {
     guideSlugs.forEach((slug) => {
       const guideHref = `/guides/${slug}`;
       expect(isAdEligibleRoute(guideHref)).toBe(true);
@@ -163,7 +162,6 @@ describe('Fifty Energy Guides Architecture & Integrity', () => {
       'src/app/guides/how-much-electricity-does-a-washing-machine-use/page.tsx',
       'src/app/guides/how-much-does-it-cost-to-run-an-electric-oven/page.tsx',
       'src/app/guides/how-much-electricity-does-a-ceiling-fan-use/page.tsx',
-      'src/app/guides/how-much-electricity-does-a-gaming-pc-use/page.tsx',
     ];
 
     const webPackageRoot = process.cwd();

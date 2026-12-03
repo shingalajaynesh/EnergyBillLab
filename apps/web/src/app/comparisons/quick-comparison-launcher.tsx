@@ -67,11 +67,11 @@ const CATEGORY_CONFIGS: CategoryConfig[] = [
     options: [
       {
         label: 'Air Fryer vs Electric Oven',
-        route: '/guides/how-much-electricity-does-an-air-fryer-use',
+        route: '/guides/how-much-electricity-do-household-appliances-use',
       },
       {
         label: 'Laptop vs Gaming PC',
-        route: '/guides/how-much-electricity-does-a-gaming-pc-use',
+        route: '/guides/how-much-electricity-do-household-appliances-use',
       },
       {
         label: 'Dishwasher Electricity Usage',
@@ -94,10 +94,6 @@ const CATEGORY_CONFIGS: CategoryConfig[] = [
       {
         label: 'Time-of-Use Rate Pricing',
         route: '/guides/what-is-a-time-of-use-electricity-rate',
-      },
-      {
-        label: 'Peak vs Off-Peak Hours',
-        route: '/guides/peak-vs-off-peak-electricity-hours-explained',
       },
       {
         label: 'Supply vs Delivery Charges',

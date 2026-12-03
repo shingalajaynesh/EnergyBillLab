@@ -116,6 +116,59 @@ export default function GuideTimeOfUseRatePage() {
       </section>
 
       <section className={styles.section}>
+        <h2>Real Utility Peak & Off-Peak Hour Examples</h2>
+        <p>
+          Peak windows are set by each utility and often change by season and weekday. Three
+          published residential schedules show how much they differ:
+        </p>
+        <div className={styles.tableWrapper}>
+          <table
+            aria-label="Audited utility peak vs off-peak time windows and rate schedules"
+            className={styles.dataTable}
+          >
+            <caption>Audited Residential Utility Tariff Schedules</caption>
+            <thead>
+              <tr>
+                <th scope="col">Utility Name & Tariff Schedule</th>
+                <th scope="col">Status</th>
+                <th scope="col">Peak Hours Window</th>
+                <th scope="col">Off-Peak Window</th>
+                <th scope="col">Official Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Southern California Edison (SCE) — TOU-D-PRIME</td>
+                <td>Current Active Plan</td>
+                <td>4:00 PM – 9:00 PM (Summer Weekday On-Peak / Seasonal Mid-Peak)</td>
+                <td>Off-Peak & Super Off-Peak Hours (Varies by Season & Day)</td>
+                <td>sce.com/tou</td>
+              </tr>
+              <tr>
+                <td>Arizona Public Service (APS) — TOU 4pm–7pm Weekdays</td>
+                <td>Current Active Plan</td>
+                <td>4:00 PM – 7:00 PM Weekdays</td>
+                <td>7:00 PM – 4:00 PM Weekdays + All Weekend / Holidays</td>
+                <td>aps.com/tou</td>
+              </tr>
+              <tr>
+                <td>Xcel Energy Minnesota — Residential Time of Day</td>
+                <td>Current Active Plan</td>
+                <td>9:00 AM – 9:00 PM Weekdays</td>
+                <td>9:00 PM – 9:00 AM Weekdays + All Weekend / Holidays</td>
+                <td>xcelenergy.com/mn</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.tableFootnote}>
+          * Note: Utility-specific examples were checked against cited official rate pages. Policies
+          and tariffs can change, and customers must confirm their current utility tariff directly
+          with their electric provider.
+        </p>
+      </section>
+
+      <section className={styles.section}>
         <h2>Assumptions & Load Shifting Limitations</h2>
         <p>
           Enrolling in a TOU rate plan does not automatically reduce your electric bill. If your
@@ -125,11 +178,7 @@ export default function GuideTimeOfUseRatePage() {
         <p>
           Analyze your usage under TOU plans with our{' '}
           <Link href="/electricity-bill-analyzer">Electricity Bill Analyzer</Link> or learn more
-          about peak hours in our{' '}
-          <Link href="/guides/peak-vs-off-peak-electricity-hours-explained">
-            Peak vs. Off-Peak Hours Guide
-          </Link>{' '}
-          or EV charging costs in our{' '}
+          about EV charging costs in our{' '}
           <Link href="/guides/how-much-does-it-cost-to-charge-an-ev-at-home">
             EV Home Charging Guide
           </Link>

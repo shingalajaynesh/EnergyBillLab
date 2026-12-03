@@ -68,9 +68,9 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   // Test 2: Published registry renders public articles
   it('2. production registry contains the published launch Insights plus daily updates', () => {
     expect(insightsRegistry).toHaveLength(36);
-    expect(insightsRegistry.filter((r) => r.status === 'published')).toHaveLength(24);
-    expect(insightsRegistry.filter((r) => r.status === 'archived')).toHaveLength(12);
-    expect(getPublishedInsights()).toHaveLength(23);
+    expect(insightsRegistry.filter((r) => r.status === 'published')).toHaveLength(21);
+    expect(insightsRegistry.filter((r) => r.status === 'archived')).toHaveLength(15);
+    expect(getPublishedInsights()).toHaveLength(20);
   });
 
   // Test 2b: getPublishedInsights returns articles in descending order by publishedAt (latest first)
@@ -317,7 +317,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   // Test 26: Published sitemap inventory includes hub and article URLs
   it('26. sitemap inventory includes /insights and the published article URLs', () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(159);
+    expect(entries).toHaveLength(148);
     expect(entries.some((e) => e.url.endsWith('/insights'))).toBe(true);
     expect(
       entries.some((e) =>
@@ -384,7 +384,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
           '/insights/august-2026-state-residential-electricity-price-spread-benchmark',
         ),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith(
@@ -469,12 +469,12 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
     expect(urls).not.toContain('https://energybilllab.com/insights/category/electricity-rates');
     expect(urls).not.toContain('https://energybilllab.com/insights/category/appliances');
     expect(urls).not.toContain('https://energybilllab.com/insights/category/natural-gas');
-    expect(getInsightsByCategory('home-energy-costs')).toHaveLength(7);
-    expect(getInsightsByCategory('electricity-rates')).toHaveLength(3);
+    expect(getInsightsByCategory('home-energy-costs')).toHaveLength(6);
+    expect(getInsightsByCategory('electricity-rates')).toHaveLength(2);
     expect(getInsightsByCategory('appliances')).toHaveLength(7);
     expect(getInsightsByCategory('natural-gas')).toHaveLength(3);
     expect(getInsightsByCategory('energy-markets')).toHaveLength(0);
-    expect(getInsightsByCategory('solar')).toHaveLength(2);
+    expect(getInsightsByCategory('solar')).toHaveLength(1);
     expect(getInsightsByCategory('battery-storage')).toHaveLength(1);
   });
 
@@ -516,7 +516,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   // Test 29: Thin category pages are not indexable
   it('29. thin category queries stay below category indexing threshold', () => {
     const catArticles = getInsightsByCategory('solar');
-    expect(catArticles).toHaveLength(2);
+    expect(catArticles).toHaveLength(1);
     expect(catArticles.length >= INSIGHTS_PUBLICATION_THRESHOLD).toBe(false);
   });
 
@@ -753,7 +753,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       'august-2026-state-residential-electricity-price-spread-benchmark',
     );
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived');
     expect(article?.category).toBe('electricity-rates');
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -848,7 +848,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   });
 
   // Test 35: Existing guides, state pages, calculators and research routes remain intact
-  it('35. maintains exact baseline count of 10 calculators, 50 state pages, and 50 guides', () => {
+  it('35. maintains exact baseline count of 10 calculators, 50 state pages, and 42 guides', () => {
     const paths = publicRoutes.map((r) => r.href);
     const calculators = paths.filter(
       (path) => path === '/electricity-bill-analyzer' || path.startsWith('/tools/'),
@@ -861,7 +861,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
     expect(statePages).toHaveLength(50);
 
     const guides = paths.filter((path) => path.startsWith('/guides/') && path !== '/guides');
-    expect(guides).toHaveLength(50);
+    expect(guides).toHaveLength(42);
   });
 
   // Test 36: Human-readable publication date presentation

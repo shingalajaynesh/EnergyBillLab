@@ -500,3 +500,17 @@
   border-color: var(--ebl-primary, #176b5b);
   background: var(--ebl-surface-muted, #f6f8f7);
 }
+
+.findingsList {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.findingsList li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ebl-text-muted, #475467);
+}

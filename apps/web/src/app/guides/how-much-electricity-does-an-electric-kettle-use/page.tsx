@@ -189,8 +189,8 @@ export default function GuideElectricKettleElectricityPage() {
           Electric kettles submerge their resistance heating element directly inside the water,
           generally transferring more input energy directly to the liquid than electric stovetop
           coil burners or microwave ovens. As detailed in our{' '}
-          <Link href="/guides/how-much-electricity-does-a-microwave-use">
-            Microwave Electricity Usage Guide
+          <Link href="/guides/how-much-electricity-do-household-appliances-use">
+            household appliance electricity guide
           </Link>
           , an electric kettle is typically faster and more energy-efficient for boiling water than
           a microwave or electric stove, though exact energy transfer results vary by appliance

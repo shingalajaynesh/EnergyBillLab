@@ -9,6 +9,7 @@ export const august2026HeatPumpAuxiliaryHeatStripCostBenchmark: InsightRecord = 
   metaDescription:
     'Heat pump auxiliary electric heat strip benchmark using May 2026 EIA data. A 10 kW heat strip draws 10 kWh/hr ($1.84/hr at 18.44¢/kWh), costing 3.2x more than compressor heating. Learn how outdoor thermostat lockout settings save $150–$320/winter.',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-22',
   updatedAt: '2026-11-17',
   category: 'home-energy-costs',

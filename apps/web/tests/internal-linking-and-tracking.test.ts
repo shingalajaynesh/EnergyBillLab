@@ -90,7 +90,7 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
 
   // Test 3: Every mapped guide links to its intended calculator
   it('3. Every mapped guide links to its intended primary calculator', () => {
-    expect(guideSlugs.length).toBe(50);
+    expect(guideSlugs.length).toBe(42);
     guideSlugs.forEach((slug) => {
       const guide = energyGuides[slug];
       expect(guide).toBeDefined();
@@ -102,7 +102,7 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
   // Test 4: No internal-link target is missing from canonical route registries
   it('4. No internal-link target in publicRoutes is missing from sitemap or registry', () => {
     const validHrefs = new Set(publicRoutes.map((r) => r.href));
-    expect(validHrefs.size).toBe(138);
+    expect(validHrefs.size).toBe(130);
 
     APPROVED_STATE_SLUGS.forEach((slug) => {
       expect(validHrefs.has(`/electricity-rates/${slug}`)).toBe(true);
@@ -213,10 +213,10 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
   // Test 11: Sitemap includes Insights launch batch and daily updates while excluding archived and noindexed URLs
   it('11. Sitemap includes Insights launch batch and daily updates', () => {
     const sitemapEntries = sitemap();
-    expect(sitemapEntries).toHaveLength(159);
+    expect(sitemapEntries).toHaveLength(148);
 
     const urls = sitemapEntries.map((e) => e.url);
-    expect(new Set(urls).size).toBe(159);
+    expect(new Set(urls).size).toBe(148);
     expect(urls).toContain('https://energybilllab.com/insights');
     expect(urls).not.toContain(
       'https://energybilllab.com/insights/may-2026-ev-home-charging-cost-benchmark',

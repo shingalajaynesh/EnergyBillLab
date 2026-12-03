@@ -4,6 +4,7 @@ export const may2026ResidentialNaturalGasPriceOffSeasonBillImpact: InsightRecord
   id: 'insight-2026-08-01-may-residential-natural-gas-off-season-bill-impact',
   slug: 'may-2026-residential-natural-gas-price-off-season-bill-impact',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'May 2026 U.S. Residential Natural Gas Price & Off-Season Bill Impact',
   metaTitle: 'May 2026 U.S. Residential Natural Gas Price & Off-Season Bill Impact',
   metaDescription:

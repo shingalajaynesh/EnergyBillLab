@@ -9,6 +9,7 @@ export const august2026HotTubElectricityConsumptionOperatingCostBenchmark: Insig
   metaDescription:
     'Hot tub electricity benchmark using May 2026 EIA data. A standard 350-gal hot tub uses 268 kWh/mo in summer ($49.36/mo) and surges to 570 kWh/mo in winter ($105.11/mo). Compare 120V vs 240V, standby loss, and cover savings.',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-23',
   updatedAt: '2026-11-17',
   category: 'appliances',

@@ -64,7 +64,7 @@ const ALL_FEATURED_CARDS: ComparisonCardItem[] = [
     title: 'Air Fryer vs Electric Oven Energy Use',
     description: 'Compare rapid convection cooking against large-cavity thermal preheating power.',
     factors: ['Wattage (1,500W vs 3,500W)', 'Preheat & cycle duration', 'Thermal cavity size'],
-    href: '/guides/how-much-electricity-does-an-air-fryer-use',
+    href: '/guides/how-much-electricity-do-household-appliances-use',
     ctaText: 'Compare Cooking Energy',
   },
   {
@@ -75,7 +75,7 @@ const ALL_FEATURED_CARDS: ComparisonCardItem[] = [
     title: 'Laptop Computer vs Gaming PC Power Draw',
     description: 'Evaluate low-voltage mobile processors against multi-hundred-watt desktop GPUs.',
     factors: ['Idle & peak wattage', 'Power supply efficiency', 'Annual electricity cost'],
-    href: '/guides/how-much-electricity-does-a-gaming-pc-use',
+    href: '/guides/how-much-electricity-do-household-appliances-use',
     ctaText: 'Compare Computing Power',
   },
   {

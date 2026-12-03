@@ -23,6 +23,7 @@ export const august2026ElectricTanklessVsStorageVsHeatPumpWaterHeaterCostBenchma
     metaDescription:
       'Use estimated annual kWh and installed quotes to compare three electric water heater options. See how to calculate a five-year break-even price.',
     status: 'published',
+    costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
     publishedAt: '2026-08-27',
     updatedAt: '2026-11-17',
     category: 'appliances',

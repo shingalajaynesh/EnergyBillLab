@@ -4,6 +4,7 @@ export const may2026RooftopSolarGenerationRetailSavingsBenchmark: InsightRecord 
   id: 'insight-2026-07-31-may-rooftop-solar-generation-retail-savings-benchmark',
   slug: 'may-2026-rooftop-solar-generation-retail-savings-benchmark',
   status: 'published',
+  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'May 2026 U.S. Small-Scale Solar Generation Benchmark & Household Bill Impact',
   metaTitle: 'May 2026 U.S. Small-Scale Solar Generation Benchmark & Household Savings',
   metaDescription:
