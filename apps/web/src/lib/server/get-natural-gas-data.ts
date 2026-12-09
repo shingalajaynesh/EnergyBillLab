@@ -9,8 +9,10 @@ import {
 } from '@energy-bill-lab/database';
 
 import {
+  BUNDLED_NATURAL_GAS_STATE_RATES_2026_09,
   CANONICAL_NATURAL_GAS_SNAPSHOT,
   HISTORICAL_NATURAL_GAS_BENCHMARKS,
+  MCF_TO_THERM_DIVISOR,
 } from '../constants/natural-gas';
 
 export function getCanonicalHistoryRows(): NaturalGasRateDTO[] {
@@ -27,6 +29,25 @@ export function getCanonicalHistoryRows(): NaturalGasRateDTO[] {
     source: 'EIA',
     sourceDataset: 'natural-gas/pri/sum',
   }));
+}
+
+export function getBundledNaturalGasStateRates(): Record<string, NaturalGasRateDTO> {
+  const result: Record<string, NaturalGasRateDTO> = {};
+  for (const [code, name, priceDollarsPerMcf] of BUNDLED_NATURAL_GAS_STATE_RATES_2026_09) {
+    result[code] = {
+      code,
+      name,
+      type: 'STATE',
+      period: `${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriod}-01`,
+      priceDollarsPerMcf,
+      priceDollarsPerTherm: Number((priceDollarsPerMcf / MCF_TO_THERM_DIVISOR).toFixed(2)),
+      conversionMethod: 'EIA_HEAT_CONTENT_1036_BTU',
+      conversionAssumptions: CANONICAL_NATURAL_GAS_SNAPSHOT.conversionAssumption,
+      source: 'EIA',
+      sourceDataset: 'natural-gas/pri/sum',
+    };
+  }
+  return result;
 }
 
 export type ComparisonCohortViewModel = {
@@ -156,6 +177,60 @@ export function buildHistoricalTrendRows(history: NaturalGasRateDTO[]): NaturalG
   return result.sort((a, b) => b.period.localeCompare(a.period));
 }
 
+const ALL_STATE_AND_DC_CODES = [
+  'AK',
+  'AL',
+  'AR',
+  'AZ',
+  'CA',
+  'CO',
+  'CT',
+  'DE',
+  'DC',
+  'FL',
+  'GA',
+  'HI',
+  'IA',
+  'ID',
+  'IL',
+  'IN',
+  'KS',
+  'KY',
+  'LA',
+  'MA',
+  'MD',
+  'ME',
+  'MI',
+  'MN',
+  'MO',
+  'MS',
+  'MT',
+  'NC',
+  'ND',
+  'NE',
+  'NH',
+  'NJ',
+  'NM',
+  'NV',
+  'NY',
+  'OH',
+  'OK',
+  'OR',
+  'PA',
+  'RI',
+  'SC',
+  'SD',
+  'TN',
+  'TX',
+  'UT',
+  'VA',
+  'VT',
+  'WA',
+  'WI',
+  'WV',
+  'WY',
+] as const;
+
 export async function getNaturalGasHubData(): Promise<NaturalGasHubViewModel> {
   const db = getReadDatabaseClient();
 
@@ -265,62 +340,17 @@ export async function getNaturalGasHubData(): Promise<NaturalGasHubViewModel> {
       }
     }
 
-    const allStateAndDcCodes = [
-      'AK',
-      'AL',
-      'AR',
-      'AZ',
-      'CA',
-      'CO',
-      'CT',
-      'DE',
-      'DC',
-      'FL',
-      'GA',
-      'HI',
-      'IA',
-      'ID',
-      'IL',
-      'IN',
-      'KS',
-      'KY',
-      'LA',
-      'MA',
-      'MD',
-      'ME',
-      'MI',
-      'MN',
-      'MO',
-      'MS',
-      'MT',
-      'NC',
-      'ND',
-      'NE',
-      'NH',
-      'NJ',
-      'NM',
-      'NV',
-      'NY',
-      'OH',
-      'OK',
-      'OR',
-      'PA',
-      'RI',
-      'SC',
-      'SD',
-      'TN',
-      'TX',
-      'UT',
-      'VA',
-      'VT',
-      'WA',
-      'WI',
-      'WV',
-      'WY',
-    ];
+    // If the DB does not yet hold state observations for the canonical snapshot period,
+    // use the verified EIA Table 20 bundled cohort for that period so coverage stays aligned.
+    if (
+      Object.keys(cohortStateRates).length === 0 &&
+      targetPeriodKey === CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriod
+    ) {
+      Object.assign(cohortStateRates, getBundledNaturalGasStateRates());
+    }
 
-    const eligibleStateCodes = allStateAndDcCodes.filter((code) => !!cohortStateRates[code]);
-    const excludedStateCodes = allStateAndDcCodes.filter((code) => !cohortStateRates[code]);
+    const eligibleStateCodes = ALL_STATE_AND_DC_CODES.filter((code) => !!cohortStateRates[code]);
+    const excludedStateCodes = ALL_STATE_AND_DC_CODES.filter((code) => !cohortStateRates[code]);
 
     const [tYear, tMonth] = targetPeriodKey.split('-');
     const targetPeriodFormatted =
@@ -333,7 +363,7 @@ export async function getNaturalGasHubData(): Promise<NaturalGasHubViewModel> {
 
     const comparisonCohort: ComparisonCohortViewModel = {
       latestNationalPeriod:
-        commonPeriodInfo.latestNationalPeriod || effectiveNationalRate?.period || null,
+        effectiveNationalRate?.period || commonPeriodInfo.latestNationalPeriod || null,
       latestCommonPeriod: targetPeriodFormatted || targetPeriodKey,
       eligibleStatesCount: eligibleStateCodes.length,
       eligibleStateCodes,
@@ -367,6 +397,7 @@ export async function getNaturalGasHubData(): Promise<NaturalGasHubViewModel> {
     console.error('Failed to query natural gas hub data:', msg);
 
     const fallbackHistory = getCanonicalHistoryRows();
+    const fallbackStates = getBundledNaturalGasStateRates();
 
     return {
       hasData: true,
@@ -385,10 +416,18 @@ export async function getNaturalGasHubData(): Promise<NaturalGasHubViewModel> {
       },
       history: fallbackHistory,
       trend: buildHistoricalTrendRows(fallbackHistory),
-      stateRates: {},
+      stateRates: fallbackStates,
       latestSourceMonthFormatted: CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted,
       dataStatusText: `Based on U.S. Energy Information Administration (EIA) Natural Gas Monthly Table 20 validated snapshot for ${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted}.`,
-      comparisonCohort: emptyCohort,
+      comparisonCohort: {
+        latestNationalPeriod: `${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriod}-01`,
+        latestCommonPeriod: CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted,
+        eligibleStatesCount: Object.keys(fallbackStates).length,
+        eligibleStateCodes: Object.keys(fallbackStates).sort(),
+        excludedStatesCount: 51 - Object.keys(fallbackStates).length,
+        excludedStateCodes: ALL_STATE_AND_DC_CODES.filter((c) => !fallbackStates[c]),
+        exclusionReason: `Missing verified residential natural gas price reporting for period ${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted}.`,
+      },
     };
   }
 }

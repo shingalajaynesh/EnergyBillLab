@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { PoolPumpContainer } from '@/features/pool-pump-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -27,8 +28,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much electricity does a 1.5 HP pool pump use per day?',
-    answer:
-      'A standard single-speed 1.5 HP pool pump draws approximately 1,800 Watts of electrical power. Running it for 8 hours per day consumes 14.4 kWh daily ($2.65/day or ~$79.50/month at 18.4¢/kWh).',
+    answer: `A standard single-speed 1.5 HP pool pump draws approximately 1,800 Watts of electrical power. Running it for 8 hours per day consumes 14.4 kWh daily ($${(14.4 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/day or ~$${(14.4 * 30 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/month at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh).`,
   },
   {
     question: 'How many hours a day should a pool pump run?',

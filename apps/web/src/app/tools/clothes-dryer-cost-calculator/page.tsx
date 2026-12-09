@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { DryerContainer } from '@/features/dryer-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -27,8 +28,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much electricity does an electric clothes dryer use per cycle?',
-    answer:
-      'A standard electric clothes dryer (rated at 3,000W to 5,000W) running a 45-minute cycle consumes approximately 2.5 to 3.5 kWh of electricity per load ($0.46 to $0.64 at 18.4¢/kWh).',
+    answer: `A standard electric clothes dryer (rated at 3,000W to 5,000W) running a 45-minute cycle consumes approximately 2.5 to 3.5 kWh of electricity per load ($${(2.5 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} to $${(3.5 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh).`,
   },
   {
     question: 'Are heat pump clothes dryers more efficient than standard electric dryers?',

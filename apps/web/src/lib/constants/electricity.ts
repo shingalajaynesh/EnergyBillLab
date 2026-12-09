@@ -36,11 +36,11 @@ export interface CanonicalElectricitySnapshot {
 }
 
 export const CANONICAL_ELECTRICITY_SNAPSHOT: CanonicalElectricitySnapshot = {
-  reportingPeriod: '2026-08',
-  displayPeriod: 'August 2026',
-  reportingPeriodFormatted: 'August 2026',
-  eiaReleaseDate: '2026-10-23',
-  releaseDate: '2026-10-23',
+  reportingPeriod: '2026-09',
+  displayPeriod: 'September 2026',
+  reportingPeriodFormatted: 'September 2026',
+  eiaReleaseDate: '2026-11-24',
+  releaseDate: '2026-11-24',
   source:
     'U.S. Energy Information Administration (EIA) Electric Power Monthly Table 5.3 / ES1.A (National Residential Average) and Table 5.6.A (State Residential Retail Prices), Form EIA-861M',
   sourceShort: 'EIA Electric Power Monthly (Table 5.3 & 5.6.A)',
@@ -50,9 +50,9 @@ export const CANONICAL_ELECTRICITY_SNAPSHOT: CanonicalElectricitySnapshot = {
   underlyingSurvey: 'Form EIA-861M',
   sourceSurvey: 'Form EIA-861M',
   sourceUrl: 'https://www.eia.gov/electricity/monthly/',
-  priceCentsPerKwh: 18.16,
-  priceDollarsPerKwh: 0.1816,
-  validationDate: '2026-10-23',
+  priceCentsPerKwh: 18.17,
+  priceDollarsPerKwh: 0.1817,
+  validationDate: '2026-12-03',
   status: 'verified',
 };
 
@@ -74,12 +74,19 @@ export interface HistoricalElectricityBenchmark {
  * Sourced from Electric Power Monthly Table 5.3 / Table ES1.A
  */
 export const HISTORICAL_ELECTRICITY_BENCHMARKS: Record<string, HistoricalElectricityBenchmark> = {
+  '2026-09': {
+    period: '2026-09',
+    formattedMonth: 'September 2026',
+    priceCentsPerKwh: 18.17,
+    releaseDate: '2026-11-24',
+    notes: 'Latest published EIA Electric Power Monthly release as of November 24, 2026.',
+  },
   '2026-08': {
     period: '2026-08',
     formattedMonth: 'August 2026',
     priceCentsPerKwh: 18.16,
     releaseDate: '2026-10-23',
-    notes: 'Latest published EIA Electric Power Monthly release as of October 23, 2026.',
+    notes: 'Published EIA Electric Power Monthly release for August 2026.',
   },
   '2026-07': {
     period: '2026-07',

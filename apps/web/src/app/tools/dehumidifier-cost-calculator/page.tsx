@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { DehumidifierContainer } from '@/features/dehumidifier-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -27,8 +28,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much electricity does a 50-pint dehumidifier use per day?',
-    answer:
-      'A typical 50-pint portable dehumidifier draws about 450 to 550 Watts. Running at a 50% duty cycle (12 active hours daily) consumes roughly 6.0 kWh per day, costing approximately $1.10/day or $33.12/month at 18.4¢/kWh.',
+    answer: `A typical 50-pint portable dehumidifier draws about 450 to 550 Watts. Running at a 50% duty cycle (12 active hours daily) consumes roughly 6.0 kWh per day, costing approximately $${(6.0 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/day or $${(180 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/month at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh.`,
   },
   {
     question: 'What is the most energy-efficient humidistat setting for a basement?',

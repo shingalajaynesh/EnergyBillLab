@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { SpaceHeaterContainer } from '@/features/space-heater-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -25,8 +26,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much does it cost to run a 1,500W space heater for 8 hours?',
-    answer:
-      'A 1,500 Watt heater running continuously for 8 hours consumes 12.0 kWh (1.5 kW × 8 hr). At national average electricity rates (~18.4¢/kWh), this costs approximately $2.21 per day, or about $66.24 per month.',
+    answer: `A 1,500 Watt heater running continuously for 8 hours consumes 12.0 kWh (1.5 kW × 8 hr). At national average electricity rates (${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh), this costs approximately $${(12.0 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} per day, or about $${(360 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} per month.`,
   },
   {
     question: 'Is running a space heater cheaper than central heating?',

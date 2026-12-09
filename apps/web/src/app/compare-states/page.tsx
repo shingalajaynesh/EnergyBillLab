@@ -7,6 +7,8 @@ import { PageHeader } from '@/components/page-header';
 import { RelatedLinks } from '@/components/related-links';
 import { PUBLISHED_STATES } from '@/config/published-states';
 import { StateComparatorTool, type StateRecordItem } from '@/features/state-comparator';
+import { DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH } from '@/lib/constants/electricity';
+import { BUNDLED_STATE_RATES_SNAPSHOT } from '@/lib/constants/state-rates-snapshot';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getNaturalGasHubData } from '@/lib/server/get-natural-gas-data';
@@ -26,6 +28,9 @@ const breadcrumbs: Array<{ href: PublicRouteHref; label?: string }> = [
   { href: '/compare-states', label: 'State Energy Comparator' },
 ];
 
+const TX_RATE = BUNDLED_STATE_RATES_SNAPSHOT['TX']?.priceCentsPerKwh ?? 15.91;
+const CA_RATE = BUNDLED_STATE_RATES_SNAPSHOT['CA']?.priceCentsPerKwh ?? 30.86;
+
 const faqs = [
   {
     question: 'Why do electricity rates vary so dramatically between U.S. states?',
@@ -39,8 +44,7 @@ const faqs = [
   },
   {
     question: 'How does appliance operating cost differ across states?',
-    answer:
-      'Running heavy electrical equipment like central air conditioners, electric water heaters, EV chargers, and clothes dryers scales directly with the state’s unit rate (¢/kWh). Running an EV for 1,000 miles costs roughly $49 in Texas (14.8¢/kWh) compared to over $108 in California (32.5¢/kWh).',
+    answer: `Running heavy electrical equipment like central air conditioners, electric water heaters, EV chargers, and clothes dryers scales directly with the state’s unit rate (¢/kWh). Running an EV (3.0 mi/kWh at the wall) for 1,000 miles costs roughly $${((333.3 * TX_RATE) / 100).toFixed(0)} in Texas (${TX_RATE.toFixed(2)}¢/kWh) compared to about $${((333.3 * CA_RATE) / 100).toFixed(0)} in California (${CA_RATE.toFixed(2)}¢/kWh).`,
   },
 ];
 
@@ -64,29 +68,16 @@ export default async function CompareStatesPage() {
   // Construct state record map
   const statesData: Record<string, StateRecordItem> = {};
 
-  // Baseline fallback rates for published states
-  const fallbackRates: Record<string, number> = {
-    CA: 32.5,
-    TX: 14.8,
-    FL: 15.6,
-    NY: 23.4,
-    PA: 18.2,
-    IL: 16.5,
-    OH: 15.9,
-    NC: 14.2,
-    GA: 14.7,
-    AZ: 14.1,
-    WA: 11.5,
-    HI: 43.2,
-  };
-
   for (const [slug, config] of Object.entries(PUBLISHED_STATES)) {
     const code = config.code;
     const dbRate = rateSnapshot.rates[code];
     const gasRate = gasData.stateRates[code];
+    const bundledRate = BUNDLED_STATE_RATES_SNAPSHOT[code];
 
     const priceCents =
-      dbRate && dbRate.priceCentsPerKwh ? dbRate.priceCentsPerKwh : fallbackRates[code] || 18.44;
+      dbRate && dbRate.priceCentsPerKwh
+        ? dbRate.priceCentsPerKwh
+        : (bundledRate?.priceCentsPerKwh ?? DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH);
 
     statesData[code] = {
       code,

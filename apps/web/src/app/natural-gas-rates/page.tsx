@@ -6,6 +6,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { PageHeader } from '@/components/page-header';
 import { RelatedLinks } from '@/components/related-links';
+import { CANONICAL_NATURAL_GAS_SNAPSHOT } from '@/lib/constants/natural-gas';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getNaturalGasHubData } from '@/lib/server/get-natural-gas-data';
@@ -20,7 +21,8 @@ import styles from './natural-gas-hub.module.css';
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getNaturalGasHubData();
 
-  const monthLabel = data.latestSourceMonthFormatted || 'July 2026';
+  const monthLabel =
+    data.latestSourceMonthFormatted || CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted;
 
   const baseMeta = createPageMetadata({
     title: 'U.S. Residential Natural Gas Prices and Historical Trends',
@@ -61,7 +63,7 @@ export default async function NaturalGasRatesPage() {
 
   const latestMonthText = data.latestSourceMonthFormatted
     ? `Data through ${data.latestSourceMonthFormatted}`
-    : 'Data through July 2026';
+    : `Data through ${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted}`;
 
   return (
     <>
@@ -80,7 +82,7 @@ export default async function NaturalGasRatesPage() {
         <PageHeader
           eyebrow="U.S. Household Energy Research"
           title="U.S. Residential Natural Gas Prices and Historical Trends"
-          description={`Data-driven analysis of U.S. residential natural gas retail prices, Mcf to therm conversion standards, historical monthly trends from June 2024 to ${data.latestSourceMonthFormatted || 'July 2026'}, and household cost calculators based on official U.S. Energy Information Administration (EIA) data.`}
+          description={`Data-driven analysis of U.S. residential natural gas retail prices, Mcf to therm conversion standards, historical monthly trends from June 2024 to ${data.latestSourceMonthFormatted || CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted}, and household cost calculators based on official U.S. Energy Information Administration (EIA) data.`}
         />
 
         <div className={styles.container}>
@@ -245,7 +247,10 @@ export default async function NaturalGasRatesPage() {
               State Natural Gas Data Availability
             </h2>
             <p className={styles.sectionSubtitle}>
-              Reporting Period: {data.comparisonCohort.latestCommonPeriod || 'July 2026'}.{' '}
+              Reporting Period:{' '}
+              {data.comparisonCohort.latestCommonPeriod ||
+                CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted}
+              .{' '}
               {data.comparisonCohort.eligibleStatesCount > 0
                 ? `${data.comparisonCohort.eligibleStatesCount} geographies have verified residential natural gas price data for this period.`
                 : ''}{' '}

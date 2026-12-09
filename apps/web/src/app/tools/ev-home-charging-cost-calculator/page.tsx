@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { EvContainer } from '@/features/ev-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -25,8 +26,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much does it cost to fully charge an EV at home?',
-    answer:
-      'For a typical 75 kWh EV battery (e.g., Tesla Model Y, Ford Mustang Mach-E), adding a 20% to 80% charge (45 kWh net) at 90% Level 2 efficiency draws 50 kWh from the grid. At national average rates (~18.4¢/kWh), this costs about $9.20 per charging session, providing ~180–220 miles of range.',
+    answer: `For a typical 75 kWh EV battery (e.g., Tesla Model Y, Ford Mustang Mach-E), adding a 20% to 80% charge (45 kWh net) at 90% Level 2 efficiency draws 50 kWh from the grid. At national average rates (${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh), this costs about $${(50 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} per charging session, providing ~180–220 miles of range.`,
   },
   {
     question: 'What is the efficiency difference between Level 1 and Level 2 home charging?',
@@ -35,8 +35,7 @@ const faqs = [
   },
   {
     question: 'Is home EV charging cheaper than gas per mile?',
-    answer:
-      'Yes. An EV driving 3.5 miles per kWh at 18.4¢/kWh costs approximately 5.3¢ per mile. A gasoline vehicle averaging 30 MPG with gas at $3.50/gallon costs about 11.7¢ per mile—making home EV charging more than 50% cheaper per mile driven.',
+    answer: `Yes. An EV driving 3.5 miles per kWh at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh costs approximately ${(CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh / 3.5).toFixed(1)}¢ per mile. A gasoline vehicle averaging 30 MPG with gas at $3.50/gallon costs about 11.7¢ per mile—making home EV charging more than 50% cheaper per mile driven.`,
   },
   {
     question: 'How do Time-of-Use (TOU) utility rates lower EV charging costs?',

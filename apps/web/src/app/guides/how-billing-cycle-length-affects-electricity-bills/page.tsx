@@ -3,9 +3,13 @@ import Link from 'next/link';
 
 import { GuideArticleView } from '@/components/guide-article-view';
 import { energyGuides } from '@/content/guides';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 
 import styles from '@/components/guide-article-view.module.css';
+
+const NATIONAL_RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+const NATIONAL_RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
 
 const guide = energyGuides['how-billing-cycle-length-affects-electricity-bills']!;
 
@@ -127,8 +131,10 @@ export default function GuideBillingCycleLengthPage() {
           If your utility uses tiered tariffs (where kWh prices increase above a monthly threshold,
           such as 800 kWh), extra billing days push additional consumption into higher-priced rate
           tiers, amplifying the bill increase. For example, at the EIA national average rate of{' '}
-          <strong>18.44 ¢/kWh</strong> (May 2026 benchmark release), 4 extra billing days in a
-          33-day cycle add 120 kWh ($22.13) in baseline power before tiered multipliers apply.
+          <strong>{NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh</strong> (
+          {CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod} benchmark release), 4 extra billing days in
+          a 33-day cycle add 120 kWh (${(120 * NATIONAL_RATE_USD).toFixed(2)}) in baseline power
+          before tiered multipliers apply.
         </p>
         <p>
           Normalize your monthly statements using our{' '}

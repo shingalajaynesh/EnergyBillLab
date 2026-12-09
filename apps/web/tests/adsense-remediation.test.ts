@@ -26,20 +26,20 @@ import { ADSENSE_CLIENT_ID } from '../src/lib/site';
 
 describe('AdSense Low-Value Content Remediation Quality Gates', () => {
   describe('1. Canonical Electricity Benchmark Architecture', () => {
-    it('provides the verified August 2026 canonical electricity snapshot', () => {
+    it('provides the verified September 2026 canonical electricity snapshot', () => {
       expect(CANONICAL_ELECTRICITY_SNAPSHOT).toMatchObject({
-        reportingPeriod: '2026-08',
-        displayPeriod: 'August 2026',
-        eiaReleaseDate: '2026-10-23',
-        validationDate: '2026-10-23',
-        priceCentsPerKwh: 18.16,
+        reportingPeriod: '2026-09',
+        displayPeriod: 'September 2026',
+        eiaReleaseDate: '2026-11-24',
+        validationDate: '2026-12-03',
+        priceCentsPerKwh: 18.17,
         underlyingSurvey: 'Form EIA-861M',
         status: 'verified',
       });
     });
 
-    it('exports DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH matching canonical snapshot (18.16)', () => {
-      expect(DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH).toBe(18.16);
+    it('exports DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH matching canonical snapshot (18.17)', () => {
+      expect(DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH).toBe(18.17);
       expect(DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH).toBe(
         CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh,
       );
@@ -47,72 +47,72 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
 
     it('exports DEFAULT_ELECTRICITY_BENCHMARK_DISCLOSURE matching canonical period', () => {
       expect(DEFAULT_ELECTRICITY_BENCHMARK_DISCLOSURE).toBe(
-        'U.S. residential benchmark — August 2026 — U.S. EIA',
+        'U.S. residential benchmark — September 2026 — U.S. EIA',
       );
     });
   });
 
   describe('2. All 11 Calculator Defaults & Zero Stale Rates', () => {
-    it('defaults AC Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_AC_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults AC Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_AC_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_AC_FORM_VALUES.rateCentsPerKwh).toBe(DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH);
     });
 
-    it('defaults Appliance Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_APPLIANCE_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Appliance Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_APPLIANCE_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_APPLIANCE_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults Clothes Dryer Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_DRYER_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Clothes Dryer Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_DRYER_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_DRYER_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults Refrigerator Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_REFRIGERATOR_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Refrigerator Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_REFRIGERATOR_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_REFRIGERATOR_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults Electric Water Heater Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_WATER_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Electric Water Heater Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_WATER_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_WATER_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults EV Home Charging Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_EV_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults EV Home Charging Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_EV_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_EV_FORM_VALUES.rateCentsPerKwh).toBe(DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH);
     });
 
-    it('defaults Space Heater Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Space Heater Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_HEATER_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults Pool Pump Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_POOL_PUMP_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Pool Pump Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_POOL_PUMP_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_POOL_PUMP_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('defaults Dehumidifier Calculator rate to 18.16¢/kWh', () => {
-      expect(DEFAULT_DEHUMIDIFIER_FORM_VALUES.rateCentsPerKwh).toBe(18.16);
+    it('defaults Dehumidifier Calculator rate to 18.17¢/kWh', () => {
+      expect(DEFAULT_DEHUMIDIFIER_FORM_VALUES.rateCentsPerKwh).toBe(18.17);
       expect(DEFAULT_DEHUMIDIFIER_FORM_VALUES.rateCentsPerKwh).toBe(
         DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH,
       );
     });
 
-    it('Heating Fuel Comparator UI defaults electricity to 18.16¢/kWh', () => {
+    it('Heating Fuel Comparator UI defaults electricity to 18.17¢/kWh', () => {
       const filePath = path.resolve(
         __dirname,
         '../src/features/heating-fuel-comparator/components/fuel-comparator-tool.tsx',
@@ -123,7 +123,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
       expect(content).not.toContain('16.5');
     });
 
-    it('Home Energy Scorecard UI defaults electricity to 18.16¢/kWh', () => {
+    it('Home Energy Scorecard UI defaults electricity to 18.17¢/kWh', () => {
       const filePath = path.resolve(
         __dirname,
         '../src/features/home-energy-scorecard/components/audit-wizard.tsx',
@@ -176,23 +176,23 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
       expect(entries).toHaveLength(52);
     });
 
-    it('verifies all state entries have reportingPeriod 2026-08 and positive rates', () => {
+    it('verifies all state entries have reportingPeriod 2026-09 and positive rates', () => {
       const entries = Object.values(BUNDLED_STATE_RATES_SNAPSHOT);
       for (const entry of entries) {
-        expect(entry.period).toBe('2026-08');
+        expect(entry.period).toBe('2026-09');
         expect(entry.priceCentsPerKwh).toBeGreaterThan(0);
         expect(entry.code).toBeTruthy();
         expect(entry.name).toBeTruthy();
       }
     });
 
-    it('verifies US National benchmark in state rates snapshot is 18.16¢/kWh', () => {
+    it('verifies US National benchmark in state rates snapshot is 18.17¢/kWh', () => {
       const usEntry = BUNDLED_STATE_RATES_SNAPSHOT['US'];
       expect(usEntry).toBeDefined();
-      expect(usEntry?.priceCentsPerKwh).toBe(18.16);
+      expect(usEntry?.priceCentsPerKwh).toBe(18.17);
     });
 
-    it('verifies key benchmark states match official EIA Table 5.6.A (Aug 2026)', () => {
+    it('verifies key benchmark states match official EIA Table 5.6.A (Sep 2026)', () => {
       const fl = BUNDLED_STATE_RATES_SNAPSHOT['FL'];
       const wa = BUNDLED_STATE_RATES_SNAPSHOT['WA'];
       const ca = BUNDLED_STATE_RATES_SNAPSHOT['CA'];
@@ -201,79 +201,77 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
       const dc = BUNDLED_STATE_RATES_SNAPSHOT['DC'];
       const us = BUNDLED_STATE_RATES_SNAPSHOT['US'];
 
-      // Explicit verification of Florida August 2026 residential benchmark
       expect(fl).toBeDefined();
-      expect(fl?.priceCentsPerKwh).toBe(14.99);
+      expect(fl?.priceCentsPerKwh).toBe(14.74);
       expect(fl?.priceCentsPerKwh).not.toBe(15.42);
 
-      // Explicit verification of key benchmark states
-      expect(wa?.priceCentsPerKwh).toBe(14.63);
-      expect(ca?.priceCentsPerKwh).toBe(29.75);
-      expect(hi?.priceCentsPerKwh).toBe(47.18);
+      expect(wa?.priceCentsPerKwh).toBe(15.0);
+      expect(ca?.priceCentsPerKwh).toBe(30.86);
+      expect(hi?.priceCentsPerKwh).toBe(48.31);
       expect(tx?.priceCentsPerKwh).toBe(15.91);
-      expect(dc?.priceCentsPerKwh).toBe(25.98);
-      expect(us?.priceCentsPerKwh).toBe(18.16);
+      expect(dc?.priceCentsPerKwh).toBe(25.82);
+      expect(us?.priceCentsPerKwh).toBe(18.17);
     });
 
-    it('verifies all 52 geographies in state snapshot match official EIA Table 5.6.A / 5.3 (Aug 2026) with zero mismatches', () => {
-      const OFFICIAL_EIA_AUG_2026_TABLE_5_6_A: Record<string, number> = {
-        AL: 16.33,
-        AK: 29.41,
-        AZ: 15.05,
-        AR: 14.37,
-        CA: 29.75,
-        CO: 17.17,
-        CT: 24.51,
-        DE: 18.7,
-        DC: 25.98,
-        FL: 14.99,
-        GA: 15.9,
-        HI: 47.18,
-        ID: 13.37,
-        IL: 19.32,
-        IN: 17.02,
-        IA: 17.06,
-        KS: 15.47,
-        KY: 13.8,
-        LA: 12.87,
-        ME: 32.11,
-        MD: 21.4,
-        MA: 30.48,
-        MI: 22.99,
-        MN: 17.2,
-        MS: 14.43,
-        MO: 16.02,
-        MT: 15.57,
-        NE: 13.54,
-        NV: 12.72,
-        NH: 27.64,
-        NJ: 24.61,
-        NM: 16.51,
-        NY: 28.65,
-        NC: 14.95,
-        ND: 13.31,
-        OH: 19.38,
-        OK: 14.82,
-        OR: 15.92,
-        PA: 21.77,
-        RI: 28.18,
-        SC: 15.76,
-        SD: 15.15,
-        TN: 13.42,
+    it('verifies all 52 geographies in state snapshot match official EIA Table 5.6.A / 5.3 (Sep 2026) with zero mismatches', () => {
+      const OFFICIAL_EIA_SEP_2026_TABLE_5_6_A: Record<string, number> = {
+        AL: 16.64,
+        AK: 28.0,
+        AZ: 14.92,
+        AR: 14.54,
+        CA: 30.86,
+        CO: 17.88,
+        CT: 27.09,
+        DE: 18.89,
+        DC: 25.82,
+        FL: 14.74,
+        GA: 16.27,
+        HI: 48.31,
+        ID: 14.39,
+        IL: 19.14,
+        IN: 17.05,
+        IA: 14.99,
+        KS: 15.83,
+        KY: 13.54,
+        LA: 13.33,
+        ME: 31.29,
+        MD: 21.54,
+        MA: 30.97,
+        MI: 23.17,
+        MN: 17.37,
+        MS: 14.47,
+        MO: 16.01,
+        MT: 15.69,
+        NE: 13.87,
+        NV: 13.25,
+        NH: 29.17,
+        NJ: 24.64,
+        NM: 16.96,
+        NY: 28.42,
+        NC: 15.41,
+        ND: 14.29,
+        OH: 19.09,
+        OK: 15.22,
+        OR: 15.73,
+        PA: 22.2,
+        RI: 29.93,
+        SC: 16.5,
+        SD: 16.31,
+        TN: 13.29,
         TX: 15.91,
-        UT: 13.31,
-        VT: 23.84,
-        VA: 17.64,
-        WA: 14.63,
-        WV: 16.31,
-        WI: 19.41,
-        WY: 14.43,
-        US: 18.16,
+        UT: 13.41,
+        VT: 24.83,
+        VA: 17.74,
+        WA: 15.0,
+        WV: 16.23,
+        WI: 19.42,
+        WY: 14.96,
+        US: 18.17,
       };
 
-      expect(Object.keys(OFFICIAL_EIA_AUG_2026_TABLE_5_6_A)).toHaveLength(52);
+      expect(Object.keys(OFFICIAL_EIA_SEP_2026_TABLE_5_6_A)).toHaveLength(52);
 
-      for (const [code, expectedPrice] of Object.entries(OFFICIAL_EIA_AUG_2026_TABLE_5_6_A)) {
+      for (const [code, expectedPrice] of Object.entries(OFFICIAL_EIA_SEP_2026_TABLE_5_6_A)) {
         const local = BUNDLED_STATE_RATES_SNAPSHOT[code];
         expect(local, `Geography ${code} must exist in local snapshot`).toBeDefined();
         expect(
@@ -566,6 +564,22 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
         const content = fs.readFileSync(filePath, 'utf-8');
         expect(content).toContain('DEFAULT_ELECTRICITY_RATE_CENTS_PER_KWH');
         expect(content).toContain('DEFAULT_ELECTRICITY_BENCHMARK_DISCLOSURE');
+      }
+    });
+
+    it('confirms zero stale hardcoded legacy rates remain in evergreen guides, visuals, or compare-states', () => {
+      const filesToCheck = [
+        '../src/content/guides.ts',
+        '../src/content/guides-visuals.ts',
+        '../src/app/compare-states/page.tsx',
+        '../src/app/guides/how-billing-cycle-length-affects-electricity-bills/page.tsx',
+        '../src/app/guides/how-much-electricity-does-an-electric-furnace-use/page.tsx',
+        '../src/app/guides/how-much-electricity-does-an-electric-kettle-use/page.tsx',
+      ];
+      for (const relPath of filesToCheck) {
+        const content = fs.readFileSync(path.resolve(__dirname, relPath), 'utf-8');
+        expect(content, `${relPath} must not contain 18.44`).not.toContain('18.44');
+        expect(content, `${relPath} must not contain 16.50`).not.toContain('16.50');
       }
     });
   });

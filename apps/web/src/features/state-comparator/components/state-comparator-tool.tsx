@@ -5,6 +5,8 @@ import { Select, InputNumber, Button, Tag } from 'antd';
 import { SwapOutlined, CheckCircleOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import { calculateStateComparison } from '@energy-bill-lab/calculation-engine';
 
+import { BUNDLED_STATE_RATES_SNAPSHOT } from '@/lib/constants/state-rates-snapshot';
+
 import { StateComparisonTable } from './state-comparison-table';
 import styles from './state-comparator.module.css';
 
@@ -46,18 +48,18 @@ export function StateComparatorTool({
     name: 'California',
     code: 'CA',
     slug: 'california',
-    electricityRateCentsPerKwh: 32.5,
-    gasPriceDollarsPerTherm: 1.85,
-    gasPriceDollarsPerMcf: 19.18,
+    electricityRateCentsPerKwh: BUNDLED_STATE_RATES_SNAPSHOT['CA']?.priceCentsPerKwh ?? 30.86,
+    gasPriceDollarsPerTherm: null,
+    gasPriceDollarsPerMcf: null,
   };
 
   const stateBItem = statesData[selectedCodeB] || {
     name: 'Texas',
     code: 'TX',
     slug: 'texas',
-    electricityRateCentsPerKwh: 14.8,
-    gasPriceDollarsPerTherm: 1.25,
-    gasPriceDollarsPerMcf: 12.96,
+    electricityRateCentsPerKwh: BUNDLED_STATE_RATES_SNAPSHOT['TX']?.priceCentsPerKwh ?? 15.91,
+    gasPriceDollarsPerTherm: 3.77,
+    gasPriceDollarsPerMcf: 39.03,
   };
 
   const comparison = useMemo(() => {

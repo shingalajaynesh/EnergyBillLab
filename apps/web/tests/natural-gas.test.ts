@@ -6,8 +6,10 @@ import {
 } from '@energy-bill-lab/calculation-engine';
 import nextConfig from '../next.config';
 import {
+  BUNDLED_NATURAL_GAS_STATE_RATES_2026_09,
   CANONICAL_NATURAL_GAS_SNAPSHOT,
   formatThermApproximate,
+  HISTORICAL_NATURAL_GAS_BENCHMARKS,
   MCF_TO_THERM_DIVISOR,
 } from '../src/lib/constants/natural-gas';
 import { createPageMetadata } from '../src/lib/metadata';
@@ -16,6 +18,7 @@ import { isNaturalGasHubSitemapEligible, primaryNavigation, publicRoutes } from 
 import type { NaturalGasRateDTO } from '@energy-bill-lab/database';
 import {
   buildHistoricalTrendRows,
+  getBundledNaturalGasStateRates,
   isNaturalGasDataVerified,
   type NaturalGasHubViewModel,
 } from '../src/lib/server/get-natural-gas-data';
@@ -330,23 +333,32 @@ describe('Phase 1 Natural Gas Data & Tools Infrastructure', () => {
     expect(totalValidGeographies + withheldJulyStates.length).toBe(52);
   });
 
-  it('12. verifies deterministic natural gas therm conversion ($26.45 / 10.36 = 2.5530888..., public display $2.55/therm)', () => {
-    const rawMcf = 26.45;
+  it('12. verifies deterministic natural gas therm conversion ($26.05 / 10.36 = 2.514478..., public display $2.51/therm for Sep 2026)', () => {
+    const rawMcf = 26.05;
     const factor = MCF_TO_THERM_DIVISOR;
     expect(factor).toBe(10.36);
 
     const calculatedTherm = rawMcf / factor;
-    expect(calculatedTherm).toBeCloseTo(2.5530888, 6);
+    expect(calculatedTherm).toBeCloseTo(2.514478, 5);
 
     const formattedRate = `$${calculatedTherm.toFixed(2)}/therm`;
-    expect(formattedRate).toBe('$2.55/therm');
+    expect(formattedRate).toBe('$2.51/therm');
 
-    expect(CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerMcf).toBe(26.45);
-    expect(CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerTherm).toBe(2.55);
+    expect(CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriod).toBe('2026-09');
+    expect(CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerMcf).toBe(26.05);
+    expect(CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerTherm).toBe(2.51);
     expect(CANONICAL_NATURAL_GAS_SNAPSHOT.conversionFactorMcfToTherm).toBe(10.36);
 
+    expect(HISTORICAL_NATURAL_GAS_BENCHMARKS['2026-08']?.priceDollarsPerMcf).toBe(27.05);
+    expect(HISTORICAL_NATURAL_GAS_BENCHMARKS['2026-09']?.priceDollarsPerMcf).toBe(26.05);
+
+    expect(BUNDLED_NATURAL_GAS_STATE_RATES_2026_09).toHaveLength(38);
+    const bundledStates = getBundledNaturalGasStateRates();
+    expect(Object.keys(bundledStates)).toHaveLength(38);
+    expect(bundledStates['TX']?.priceDollarsPerMcf).toBe(39.03);
+
     const disclosure = formatThermApproximate(CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerTherm);
-    expect(disclosure).toContain('$2.55/therm');
+    expect(disclosure).toContain('$2.51/therm');
     expect(disclosure).toContain('1,036 Btu/cf');
   });
 

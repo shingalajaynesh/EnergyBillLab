@@ -153,7 +153,7 @@ export const contentPages = {
     description:
       'Public and official data sources used for Energy Bill Lab rate benchmarks and appliance reference data.',
     path: '/data-sources',
-    updatedAt: '2026-10-13',
+    updatedAt: '2026-12-03',
     related: ['/methodology', '/electricity-rates', '/editorial-policy'],
     sections: [
       {
@@ -173,8 +173,12 @@ export const contentPages = {
       {
         heading: 'Data update history & snapshot log',
         paragraphs: [
-          '• July 2026 Natural Gas Snapshot — EIA Release: September 30, 2026 | Imported: October 13, 2026 | Validated: October 13, 2026 | Deployed: October 13, 2026 | Records: 43 reporting states + District of Columbia ($31.62/Mcf) + U.S. national benchmark ($26.45/Mcf; 7 states withheld: CT, FL, KS, LA, NH, OH, WV) | Source: EIA Natural Gas Monthly Table 20 — Average price of natural gas sold to residential consumers (underlying survey: Form EIA-857; series N3010US3) | Status: Published Live Benchmark',
-          '• July 2026 Electricity Snapshot — EIA Release: September 24, 2026 | Imported: September 25, 2026 | Validated: September 25, 2026 | Deployed: October 13, 2026 | Records: 50 states + District of Columbia (25.21 ¢/kWh) + U.S. national benchmark (18.31 ¢/kWh) | Source: Electric Power Monthly Table 5.3 / ES1.A & Table 5.6.A (Form EIA-861M) | Status: Published Live Benchmark',
+          '• September 2026 Natural Gas Snapshot — EIA Release: November 30, 2026 | Validated: December 3, 2026 | Records: 38 reporting states + U.S. national benchmark ($26.05/Mcf, ≈ $2.51/therm; 13 jurisdictions currently NA/withheld in preliminary Table 20: CA, DC, FL, KS, LA, MD, ME, NC, NH, NM, OH, VA, WY) | Source: EIA Natural Gas Monthly Table 20 — Average price of natural gas sold to residential consumers (underlying survey: Form EIA-857; series N3010US3) | Status: Published Live Benchmark',
+          '• September 2026 Electricity Snapshot — EIA Release: November 24, 2026 | Validated: December 3, 2026 | Records: 50 states + District of Columbia (25.82 ¢/kWh) + U.S. national benchmark (18.17 ¢/kWh) | Source: Electric Power Monthly Table 5.3 / ES1.A & Table 5.6.A (Form EIA-861M) | Status: Published Live Benchmark',
+          '• August 2026 Natural Gas Snapshot — EIA Release: October 30, 2026 | Validated: December 3, 2026 | Records: 40 reporting states + District of Columbia ($33.05/Mcf) + U.S. national benchmark ($27.05/Mcf; 10 states withheld: CT, FL, KS, LA, NC, NH, NM, OH, WV, WY) | Source: Natural Gas Monthly Table 20 | Status: Superseded / Historical Archive',
+          '• August 2026 Electricity Snapshot — EIA Release: October 23, 2026 | Validated: October 23, 2026 | Records: 50 states + District of Columbia (25.98 ¢/kWh) + U.S. national benchmark (18.16 ¢/kWh) | Source: Electric Power Monthly Table 5.3 / ES1.A & Table 5.6.A (Form EIA-861M) | Status: Superseded / Historical Archive',
+          '• July 2026 Natural Gas Snapshot — EIA Release: September 30, 2026 | Imported: October 13, 2026 | Validated: October 13, 2026 | Records: 43 reporting states + District of Columbia ($31.62/Mcf) + U.S. national benchmark ($26.45/Mcf; 7 states withheld: CT, FL, KS, LA, NH, OH, WV) | Source: EIA Natural Gas Monthly Table 20 | Status: Superseded / Historical Archive',
+          '• July 2026 Electricity Snapshot — EIA Release: September 24, 2026 | Imported: September 25, 2026 | Validated: September 25, 2026 | Records: 50 states + District of Columbia (25.21 ¢/kWh) + U.S. national benchmark (18.31 ¢/kWh) | Source: Electric Power Monthly Table 5.3 / ES1.A & Table 5.6.A (Form EIA-861M) | Status: Superseded / Historical Archive',
           '• June 2026 Natural Gas Snapshot — EIA Release: August 31, 2026 | Imported: September 29, 2026 | Validated: September 29, 2026 | Records: 44 reporting states + District of Columbia ($27.28/Mcf) + U.S. national benchmark ($24.09/Mcf; 6 states withheld) | Source: Natural Gas Monthly Table 20 | Status: Superseded / Historical Archive',
           '• June 2026 Electricity Snapshot — EIA Release: August 24, 2026 | Imported: August 27, 2026 | Validated: August 27, 2026 | Records: 50 states + District of Columbia + U.S. national baseline (18.37 ¢/kWh) | Source: Electric Power Monthly Table 5.3 & Table 5.6.A | Status: Superseded / Historical Archive',
           '• May 2026 Natural Gas Snapshot — EIA Release: July 31, 2026 (Preliminary $19.83/Mcf); August 31, 2026 (Revised $19.73/Mcf) | Imported: August 2, 2026 | Validated: August 2, 2026 (Initial) / September 29, 2026 (Revised) | Records: 46 reporting states + District of Columbia ($22.01/Mcf) + U.S. benchmark ($19.73/Mcf; 4 states withheld) | Source: Natural Gas Monthly Table 20 | Status: Revised / Historical Archive',

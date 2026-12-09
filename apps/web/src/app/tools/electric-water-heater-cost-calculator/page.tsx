@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { WaterHeaterContainer } from '@/features/water-heater-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -29,8 +30,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How many hours a day does an electric water heater run?',
-    answer:
-      'For an average family of three to four people, a 50-gallon electric resistance water heater runs actively for approximately 3 to 4 hours total per day, consuming 12 to 18 kWh daily ($2.20 to $3.30/day at 18.4¢/kWh).',
+    answer: `For an average family of three to four people, a 50-gallon electric resistance water heater runs actively for approximately 3 to 4 hours total per day, consuming 12 to 18 kWh daily ($${(12 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} to $${(18 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/day at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh).`,
   },
   {
     question: 'Do both upper and lower heating elements run at the same time?',

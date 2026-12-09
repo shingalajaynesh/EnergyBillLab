@@ -46,9 +46,9 @@ export async function getStateRatesSnapshotUncached(): Promise<StateRatesSnapsho
     available: true,
     provenance: {
       status: 'bundled_snapshot',
-      sourcePeriod: '2026-08',
+      sourcePeriod: '2026-09',
       sourceName: 'U.S. EIA Electric Power Monthly Table 5.3 / 5.6.A (Form EIA-861M)',
-      snapshotGeneratedAt: '2026-10-23',
+      snapshotGeneratedAt: '2026-11-24',
     },
     rates: BUNDLED_STATE_RATES_SNAPSHOT,
     geographies,
@@ -64,8 +64,8 @@ export async function getStateRatesSnapshotUncached(): Promise<StateRatesSnapsho
     const available = Object.keys(rates).length > 0;
     const usRate = rates['US'] || Object.values(rates)[0];
 
-    // Priority 1: live database if available and current (period >= 2026-08)
-    if (available && usRate && usRate.period >= '2026-08') {
+    // Priority 1: live database if available and current (period >= 2026-09)
+    if (available && usRate && usRate.period >= '2026-09') {
       return {
         available: true,
         provenance: {

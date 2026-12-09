@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { ApplianceCalculatorContainer } from '@/features/appliance-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -35,8 +36,7 @@ const faqs = [
   },
   {
     question: 'How does appliance energy use translate to electric bill costs?',
-    answer:
-      'Energy usage is measured in kilowatt-hours (kWh). One kWh equals 1,000 Watts used for one hour. Your electric utility multiplies total monthly kWh by your per-kWh electricity rate (national average ~18.4¢/kWh) plus fixed account fees and taxes.',
+    answer: `Energy usage is measured in kilowatt-hours (kWh). One kWh equals 1,000 Watts used for one hour. Your electric utility multiplies total monthly kWh by your per-kWh electricity rate (national average ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh) plus fixed account fees and taxes.`,
   },
   {
     question: 'Which home appliances use the most electricity?',

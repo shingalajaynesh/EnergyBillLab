@@ -1,4 +1,21 @@
 import type { VisualBarItem } from '@/components/technical-visual-card';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
+import { CANONICAL_NATURAL_GAS_SNAPSHOT } from '@/lib/constants/natural-gas';
+
+const RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+const RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
+const RATE_CENTS_LABEL = `${RATE_CENTS.toFixed(2)}¢/kWh`;
+const GAS_MCF = CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerMcf;
+const GAS_MCF_LABEL = `$${GAS_MCF.toFixed(2)}/Mcf`;
+const GAS_THERM = CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerTherm;
+
+function kwhCost(kwh: number): number {
+  return Number((kwh * RATE_USD).toFixed(2));
+}
+
+function kwhUsd(kwh: number): string {
+  return `$${kwhCost(kwh).toFixed(2)}`;
+}
 
 export interface GuideVisualConfig {
   badge?: string;
@@ -72,42 +89,42 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-do-household-appliances-use': {
     title: 'Major Home Appliance Monthly Electricity Consumption & Cost',
-    subtitle: 'Typical monthly kWh usage and operating cost at national average 18.44¢/kWh',
+    subtitle: `Typical monthly kWh usage and operating cost at national average ${RATE_CENTS_LABEL}`,
     badge: 'Appliance Matrix',
     badgeType: 'primary',
     items: [
       {
         label: 'Central Air Conditioner (3-Ton, 8h/day summer)',
-        displayValue: '$87.47 / mo',
-        value: 87.47,
+        displayValue: `${kwhUsd(474)} / mo`,
+        value: kwhCost(474),
         color: 'danger',
         subLabel: '474 kWh/mo · High summer compressor and blower motor load',
       },
       {
         label: 'Electric Water Heater (50-Gal, 4-person family)',
-        displayValue: '$53.78 / mo',
-        value: 53.78,
+        displayValue: `${kwhUsd(292)} / mo`,
+        value: kwhCost(292),
         color: 'danger',
         subLabel: '292 kWh/mo · Continuous thermal recovery and standby loss',
       },
       {
         label: 'Electric Clothes Dryer (24 loads/month @ 3 kWh)',
-        displayValue: '$13.28 / mo',
-        value: 13.28,
+        displayValue: `${kwhUsd(72)} / mo`,
+        value: kwhCost(72),
         color: 'warning',
         subLabel: '72 kWh/mo · 5,000W heating element cycling',
       },
       {
         label: 'Standard Refrigerator (ENERGY STAR, 24/7 operation)',
-        displayValue: '$6.15 / mo',
-        value: 6.15,
+        displayValue: `${kwhUsd(33.3)} / mo`,
+        value: kwhCost(33.3),
         color: 'primary',
         subLabel: '33.3 kWh/mo · Efficient modern variable-speed compressor',
       },
       {
         label: 'LED Lighting & Electronics (Whole Home)',
-        displayValue: '$9.22 / mo',
-        value: 9.22,
+        displayValue: `${kwhUsd(50)} / mo`,
+        value: kwhCost(50),
         color: 'success',
         highlight: true,
         badge: 'Efficient',
@@ -120,36 +137,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-an-air-conditioner': {
     title: 'Air Conditioner Monthly Operating Cost Benchmarks',
-    subtitle:
-      'Monthly electricity cost across common AC unit sizes and efficiency ratings at 16.5¢/kWh',
+    subtitle: `Monthly electricity cost across common AC unit sizes and efficiency ratings at ${RATE_CENTS_LABEL}`,
     badge: 'Cooling Breakdown',
     badgeType: 'primary',
     items: [
       {
         label: 'Central AC 3-Ton (36,000 BTU @ 3,272W, 9h/day, 60% cycle)',
-        displayValue: '$87.47 / mo',
-        value: 87.47,
+        displayValue: `${kwhUsd(530.1)} / mo`,
+        value: kwhCost(530.1),
         color: 'danger',
         subLabel: '530.1 kWh/month · Cools whole single-family home',
       },
       {
         label: 'Ductless Mini-Split (18,000 BTU @ 1,440W, 10h/day, 50% cycle)',
-        displayValue: '$35.64 / mo',
-        value: 35.64,
+        displayValue: `${kwhUsd(216.0)} / mo`,
+        value: kwhCost(216.0),
         color: 'primary',
         subLabel: '216.0 kWh/month · Inverter variable-speed multi-zone efficiency',
       },
       {
         label: 'Living Room Window AC (12,000 BTU @ 1,200W, 8h/day, 65% cycle)',
-        displayValue: '$30.89 / mo',
-        value: 30.89,
+        displayValue: `${kwhUsd(187.2)} / mo`,
+        value: kwhCost(187.2),
         color: 'warning',
         subLabel: '187.2 kWh/month · Medium living area cooling',
       },
       {
         label: 'Bedroom Window AC (6,000 BTU @ 545W, 8h/day, 60% cycle)',
-        displayValue: '$12.95 / mo',
-        value: 12.95,
+        displayValue: `${kwhUsd(78.5)} / mo`,
+        value: kwhCost(78.5),
         color: 'success',
         highlight: true,
         badge: 'Zone Cooling',
@@ -162,43 +178,42 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-a-space-heater': {
     title: 'Space Heater Monthly Electricity Cost Benchmarks',
-    subtitle:
-      'Estimated 30-day electric bill impact based on run time and wattage settings at 16.5¢/kWh',
+    subtitle: `Estimated 30-day electric bill impact based on run time and wattage settings at ${RATE_CENTS_LABEL}`,
     badge: 'High-Power Draw',
     badgeType: 'primary',
     items: [
       {
         label: 'Two 1,500W Heaters (8h/day, 75% thermostat cycle)',
-        displayValue: '$89.10 / mo',
-        value: 89.1,
+        displayValue: `${kwhUsd(540)} / mo`,
+        value: kwhCost(540),
         color: 'danger',
         subLabel: '540 kWh/month · Multi-room supplemental heating burden',
       },
       {
         label: 'Single 1,500W Heater (12h/day continuous high)',
-        displayValue: '$89.10 / mo',
-        value: 89.1,
+        displayValue: `${kwhUsd(540)} / mo`,
+        value: kwhCost(540),
         color: 'danger',
         subLabel: '540 kWh/month · Running continuously as primary heat source',
       },
       {
         label: 'Single 1,500W Heater (8h/day, 75% thermostat cycle)',
-        displayValue: '$44.55 / mo',
-        value: 44.55,
+        displayValue: `${kwhUsd(270)} / mo`,
+        value: kwhCost(270),
         color: 'warning',
         subLabel: '270 kWh/month · Standard overnight bedroom supplemental heat',
       },
       {
         label: 'Single 1,500W Heater (4h/day continuous high)',
-        displayValue: '$29.70 / mo',
-        value: 29.7,
+        displayValue: `${kwhUsd(180)} / mo`,
+        value: kwhCost(180),
         color: 'primary',
         subLabel: '180 kWh/month · Evening living room space heating',
       },
       {
         label: 'Single 750W Low Setting (4h/day continuous low)',
-        displayValue: '$14.85 / mo',
-        value: 14.85,
+        displayValue: `${kwhUsd(90)} / mo`,
+        value: kwhCost(90),
         color: 'success',
         highlight: true,
         badge: 'Eco Setting',
@@ -211,80 +226,79 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-charge-an-ev-at-home': {
     title: 'EV Home Charging Session Cost (20% to 80% Charge)',
-    subtitle: 'Grid electricity cost per charging session across vehicle classes at 16.5¢/kWh',
+    subtitle: `Grid electricity cost per charging session across vehicle classes at ${RATE_CENTS_LABEL}`,
     badge: 'EV vs Gas Benchmark',
     badgeType: 'primary',
     items: [
       {
         label: 'Full-Size Truck (131 kWh Battery · 89.3 kWh Grid Draw)',
-        displayValue: '$14.74 / charge',
-        value: 14.74,
+        displayValue: `${kwhUsd(89.3)} / charge`,
+        value: kwhCost(89.3),
         color: 'warning',
-        subLabel: '6.1¢ per mile · Adds ~180 miles of highway driving range',
+        subLabel: `${((kwhCost(89.3) / 180) * 100).toFixed(1)}¢ per mile · Adds ~180 miles of highway driving range`,
       },
       {
         label: 'Long-Range SUV (75 kWh Battery · 51.1 kWh Grid Draw)',
-        displayValue: '$8.44 / charge',
-        value: 8.44,
+        displayValue: `${kwhUsd(51.1)} / charge`,
+        value: kwhCost(51.1),
         color: 'primary',
-        subLabel: '4.7¢ per mile · Adds ~180-200 miles of driving range',
+        subLabel: `${((kwhCost(51.1) / 180) * 100).toFixed(1)}¢ per mile · Adds ~180-200 miles of driving range`,
       },
       {
         label: 'Standard Sedan (60 kWh Battery · 40.9 kWh Grid Draw)',
-        displayValue: '$6.75 / charge',
-        value: 6.75,
+        displayValue: `${kwhUsd(40.9)} / charge`,
+        value: kwhCost(40.9),
         color: 'primary',
-        subLabel: '4.5¢ per mile · Adds ~160-180 miles of commuter range',
+        subLabel: `${((kwhCost(40.9) / 160) * 100).toFixed(1)}¢ per mile · Adds ~160-180 miles of commuter range`,
       },
       {
         label: 'Compact EV (40 kWh Battery · 27.3 kWh Grid Draw)',
-        displayValue: '$4.50 / charge',
-        value: 4.5,
+        displayValue: `${kwhUsd(27.3)} / charge`,
+        value: kwhCost(27.3),
         color: 'success',
         highlight: true,
         badge: 'Lowest Cost',
-        subLabel: '4.5¢ per mile · Adds ~100-120 miles of city driving range',
+        subLabel: `${((kwhCost(27.3) / 110) * 100).toFixed(1)}¢ per mile · Adds ~100-120 miles of city driving range`,
       },
     ],
-    footerNote:
-      'Fuel Cost Comparison: Driving an EV at 4.5¢–4.7¢ per mile is equivalent to paying $1.35 to $1.41 per gallon in a 30-MPG gasoline vehicle.',
+    footerNote: `Fuel Cost Comparison: Driving an EV sedan or SUV at ${(RATE_CENTS / 3.5).toFixed(1)}¢ per mile is equivalent to paying $${((RATE_CENTS / 3.5 / 100) * 30).toFixed(2)} per gallon in a 30-MPG gasoline vehicle.`,
   },
 
   'how-much-electricity-does-a-refrigerator-use': {
     title: 'Refrigerator Annual Operating Cost by Era & Style',
-    subtitle: 'Estimated annual kWh draw and operating cost at 18.44¢/kWh',
+    subtitle: `Estimated annual kWh draw and operating cost at ${RATE_CENTS_LABEL}`,
     badge: 'Continuous Baseload',
     badgeType: 'primary',
     items: [
       {
         label: 'Vintage 1990s Refrigerator (1,200 kWh/yr)',
-        displayValue: '$221.28 / yr',
-        value: 221.28,
+        displayValue: `${kwhUsd(1200)} / yr`,
+        value: kwhCost(1200),
         color: 'danger',
         subLabel: 'Typical secondary unit left plugged into unconditioned garage',
       },
       {
         label: 'Standard Side-by-Side with Ice Maker (700 kWh/yr)',
-        displayValue: '$129.08 / yr',
-        value: 129.08,
+        displayValue: `${kwhUsd(700)} / yr`,
+        value: kwhCost(700),
         color: 'warning',
         subLabel: 'Dual evaporators and through-door ice dispenser heating loops',
       },
       {
         label: 'Modern French Door (580 kWh/yr)',
-        displayValue: '$106.95 / yr',
-        value: 106.95,
+        displayValue: `${kwhUsd(580)} / yr`,
+        value: kwhCost(580),
         color: 'primary',
         subLabel: 'Standard modern bottom-freezer kitchen refrigerator',
       },
       {
         label: 'ENERGY STAR Most Efficient Top-Freezer (340 kWh/yr)',
-        displayValue: '$62.70 / yr',
-        value: 62.7,
+        displayValue: `${kwhUsd(340)} / yr`,
+        value: kwhCost(340),
         color: 'success',
         highlight: true,
         badge: 'Lowest Draw',
-        subLabel: 'Saves $158.58/yr compared to older garage refrigerators',
+        subLabel: `Saves $${(kwhCost(1200) - kwhCost(340)).toFixed(2)}/yr compared to older garage refrigerators`,
       },
     ],
     footerNote:
@@ -293,28 +307,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-an-electric-clothes-dryer': {
     title: 'Clothes Dryer Operating Cost per Load and Year',
-    subtitle: 'Calculated for 283 annual drying cycles at national average 18.44¢/kWh',
+    subtitle: `Calculated for 283 annual drying cycles at national average ${RATE_CENTS_LABEL}`,
     badge: 'Drying Tech Comparison',
     badgeType: 'primary',
     items: [
       {
         label: 'Standard Vented Electric Dryer (3.0 kWh / load)',
-        displayValue: '$0.55/load · $156/yr',
-        value: 156.0,
+        displayValue: `${kwhUsd(3.0)}/load · $${Math.round(kwhCost(3.0 * 283))}/yr`,
+        value: Math.round(kwhCost(3.0 * 283)),
         color: 'danger',
         subLabel: '5,000W heating coil expelling heated air outside',
       },
       {
         label: 'ENERGY STAR Sensor-Dry Electric (2.3 kWh / load)',
-        displayValue: '$0.42/load · $120/yr',
-        value: 120.0,
+        displayValue: `${kwhUsd(2.3)}/load · $${Math.round(kwhCost(2.3 * 283))}/yr`,
+        value: Math.round(kwhCost(2.3 * 283)),
         color: 'warning',
         subLabel: 'Automatic moisture sensor terminates cycle when laundry is dry',
       },
       {
         label: 'Ventless Heat Pump Dryer (1.2 kWh / load)',
-        displayValue: '$0.22/load · $62/yr',
-        value: 62.0,
+        displayValue: `${kwhUsd(1.2)}/load · $${Math.round(kwhCost(1.2 * 283))}/yr`,
+        value: Math.round(kwhCost(1.2 * 283)),
         color: 'success',
         highlight: true,
         badge: '60% Savings',
@@ -327,31 +341,31 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-an-electric-water-heater': {
     title: 'Electric Water Heater Annual Cost: Resistance vs Hybrid Heat Pump',
-    subtitle: 'Annual operating cost for a family of 4 (64 gallons hot water daily at 18.44¢/kWh)',
+    subtitle: `Annual operating cost for a family of 4 (64 gallons hot water daily at ${RATE_CENTS_LABEL})`,
     badge: '72% Bill Cut',
     badgeType: 'success',
     items: [
       {
         label: 'Standard 50-Gal Electric Resistance (4,000 kWh/yr)',
-        displayValue: '$737.60 / yr',
-        value: 737.6,
+        displayValue: `${kwhUsd(4000)} / yr`,
+        value: kwhCost(4000),
         color: 'danger',
         subLabel: '4,500W dual resistance heating elements operating at UEF 0.92',
       },
       {
         label: 'High-Efficiency Electric Resistance (3,500 kWh/yr)',
-        displayValue: '$645.40 / yr',
-        value: 645.4,
+        displayValue: `${kwhUsd(3500)} / yr`,
+        value: kwhCost(3500),
         color: 'warning',
         subLabel: 'Extra tank foam insulation reducing thermal standby loss',
       },
       {
         label: 'ENERGY STAR Hybrid Heat Pump Water Heater (1,100 kWh/yr)',
-        displayValue: '$202.84 / yr',
-        value: 202.84,
+        displayValue: `${kwhUsd(1100)} / yr`,
+        value: kwhCost(1100),
         color: 'success',
         highlight: true,
-        badge: 'Saves $534.76/yr',
+        badge: `Saves $${(kwhCost(4000) - kwhCost(1100)).toFixed(2)}/yr`,
         subLabel: 'UEF 3.75+ heat pump extracts ambient room heat to warm water',
       },
     ],
@@ -361,35 +375,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-a-pool-pump': {
     title: 'Pool Pump Seasonal Operating Cost Comparison',
-    subtitle: 'Estimated 20-week summer pool season electricity expense at 16.5¢/kWh',
+    subtitle: `Estimated 20-week summer pool season electricity expense at ${RATE_CENTS_LABEL}`,
     badge: '80% Savings Potential',
     badgeType: 'success',
     items: [
       {
         label: '1.5 HP Single-Speed (1,800W, 8h/day)',
-        displayValue: '$332.64',
-        value: 332.64,
+        displayValue: kwhUsd(14.4 * 140),
+        value: kwhCost(14.4 * 140),
         color: 'danger',
         subLabel: '14.4 kWh/day · High turbulent pipe friction & constant full RPM',
       },
       {
         label: '1.0 HP Single-Speed (1,200W, 8h/day)',
-        displayValue: '$221.76',
-        value: 221.76,
+        displayValue: kwhUsd(9.6 * 140),
+        value: kwhCost(9.6 * 140),
         color: 'warning',
         subLabel: '9.6 kWh/day · Standard baseline single-speed motor',
       },
       {
         label: 'Variable Speed @ Medium RPM (450W, 12h/day)',
-        displayValue: '$124.74',
-        value: 124.74,
+        displayValue: kwhUsd(5.4 * 140),
+        value: kwhCost(5.4 * 140),
         color: 'primary',
         subLabel: '5.4 kWh/day · 62.5% seasonal savings vs. 1.5 HP baseline',
       },
       {
         label: 'Variable Speed @ Low RPM (180W, 16h/day)',
-        displayValue: '$66.53',
-        value: 66.53,
+        displayValue: kwhUsd(2.88 * 140),
+        value: kwhCost(2.88 * 140),
         color: 'success',
         highlight: true,
         badge: 'Best Efficiency',
@@ -402,28 +416,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-a-dehumidifier': {
     title: 'Dehumidifier Monthly Cost: Duty Cycle & Efficiency Impact',
-    subtitle: '50-pint basement dehumidifier electricity cost across operating modes at 18.44¢/kWh',
+    subtitle: `50-pint basement dehumidifier electricity cost across operating modes at ${RATE_CENTS_LABEL}`,
     badge: 'Basement Humidity',
     badgeType: 'primary',
     items: [
       {
         label: 'Continuous 24/7 Run (550W @ 30% Relative Humidity setting)',
-        displayValue: '$73.02 / mo',
-        value: 73.02,
+        displayValue: `${kwhUsd(396)} / mo`,
+        value: kwhCost(396),
         color: 'danger',
         subLabel: '396 kWh/mo · Compressor never cycles off attempting impossible dryness',
       },
       {
         label: 'Standard 12h/day Cycling (550W @ 50% RH setting)',
-        displayValue: '$36.51 / mo',
-        value: 36.51,
+        displayValue: `${kwhUsd(198)} / mo`,
+        value: kwhCost(198),
         color: 'warning',
         subLabel: '198 kWh/mo · Proper mold-prevention setting with cycling',
       },
       {
         label: 'ENERGY STAR Most Efficient (420W @ 50% RH setting)',
-        displayValue: '$27.88 / mo',
-        value: 27.88,
+        displayValue: `${kwhUsd(151.2)} / mo`,
+        value: kwhCost(151.2),
         color: 'success',
         highlight: true,
         badge: '23.6% Savings',
@@ -436,35 +450,33 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-to-calculate-electricity-cost-per-kwh-from-your-bill': {
     title: 'Electric Bill Breakdown: Generation vs Delivery vs Fixed Fees',
-    subtitle:
-      'Components of an all-in effective electricity rate on a $184.40 statement (1,000 kWh)',
+    subtitle: `Components of an all-in effective electricity rate on a ${kwhUsd(1000)} statement (1,000 kWh)`,
     badge: 'All-In Rate Anatomy',
     badgeType: 'primary',
     items: [
       {
         label: 'Electricity Generation / Supply Charge',
-        displayValue: '9.50¢ / kWh (51.5%)',
+        displayValue: `9.50¢ / kWh (${((9.5 / RATE_CENTS) * 100).toFixed(1)}%)`,
         value: 9.5,
         color: 'primary',
         subLabel: 'Cost of fuel and power plants producing electricity',
       },
       {
         label: 'Transmission & Distribution Delivery Charge',
-        displayValue: '6.50¢ / kWh (35.2%)',
+        displayValue: `6.50¢ / kWh (${((6.5 / RATE_CENTS) * 100).toFixed(1)}%)`,
         value: 6.5,
         color: 'warning',
         subLabel: 'Poles, wires, substations, and line maintenance',
       },
       {
         label: 'Riders, Environmental Mandates & Local Taxes',
-        displayValue: '2.44¢ / kWh (13.3%)',
-        value: 2.44,
+        displayValue: `${(RATE_CENTS - 16.0).toFixed(2)}¢ / kWh (${(((RATE_CENTS - 16.0) / RATE_CENTS) * 100).toFixed(1)}%)`,
+        value: Number((RATE_CENTS - 16.0).toFixed(2)),
         color: 'danger',
         subLabel: 'State regulatory surcharges, franchise fees, and local sales tax',
       },
     ],
-    footerNote:
-      'Formula: True All-In Rate (¢/kWh) = (Total Bill Amount in USD ÷ Total Billing kWh) × 100 = 18.44¢/kWh.',
+    footerNote: `Formula: True All-In Rate (¢/kWh) = (Total Bill Amount in USD ÷ Total Billing kWh) × 100 = ${RATE_CENTS_LABEL}.`,
   },
 
   'why-is-my-electric-bill-high-when-usage-is-low': {
@@ -542,14 +554,14 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
         displayValue: '1.5 kW × 10h = 15.0 kWh',
         value: 15.0,
         color: 'danger',
-        subLabel: 'Continuous high power draw equals significant energy volume ($2.77)',
+        subLabel: `Continuous high power draw equals significant energy volume (${kwhUsd(15.0)})`,
       },
       {
         label: '3,000W Central AC Running for 2 Hours',
         displayValue: '3.0 kW × 2h = 6.0 kWh',
         value: 6.0,
         color: 'warning',
-        subLabel: 'Higher power speed but shorter runtime equals moderate energy ($1.11)',
+        subLabel: `Higher power speed but shorter runtime equals moderate energy (${kwhUsd(6.0)})`,
       },
       {
         label: '100W TV Running for 10 Hours',
@@ -558,7 +570,7 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
         color: 'success',
         highlight: true,
         badge: 'Low Energy',
-        subLabel: 'Low power draw equals negligible billing impact ($0.18)',
+        subLabel: `Low power draw equals negligible billing impact (${kwhUsd(1.0)})`,
       },
     ],
     footerNote:
@@ -574,23 +586,23 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: '34-Day Extended Cycle (1,020 kWh consumed)',
-        displayValue: '$188.09 / statement',
-        value: 188.09,
+        displayValue: `${kwhUsd(1020)} / statement`,
+        value: kwhCost(1020),
         color: 'danger',
         subLabel:
           '6 extra billing days increases statement by +21.4% with zero change in daily habits',
       },
       {
         label: '30-Day Standard Cycle (900 kWh consumed)',
-        displayValue: '$165.96 / statement',
-        value: 165.96,
+        displayValue: `${kwhUsd(900)} / statement`,
+        value: kwhCost(900),
         color: 'warning',
         subLabel: 'Standard monthly baseline billing duration',
       },
       {
         label: '28-Day Short Cycle (840 kWh consumed)',
-        displayValue: '$154.90 / statement',
-        value: 154.9,
+        displayValue: `${kwhUsd(840)} / statement`,
+        value: kwhCost(840),
         color: 'success',
         highlight: true,
         badge: 'Fewer Days',
@@ -603,28 +615,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-dishwasher-use': {
     title: 'Dishwasher Electricity Consumption: Wash Cycle vs Heated Dry',
-    subtitle: 'Electrical breakdown per wash load at national average 18.44¢/kWh',
+    subtitle: `Electrical breakdown per wash load at national average ${RATE_CENTS_LABEL}`,
     badge: 'Cycle Breakdown',
     badgeType: 'primary',
     items: [
       {
         label: 'Pots & Pans Heavy Cycle + Heated Dry (2.0 kWh / load)',
-        displayValue: '$0.37 / load · $79/yr',
-        value: 79.0,
+        displayValue: `${kwhUsd(2.0)} / load · $${Math.round(kwhCost(2.0 * 215))}/yr`,
+        value: Math.round(kwhCost(2.0 * 215)),
         color: 'danger',
         subLabel: 'Water heating to 140°F + 800W heating element baking dishes dry',
       },
       {
         label: 'Normal Wash Cycle + Heated Dry (1.3 kWh / load)',
-        displayValue: '$0.24 / load · $51/yr',
-        value: 51.0,
+        displayValue: `${kwhUsd(1.3)} / load · $${Math.round(kwhCost(1.3 * 215))}/yr`,
+        value: Math.round(kwhCost(1.3 * 215)),
         color: 'warning',
         subLabel: 'Standard baseline dishwasher cycle (215 loads/year)',
       },
       {
         label: 'ENERGY STAR Normal Wash + Air Dry (0.85 kWh / load)',
-        displayValue: '$0.16 / load · $34/yr',
-        value: 34.0,
+        displayValue: `${kwhUsd(0.85)} / load · $${Math.round(kwhCost(0.85 * 215))}/yr`,
+        value: Math.round(kwhCost(0.85 * 215)),
         color: 'success',
         highlight: true,
         badge: '52% Savings',
@@ -637,32 +649,32 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-washing-machine-use': {
     title: 'Washing Machine Energy: Water Temperature Comparison',
-    subtitle: 'Total electricity used per wash load (including water heater draw at 18.44¢/kWh)',
+    subtitle: `Total electricity used per wash load (including water heater draw at ${RATE_CENTS_LABEL})`,
     badge: 'Cold Water ROI',
     badgeType: 'success',
     items: [
       {
         label: 'Hot Water Wash / Warm Rinse (4.5 kWh total / load)',
-        displayValue: '$0.83 / load · $249/yr',
-        value: 249.0,
+        displayValue: `${kwhUsd(4.5)} / load · $${Math.round(kwhCost(4.5 * 300))}/yr`,
+        value: Math.round(kwhCost(4.5 * 300)),
         color: 'danger',
         subLabel: '90% of electricity is used by the water heater to heat 25 gallons of water',
       },
       {
         label: 'Warm Water Wash / Cold Rinse (2.0 kWh total / load)',
-        displayValue: '$0.37 / load · $111/yr',
-        value: 111.0,
+        displayValue: `${kwhUsd(2.0)} / load · $${Math.round(kwhCost(2.0 * 300))}/yr`,
+        value: Math.round(kwhCost(2.0 * 300)),
         color: 'warning',
         subLabel: 'Standard mixed temperature cycle across 300 annual loads',
       },
       {
         label: 'Cold Water Wash (0.35 kWh total / load)',
-        displayValue: '$0.06 / load · $19/yr',
-        value: 19.0,
+        displayValue: `${kwhUsd(0.35)} / load · $${Math.round(kwhCost(0.35 * 300))}/yr`,
+        value: Math.round(kwhCost(0.35 * 300)),
         color: 'success',
         highlight: true,
         badge: '92% Savings',
-        subLabel: 'Motor-only electric draw saves $230/year with modern cold detergents',
+        subLabel: `Motor-only electric draw saves $${Math.round(kwhCost(4.5 * 300)) - Math.round(kwhCost(0.35 * 300))}/year with modern cold detergents`,
       },
     ],
     footerNote:
@@ -671,35 +683,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-does-it-cost-to-run-an-electric-oven': {
     title: 'Electric Cooking Operating Cost: Oven vs Range vs Microwave',
-    subtitle: 'Electricity cost to cook a standard 1-hour family meal at 18.44¢/kWh',
+    subtitle: `Electricity cost to cook a standard 1-hour family meal at ${RATE_CENTS_LABEL}`,
     badge: 'Cooking Efficiency',
     badgeType: 'primary',
     items: [
       {
         label: 'Electric Oven Preheating & Baking @ 375°F (3,000W for 1 hour)',
-        displayValue: '$0.46 / meal · $13.80/mo',
-        value: 13.8,
+        displayValue: `${kwhUsd(2.5)} / meal · ${kwhUsd(2.5 * 30)}/mo`,
+        value: kwhCost(2.5 * 30),
         color: 'danger',
         subLabel: '2.5 kWh/use · Heating large 5.0 cu.ft. insulated steel cavity',
       },
       {
         label: 'Electric Range Stovetop Burner (1,500W for 45 min)',
-        displayValue: '$0.21 / meal · $6.30/mo',
-        value: 6.3,
+        displayValue: `${kwhUsd(1.13)} / meal · ${kwhUsd(1.13 * 30)}/mo`,
+        value: kwhCost(1.13 * 30),
         color: 'warning',
         subLabel: '1.13 kWh/use · Direct pan contact cooking on stovetop',
       },
       {
         label: 'Air Fryer / Convection Countertop Oven (1,500W for 25 min)',
-        displayValue: '$0.12 / meal · $3.60/mo',
-        value: 3.6,
+        displayValue: `${kwhUsd(0.63)} / meal · ${kwhUsd(0.63 * 30)}/mo`,
+        value: kwhCost(0.63 * 30),
         color: 'primary',
         subLabel: '0.63 kWh/use · Compact chamber with rapid convection air circulation',
       },
       {
         label: 'Microwave Oven (1,200W for 10 min)',
-        displayValue: '$0.04 / meal · $1.20/mo',
-        value: 1.2,
+        displayValue: `${kwhUsd(0.2)} / meal · ${kwhUsd(0.2 * 30)}/mo`,
+        value: kwhCost(0.2 * 30),
         color: 'success',
         highlight: true,
         badge: 'Lowest Cooking Draw',
@@ -712,35 +724,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-ceiling-fan-use': {
     title: 'Ceiling Fan vs Air Conditioner Cooling Cost Comparison',
-    subtitle: 'Operating cost per hour and month to achieve perceived comfort at 18.44¢/kWh',
+    subtitle: `Operating cost per hour and month to achieve perceived comfort at ${RATE_CENTS_LABEL}`,
     badge: 'Wind Chill Effect',
     badgeType: 'success',
     items: [
       {
         label: 'Central Air Conditioner (3,500 Watts continuous)',
-        displayValue: '$0.65 / hour ($156/mo)',
-        value: 156.0,
+        displayValue: `$${(3.5 * RATE_USD).toFixed(2)} / hour ($${Math.round(kwhCost(3.5 * 240))}/mo)`,
+        value: Math.round(kwhCost(3.5 * 240)),
         color: 'danger',
         subLabel: 'Compressor extracts thermal heat energy from indoor air',
       },
       {
         label: 'Window Air Conditioner (1,200 Watts)',
-        displayValue: '$0.22 / hour ($53/mo)',
-        value: 53.0,
+        displayValue: `$${(1.2 * RATE_USD).toFixed(2)} / hour ($${Math.round(kwhCost(1.2 * 240))}/mo)`,
+        value: Math.round(kwhCost(1.2 * 240)),
         color: 'warning',
         subLabel: 'Single room cooling compressor unit',
       },
       {
         label: 'Standard AC-Motor Ceiling Fan (75 Watts on High)',
-        displayValue: '$0.014 / hour ($3.32/mo)',
-        value: 3.32,
+        displayValue: `$${(0.075 * RATE_USD).toFixed(3)} / hour (${kwhUsd(0.075 * 240)}/mo)`,
+        value: kwhCost(0.075 * 240),
         color: 'primary',
         subLabel: 'Moves air to create 4°F evaporative skin cooling sensation',
       },
       {
         label: 'Modern DC-Motor Ceiling Fan (25 Watts on High)',
-        displayValue: '$0.005 / hour ($1.11/mo)',
-        value: 1.11,
+        displayValue: `$${(0.025 * RATE_USD).toFixed(3)} / hour (${kwhUsd(0.025 * 240)}/mo)`,
+        value: kwhCost(0.025 * 240),
         color: 'success',
         highlight: true,
         badge: '98% Less Power',
@@ -753,35 +765,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-an-electric-kettle-use': {
     title: 'Electric Kettle vs Stovetop Water Boiling Efficiency',
-    subtitle: 'Cost and time to boil 1 Liter of water at 18.44¢/kWh',
+    subtitle: `Cost and time to boil 1 Liter of water at ${RATE_CENTS_LABEL}`,
     badge: 'Thermal Directness',
     badgeType: 'success',
     items: [
       {
         label: 'Gas Stovetop Burner (40% thermal efficiency · 8 minutes)',
-        displayValue: '$0.035 / boil · 800 BTU',
-        value: 3.5,
+        displayValue: `$${(0.008 * GAS_THERM).toFixed(3)} / boil · 800 BTU`,
+        value: Number((0.008 * GAS_THERM * 100).toFixed(2)),
         color: 'danger',
         subLabel: '60% of heat escapes around the kettle into kitchen ambient air',
       },
       {
         label: 'Electric Coil Stovetop (70% efficiency · 6 minutes)',
-        displayValue: '$0.028 / boil · 0.15 kWh',
-        value: 2.8,
+        displayValue: `$${(0.15 * RATE_USD).toFixed(3)} / boil · 0.15 kWh`,
+        value: Number((0.15 * RATE_CENTS).toFixed(2)),
         color: 'warning',
         subLabel: 'Must heat metal burner element and kettle bottom first',
       },
       {
         label: 'Electric Kettle Submerged Element (85% efficiency · 3.5 min)',
-        displayValue: '$0.021 / boil · 0.11 kWh',
-        value: 2.1,
+        displayValue: `$${(0.11 * RATE_USD).toFixed(3)} / boil · 0.11 kWh`,
+        value: Number((0.11 * RATE_CENTS).toFixed(2)),
         color: 'primary',
         subLabel: 'Heating coil is immersed directly in the water inside insulated jug',
       },
       {
         label: 'Induction Cooktop (90% magnetic efficiency · 2.5 min)',
-        displayValue: '$0.018 / boil · 0.10 kWh',
-        value: 1.8,
+        displayValue: `$${(0.1 * RATE_USD).toFixed(3)} / boil · 0.10 kWh`,
+        value: Number((0.1 * RATE_CENTS).toFixed(2)),
         color: 'success',
         highlight: true,
         badge: 'Fastest & Greenest',
@@ -828,35 +840,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-window-air-conditioner-use': {
     title: 'Window AC Monthly Cost by Room Size & Sizing (BTU)',
-    subtitle: 'Estimated monthly cost based on 8 hours daily run at 65% duty cycle (18.44¢/kWh)',
+    subtitle: `Estimated monthly cost based on 8 hours daily run at 65% duty cycle (${RATE_CENTS_LABEL})`,
     badge: 'Room Sizing Guide',
     badgeType: 'primary',
     items: [
       {
         label: 'Large Living Area (18,000 BTU @ 1,500W · 550+ sq ft)',
-        displayValue: '$43.15 / mo',
-        value: 43.15,
+        displayValue: `${kwhUsd(234)} / mo`,
+        value: kwhCost(234),
         color: 'danger',
         subLabel: '234 kWh/mo · Heavy-duty 240V window unit',
       },
       {
         label: 'Medium Living Room (12,000 BTU @ 1,050W · 350-450 sq ft)',
-        displayValue: '$30.20 / mo',
-        value: 30.2,
+        displayValue: `${kwhUsd(163.8)} / mo`,
+        value: kwhCost(163.8),
         color: 'warning',
         subLabel: '163.8 kWh/mo · Standard living room 120V air conditioner',
       },
       {
         label: 'Medium Bedroom (8,000 BTU @ 670W · 250-350 sq ft)',
-        displayValue: '$19.27 / mo',
-        value: 19.27,
+        displayValue: `${kwhUsd(104.5)} / mo`,
+        value: kwhCost(104.5),
         color: 'primary',
         subLabel: '104.5 kWh/mo · Master bedroom window cooling',
       },
       {
         label: 'Small Bedroom (5,000 BTU @ 450W · 100-150 sq ft)',
-        displayValue: '$12.94 / mo',
-        value: 12.94,
+        displayValue: `${kwhUsd(70.2)} / mo`,
+        value: kwhCost(70.2),
         color: 'success',
         highlight: true,
         badge: 'Compact Cooling',
@@ -895,29 +907,29 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'Electric Resistance Baseboards / Space Heaters (COP = 1.0)',
-        displayValue: '$54.04 / MMBtu',
-        value: 54.04,
+        displayValue: `${kwhUsd(293.071)} / MMBtu`,
+        value: kwhCost(293.071),
         color: 'danger',
         subLabel: '100% efficient · 1 kWh of electricity generates 3,412 BTU of heat',
       },
       {
-        label: 'Standard 80% AFUE Gas Furnace ($19.73/Mcf gas rate)',
-        displayValue: '$23.81 / MMBtu',
-        value: 23.81,
+        label: `Standard 80% AFUE Gas Furnace (${GAS_MCF_LABEL} gas rate)`,
+        displayValue: `$${((12.5 * GAS_MCF) / 10.36).toFixed(2)} / MMBtu`,
+        value: Number(((12.5 * GAS_MCF) / 10.36).toFixed(2)),
         color: 'warning',
         subLabel: 'Standard residential gas furnace heating cost (12.50 therms input)',
       },
       {
         label: 'Standard Air-Source Heat Pump (COP = 3.0 @ 47°F outdoor)',
-        displayValue: '$18.01 / MMBtu',
-        value: 18.01,
+        displayValue: `${kwhUsd(293.071 / 3.0)} / MMBtu`,
+        value: kwhCost(293.071 / 3.0),
         color: 'primary',
         subLabel: '300% efficient · Moves 3 units of ambient outdoor heat per unit of power',
       },
       {
         label: 'Cold-Climate Inverter Heat Pump (COP = 3.8+)',
-        displayValue: '$14.22 / MMBtu',
-        value: 14.22,
+        displayValue: `${kwhUsd(293.071 / 3.8)} / MMBtu`,
+        value: kwhCost(293.071 / 3.8),
         color: 'success',
         highlight: true,
         badge: '73.7% Savings vs Resistance',
@@ -930,36 +942,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-central-air-conditioning-use': {
     title: 'Central Air Conditioner Electricity Draw by System Tonnage',
-    subtitle:
-      'Hourly and monthly electricity consumption at standard 14.3 SEER2 rating (18.44¢/kWh)',
+    subtitle: `Hourly and monthly electricity consumption at standard 14.3 SEER2 rating (${RATE_CENTS_LABEL})`,
     badge: 'Cooling Capacity',
     badgeType: 'primary',
     items: [
       {
         label: '5-Ton Central AC System (60,000 BTU @ 4,195W draw)',
-        displayValue: '$185.00 / mo',
-        value: 185.0,
+        displayValue: `${kwhUsd(1006)} / mo`,
+        value: kwhCost(1006),
         color: 'danger',
         subLabel: '1,006 kWh/mo · Large 3,000+ sq.ft. home cooling load',
       },
       {
         label: '4-Ton Central AC System (48,000 BTU @ 3,356W draw)',
-        displayValue: '$148.00 / mo',
-        value: 148.0,
+        displayValue: `${kwhUsd(805)} / mo`,
+        value: kwhCost(805),
         color: 'warning',
         subLabel: '805 kWh/mo · Standard 2,400 sq.ft. two-story home',
       },
       {
         label: '3-Ton Central AC System (36,000 BTU @ 2,517W draw)',
-        displayValue: '$111.00 / mo',
-        value: 111.0,
+        displayValue: `${kwhUsd(604)} / mo`,
+        value: kwhCost(604),
         color: 'primary',
         subLabel: '604 kWh/mo · Standard 1,800 sq.ft. single-family home',
       },
       {
         label: '2-Ton Central AC System (24,000 BTU @ 1,678W draw)',
-        displayValue: '$74.00 / mo',
-        value: 74.0,
+        displayValue: `${kwhUsd(402)} / mo`,
+        value: kwhCost(402),
         color: 'success',
         highlight: true,
         badge: 'Compact Home',
@@ -972,28 +983,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-ductless-mini-split-use': {
     title: 'Ductless Mini-Split vs Central AC Seasonal Efficiency',
-    subtitle: 'Seasonal cooling and heating operating cost comparison (18.44¢/kWh)',
+    subtitle: `Seasonal cooling and heating operating cost comparison (${RATE_CENTS_LABEL})`,
     badge: 'Zoned Inverter Tech',
     badgeType: 'success',
     items: [
       {
         label: 'Ducted Central AC System with Duct Losses (14.3 SEER2)',
-        displayValue: '$557.00 / season',
-        value: 557.0,
+        displayValue: `${kwhUsd(3020)} / season`,
+        value: kwhCost(3020),
         color: 'danger',
         subLabel: '20% to 30% of cooling energy is lost through duct thermal leakage in hot attics',
       },
       {
         label: 'Standard Ductless Mini-Split (20 SEER2 Rating)',
-        displayValue: '$398.00 / season',
-        value: 398.0,
+        displayValue: `${kwhUsd(2158)} / season`,
+        value: kwhCost(2158),
         color: 'primary',
         subLabel: 'Zero ductwork losses + variable-speed inverter compressor matching exact load',
       },
       {
         label: 'Ultra-High Efficiency Multi-Zone Mini-Split (28+ SEER2)',
-        displayValue: '$284.00 / season',
-        value: 284.0,
+        displayValue: `${kwhUsd(1540)} / season`,
+        value: kwhCost(1540),
         color: 'success',
         highlight: true,
         badge: '49% Savings vs Central',
@@ -1006,28 +1017,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-a-heat-pump-use': {
     title: 'Heat Pump Electricity Consumption: Cooling vs Heating Mode',
-    subtitle: 'Estimated monthly kWh consumption across seasons for a 3-ton heat pump (18.44¢/kWh)',
+    subtitle: `Estimated monthly kWh consumption across seasons for a 3-ton heat pump (${RATE_CENTS_LABEL})`,
     badge: 'Year-Round HVAC',
     badgeType: 'primary',
     items: [
       {
         label: 'Winter Heating Mode with Auxiliary Heat Strips (COP = 1.8)',
-        displayValue: '$221.28 / mo (1,200 kWh)',
-        value: 221.28,
+        displayValue: `${kwhUsd(1200)} / mo (1,200 kWh)`,
+        value: kwhCost(1200),
         color: 'danger',
         subLabel: '10 kW emergency resistance heat strips cycling during sub-freezing weather',
       },
       {
         label: 'Summer Cooling Mode (16 SEER2 · 700 kWh/mo)',
-        displayValue: '$129.08 / mo',
-        value: 129.08,
+        displayValue: `${kwhUsd(700)} / mo`,
+        value: kwhCost(700),
         color: 'warning',
         subLabel: 'Standard whole-home summer mechanical air conditioning load',
       },
       {
         label: 'Spring/Fall Mild Heating Mode (COP = 3.5 · 400 kWh/mo)',
-        displayValue: '$73.76 / mo',
-        value: 73.76,
+        displayValue: `${kwhUsd(400)} / mo`,
+        value: kwhCost(400),
         color: 'success',
         highlight: true,
         badge: 'Peak COP Efficiency',
@@ -1040,28 +1051,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-an-electric-furnace-use': {
     title: 'Electric Furnace vs Heat Pump Heating Electricity Demand',
-    subtitle: 'Hourly power draw and monthly winter electricity bill impact (18.44¢/kWh)',
+    subtitle: `Hourly power draw and monthly winter electricity bill impact (${RATE_CENTS_LABEL})`,
     badge: 'Immense Heating Draw',
     badgeType: 'primary',
     items: [
       {
         label: '20 kW Electric Furnace (Full capacity active in cold climate)',
-        displayValue: '$3.69 / hour ($553/mo)',
-        value: 553.0,
+        displayValue: `$${(20 * RATE_USD).toFixed(2)} / hour ($${Math.round(kwhCost(3000))}/mo)`,
+        value: Math.round(kwhCost(3000)),
         color: 'danger',
         subLabel: '20,000 Watts continuous draw · 3,000 kWh/month severe winter bill shock',
       },
       {
         label: '15 kW Electric Furnace (Moderate home heating demand)',
-        displayValue: '$2.77 / hour ($415/mo)',
-        value: 415.0,
+        displayValue: `$${(15 * RATE_USD).toFixed(2)} / hour ($${Math.round(kwhCost(2250))}/mo)`,
+        value: Math.round(kwhCost(2250)),
         color: 'danger',
         subLabel: '15,000 Watts continuous draw · 2,250 kWh/month',
       },
       {
         label: 'Inverter Heat Pump System (3.5 kW electrical draw warming same home)',
-        displayValue: '$0.65 / hour ($145/mo)',
-        value: 145.0,
+        displayValue: `$${(3.5 * RATE_USD).toFixed(2)} / hour ($${Math.round(kwhCost(786))}/mo)`,
+        value: Math.round(kwhCost(786)),
         color: 'success',
         highlight: true,
         badge: '73.8% Bill Reduction',
@@ -1074,35 +1085,35 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-much-electricity-does-electric-baseboard-heating-use': {
     title: 'Electric Baseboard Heating Cost by Room Size & Wattage',
-    subtitle: 'Monthly electricity cost per room at 8 hours daily runtime (18.44¢/kWh)',
+    subtitle: `Monthly electricity cost per room at 8 hours daily runtime (${RATE_CENTS_LABEL})`,
     badge: 'Resistance Heating',
     badgeType: 'primary',
     items: [
       {
         label: 'Large Living Area (2,500W 8-ft baseboard heater)',
-        displayValue: '$110.64 / mo',
-        value: 110.64,
+        displayValue: `${kwhUsd(600)} / mo`,
+        value: kwhCost(600),
         color: 'danger',
         subLabel: '600 kWh/mo per individual room heating circuit',
       },
       {
         label: 'Master Bedroom (1,500W 5-ft baseboard heater)',
-        displayValue: '$66.38 / mo',
-        value: 66.38,
+        displayValue: `${kwhUsd(360)} / mo`,
+        value: kwhCost(360),
         color: 'warning',
         subLabel: '360 kWh/mo · Standard bedroom heating load',
       },
       {
         label: 'Small Bedroom / Office (1,000W 4-ft baseboard heater)',
-        displayValue: '$44.26 / mo',
-        value: 44.26,
+        displayValue: `${kwhUsd(240)} / mo`,
+        value: kwhCost(240),
         color: 'primary',
         subLabel: '240 kWh/mo · Supplemental room heating',
       },
       {
         label: 'Bathroom (500W 2-ft baseboard heater)',
-        displayValue: '$22.13 / mo',
-        value: 22.13,
+        displayValue: `${kwhUsd(120)} / mo`,
+        value: kwhCost(120),
         color: 'success',
         highlight: true,
         badge: 'Small Zone',
@@ -1157,7 +1168,7 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'Leaving AC Running Constant @ 72°F All Day',
-        displayValue: '28.5 kWh / day ($5.25)',
+        displayValue: `28.5 kWh / day (${kwhUsd(28.5)})`,
         value: 28.5,
         color: 'danger',
         subLabel:
@@ -1165,7 +1176,7 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       },
       {
         label: 'Smart Setback: Raising Thermostat to 78°F While Away',
-        displayValue: '21.5 kWh / day ($3.96)',
+        displayValue: `21.5 kWh / day (${kwhUsd(21.5)})`,
         value: 21.5,
         color: 'success',
         highlight: true,
@@ -1175,7 +1186,7 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       },
       {
         label: 'Turning AC Completely Off (Indoor Temp Reaches 86°F)',
-        displayValue: '20.2 kWh / day ($3.72)',
+        displayValue: `20.2 kWh / day (${kwhUsd(20.2)})`,
         value: 20.2,
         color: 'warning',
         subLabel:
@@ -1234,29 +1245,28 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
 
   'how-attic-insulation-affects-your-energy-bill': {
     title: 'Attic Insulation R-Value vs Annual HVAC Energy Cost',
-    subtitle:
-      'Annual heating and cooling cost for a 2,000 sq ft home across insulation levels (18.44¢/kWh)',
+    subtitle: `Annual heating and cooling cost for a 2,000 sq ft home across insulation levels (${RATE_CENTS_LABEL})`,
     badge: 'Thermal Barrier',
     badgeType: 'success',
     items: [
       {
         label: 'Poor / Degraded Attic Insulation (R-11 · 3.5 inches fiberglass)',
-        displayValue: '$1,650 / yr HVAC expense',
-        value: 1650.0,
+        displayValue: `$${Math.round(kwhCost(8950)).toLocaleString('en-US')} / yr HVAC expense`,
+        value: Math.round(kwhCost(8950)),
         color: 'danger',
         subLabel: 'Severe conductive heat transfer through attic ceiling drywall',
       },
       {
         label: 'Moderate Older Insulation (R-30 · 9 inches cellulose)',
-        displayValue: '$1,320 / yr ($330 saved)',
-        value: 1320.0,
+        displayValue: `$${Math.round(kwhCost(7160)).toLocaleString('en-US')} / yr ($${Math.round(kwhCost(8950)) - Math.round(kwhCost(7160))} saved)`,
+        value: Math.round(kwhCost(7160)),
         color: 'warning',
         subLabel: 'Standard 1990s building code baseline',
       },
       {
         label: 'DOE Recommended Attic Insulation (R-49 to R-60 · 16-18 inches)',
-        displayValue: '$1,070 / yr ($580 saved)',
-        value: 1070.0,
+        displayValue: `$${Math.round(kwhCost(5800)).toLocaleString('en-US')} / yr ($${Math.round(kwhCost(8950)) - Math.round(kwhCost(5800))} saved)`,
+        value: Math.round(kwhCost(5800)),
         color: 'success',
         highlight: true,
         badge: '35% Bill Reduction',
@@ -1268,43 +1278,43 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
   },
 
   'how-to-read-an-electric-bill-line-by-line': {
-    title: 'Electric Bill Line-Item Dollar Distribution ($184.40 Statement)',
+    title: `Electric Bill Line-Item Dollar Distribution (${kwhUsd(1000)} Statement)`,
     subtitle: 'Line-by-line breakdown of a typical 1,000 kWh monthly utility bill',
     badge: 'Statement Anatomy',
     badgeType: 'primary',
     items: [
       {
         label: 'Generation / Supply Energy Charge (1,000 kWh @ 9.50¢)',
-        displayValue: '$95.00 (51.5%)',
+        displayValue: `$95.00 (${((95 / kwhCost(1000)) * 100).toFixed(1)}%)`,
         value: 95.0,
         color: 'primary',
         subLabel: 'Actual cost of electricity commodity produced by power plants',
       },
       {
         label: 'Distribution & Grid Delivery Tariff (1,000 kWh @ 5.00¢)',
-        displayValue: '$50.00 (27.1%)',
+        displayValue: `$50.00 (${((50 / kwhCost(1000)) * 100).toFixed(1)}%)`,
         value: 50.0,
         color: 'warning',
         subLabel: 'Maintaining local neighborhood utility poles, wires, and transformers',
       },
       {
         label: 'Transmission Reliability Charge (1,000 kWh @ 1.50¢)',
-        displayValue: '$15.00 (8.1%)',
+        displayValue: `$15.00 (${((15 / kwhCost(1000)) * 100).toFixed(1)}%)`,
         value: 15.0,
         color: 'neutral',
         subLabel: 'High-voltage cross-state transmission lines and grid operators',
       },
       {
         label: 'Fixed Monthly Basic Service Fee',
-        displayValue: '$15.00 (8.1%)',
+        displayValue: `$15.00 (${((15 / kwhCost(1000)) * 100).toFixed(1)}%)`,
         value: 15.0,
         color: 'danger',
         subLabel: 'Customer accounting, metering, and billing administrative fee',
       },
       {
         label: 'State Mandates, Clean Energy Surcharges & Sales Tax',
-        displayValue: '$9.40 (5.1%)',
-        value: 9.4,
+        displayValue: `$${(kwhCost(1000) - 175).toFixed(2)} (${(((kwhCost(1000) - 175) / kwhCost(1000)) * 100).toFixed(1)}%)`,
+        value: Number((kwhCost(1000) - 175).toFixed(2)),
         color: 'neutral',
         subLabel: 'Public benefit riders, energy efficiency funds, and municipal sales taxes',
       },
@@ -1335,8 +1345,8 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       },
       {
         label: 'Flat Standard Tiered Rate (Comparison Baseline)',
-        displayValue: '18.44¢ / kWh',
-        value: 18.44,
+        displayValue: `${RATE_CENTS.toFixed(2)}¢ / kWh`,
+        value: RATE_CENTS,
         color: 'primary',
         subLabel: 'Non-varying standard utility rate all hours of day',
       },
@@ -1432,29 +1442,29 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'Month 3: Actual Read Catch-Up Statement (1,600 kWh billed)',
-        displayValue: '$295.04 (Catch-Up Spike)',
-        value: 295.04,
+        displayValue: `${kwhUsd(1600)} (Catch-Up Spike)`,
+        value: kwhCost(1600),
         color: 'danger',
         subLabel: 'Billed for true usage + 600 kWh accumulated under-billing from Months 1 & 2',
       },
       {
         label: 'Month 2: Estimated Statement (700 kWh estimated vs 1,000 actual)',
-        displayValue: '$129.08 (Under-Billed)',
-        value: 129.08,
+        displayValue: `${kwhUsd(700)} (Under-Billed)`,
+        value: kwhCost(700),
         color: 'warning',
         subLabel: 'Utility algorithm underestimated winter space heater heating load',
       },
       {
         label: 'Month 1: Estimated Statement (700 kWh estimated vs 1,000 actual)',
-        displayValue: '$129.08 (Under-Billed)',
-        value: 129.08,
+        displayValue: `${kwhUsd(700)} (Under-Billed)`,
+        value: kwhCost(700),
         color: 'warning',
         subLabel: 'Utility estimated usage based on mild previous year weather',
       },
       {
         label: 'True Consistent Monthly Usage (1,000 kWh actual each month)',
-        displayValue: '$184.40 / month True Cost',
-        value: 184.4,
+        displayValue: `${kwhUsd(1000)} / month True Cost`,
+        value: kwhCost(1000),
         color: 'success',
         highlight: true,
         badge: 'Actual Average',
@@ -1473,15 +1483,15 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'August Heatwave on Actual Billing (1,500 kWh used)',
-        displayValue: '$276.60 (Summer Spike)',
-        value: 276.6,
+        displayValue: `${kwhUsd(1500)} (Summer Spike)`,
+        value: kwhCost(1500),
         color: 'danger',
         subLabel: 'High air conditioning load creates severe cash flow shock on actual billing',
       },
       {
         label: 'Budget Billing Levelized Monthly Payment (All 12 Months)',
-        displayValue: '$165.78 / month (Fixed Pay)',
-        value: 165.78,
+        displayValue: `${kwhUsd(900)} / month (Fixed Pay)`,
+        value: kwhCost(900),
         color: 'success',
         highlight: true,
         badge: 'Predictable',
@@ -1490,8 +1500,8 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       },
       {
         label: 'April Mild Spring on Actual Billing (550 kWh used)',
-        displayValue: '$101.42 (Shoulder Low)',
-        value: 101.42,
+        displayValue: `${kwhUsd(550)} (Shoulder Low)`,
+        value: kwhCost(550),
         color: 'primary',
         subLabel: 'Low natural spring consumption builds credit reserve for summer',
       },
@@ -1547,15 +1557,15 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'High Gas Price Spike Month (+4.5¢/kWh fuel adjustment surcharge)',
-        displayValue: '$229.40 / mo (22.94¢ effective)',
-        value: 229.4,
+        displayValue: `$${((RATE_CENTS + 4.5) * 10).toFixed(2)} / mo (${(RATE_CENTS + 4.5).toFixed(2)}¢ effective)`,
+        value: Number(((RATE_CENTS + 4.5) * 10).toFixed(2)),
         color: 'danger',
         subLabel: 'Utility passes through elevated natural gas generation costs dollar-for-dollar',
       },
       {
         label: 'Normal Benchmark Month (+1.5¢/kWh fuel adjustment rider)',
-        displayValue: '$184.40 / mo (18.44¢ effective)',
-        value: 184.4,
+        displayValue: `${kwhUsd(1000)} / mo (${RATE_CENTS.toFixed(2)}¢ effective)`,
+        value: kwhCost(1000),
         color: 'primary',
         subLabel: 'Standard fuel surcharge baseline on 1,000 kWh consumption',
       },
@@ -1582,14 +1592,14 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
     items: [
       {
         label: 'Grid-Only Household (No Solar · 1,000 kWh grid import)',
-        displayValue: '$184.40 / mo',
-        value: 184.4,
+        displayValue: `${kwhUsd(1000)} / mo`,
+        value: kwhCost(1000),
         color: 'danger',
         subLabel: 'Full retail electricity purchase from utility grid',
       },
       {
         label: 'NEM 3.0 Net Billing Standalone Solar (Wholesale export credit)',
-        displayValue: '$88.50 / mo ($95.90 saved)',
+        displayValue: `$88.50 / mo ($${(kwhCost(1000) - 88.5).toFixed(2)} saved)`,
         value: 88.5,
         color: 'warning',
         subLabel:
@@ -1597,22 +1607,22 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       },
       {
         label: 'NEM 3.0 Net Billing + 10 kWh Battery Storage',
-        displayValue: '$36.88 / mo ($147.52 saved)',
-        value: 36.88,
+        displayValue: `${kwhUsd(200)} / mo ($${(kwhCost(1000) - kwhCost(200)).toFixed(2)} saved)`,
+        value: kwhCost(200),
         color: 'primary',
         subLabel: 'Stores daytime solar generation to avoid expensive evening grid electricity',
       },
       {
         label: 'Legacy NEM 1.0 / 2.0 (1:1 Full Retail Net Metering Credit)',
-        displayValue: '$36.88 / mo ($147.52 saved)',
-        value: 36.88,
+        displayValue: `${kwhUsd(200)} / mo ($${(kwhCost(1000) - kwhCost(200)).toFixed(2)} saved)`,
+        value: kwhCost(200),
         color: 'success',
         highlight: true,
         badge: 'Full 1:1 Credit',
-        subLabel: 'Every 1 kWh exported earns full 18.44¢ retail credit offsetting consumption',
+        subLabel: `Every 1 kWh exported earns full ${RATE_CENTS_LABEL} retail credit offsetting consumption`,
       },
     ],
     footerNote:
-      'NEM 3.0 Rule: Under Net Billing, pairing home battery storage increases financial solar savings by 65% compared to solar-only installations.',
+      'NEM 3.0 Rule: Under Net Billing, pairing home battery storage increases financial solar savings significantly compared to solar-only installations.',
   },
 };

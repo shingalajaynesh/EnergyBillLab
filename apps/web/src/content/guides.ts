@@ -1,4 +1,8 @@
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import type { PublicRouteHref } from '@/lib/routes';
+
+const NATIONAL_RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+const NATIONAL_RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
 
 export type GuideSource = {
   organization: string;
@@ -968,11 +972,10 @@ export const energyGuides: Record<string, GuideDefinition> = {
     title: 'Electric Kettle Power Consumption: kWh and Cost',
     h1Title: 'How Much Electricity Does an Electric Kettle Use?',
     breadcrumbLabel: 'Electric Kettle Electricity Cost',
-    description:
-      'A 1,200W electric kettle running for 5 minutes uses 0.1 kWh of electricity ($0.018 per boil at 18.44¢/kWh). Formula: (Watts × Hours ÷ 1,000) × Rate.',
+    description: `A 1,200W electric kettle running for 5 minutes uses 0.1 kWh of electricity ($${(0.1 * NATIONAL_RATE_USD).toFixed(3)} per boil at ${NATIONAL_RATE_CENTS.toFixed(2)}¢/kWh). Formula: (Watts × Hours ÷ 1,000) × Rate.`,
     eyebrow: 'Electric Kettle Energy Guide',
     datePublished: '2026-07-26',
-    updatedAt: '2026-08-05',
+    updatedAt: '2026-12-03',
     category: 'Appliance Benchmarks',
     primaryCalculatorHref: '/tools/appliance-energy-cost-calculator',
     primaryCalculatorLabel: 'Appliance Energy Cost Calculator',
@@ -981,7 +984,7 @@ export const energyGuides: Record<string, GuideDefinition> = {
     actionLabel: 'Calculate Electric Kettle Operating Cost',
     summaryTakeaways: [
       'A 1,200-watt electric kettle running for 5 minutes consumes exactly 0.10 kWh of electricity.',
-      'Boiling 1 liter of water costs approximately $0.018 to $0.023 per boil at the U.S. national average electricity rate (18.44¢/kWh).',
+      `Boiling 1 liter of water costs approximately $${(0.1 * NATIONAL_RATE_USD).toFixed(3)} to $${(0.125 * NATIONAL_RATE_USD).toFixed(3)} per boil at the U.S. national average electricity rate (${NATIONAL_RATE_CENTS.toFixed(2)}¢/kWh).`,
       'Overfilling an electric kettle by heating 1.7L when needing only 250mL for one cup of tea wastes up to 80% of the energy consumed during that boil session.',
     ],
     sections: [],

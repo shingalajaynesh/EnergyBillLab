@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { RefrigeratorContainer } from '@/features/refrigerator-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -27,8 +28,7 @@ export const metadata: Metadata = createPageMetadata({
 const faqs = [
   {
     question: 'How much electricity does a typical refrigerator use per year?',
-    answer:
-      'A modern standard residential refrigerator (20–25 cu ft) consumes between 400 and 600 kWh annually ($73 to $110/year at 18.4¢/kWh). Older refrigerators built before 2000 often consume 1,000 to 1,500 kWh per year ($184 to $276/year).',
+    answer: `A modern standard residential refrigerator (20–25 cu ft) consumes between 400 and 600 kWh annually ($${Math.round(400 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh)} to $${Math.round(600 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh)}/year at ${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh). Older refrigerators built before 2000 often consume 1,000 to 1,500 kWh per year ($${Math.round(1000 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh)} to $${Math.round(1500 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh)}/year).`,
   },
   {
     question: 'Why does refrigerator power draw vary throughout the day?',

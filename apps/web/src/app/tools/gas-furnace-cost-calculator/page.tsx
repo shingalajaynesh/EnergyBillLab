@@ -6,6 +6,7 @@ import { PageContainer } from '@/components/page-container';
 import { PageHeader } from '@/components/page-header';
 import { RelatedLinks } from '@/components/related-links';
 import { GasFurnaceCalculatorIsland } from '@/features/gas-furnace-calculator/components/gas-furnace-calculator-island';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { CANONICAL_NATURAL_GAS_SNAPSHOT } from '@/lib/constants/natural-gas';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
@@ -23,11 +24,14 @@ export const metadata: Metadata = createPageMetadata({
   path: '/tools/gas-furnace-cost-calculator',
 });
 
+const THERM_RATE = CANONICAL_NATURAL_GAS_SNAPSHOT.priceDollarsPerTherm;
+const ELEC_RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
+const ELEC_RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+
 const faqs = [
   {
     question: 'How do I calculate how much natural gas my furnace uses per hour?',
-    answer:
-      'Divide your furnace input rating in BTU/hr by 100,000 to find Therms consumed per full burner hour. For example, an 80,000 BTU/hr furnace burns 0.80 Therms per active hour ($2.04/hr at the July 2026 national residential average rate of $2.55/therm).',
+    answer: `Divide your furnace input rating in BTU/hr by 100,000 to find Therms consumed per full burner hour. For example, an 80,000 BTU/hr furnace burns 0.80 Therms per active hour ($${(0.8 * THERM_RATE).toFixed(2)}/hr at the ${CANONICAL_NATURAL_GAS_SNAPSHOT.reportingPeriodFormatted} national residential average rate of $${THERM_RATE.toFixed(2)}/therm).`,
   },
   {
     question: 'What is the difference between an 80% AFUE and 96% AFUE gas furnace?',
@@ -41,8 +45,7 @@ const faqs = [
   },
   {
     question: 'Is natural gas heating cheaper than electric resistance heat?',
-    answer:
-      'Yes. Natural gas delivered at $2.55 per therm provides 100,000 BTU of heat for $2.55. Delivering that same 100,000 BTU with electric resistance baseboards or space heaters (29.3 kWh at 18.31¢/kWh) costs $5.36—making natural gas nearly 52% cheaper per unit of thermal heat.',
+    answer: `Yes. Natural gas delivered at $${THERM_RATE.toFixed(2)} per therm provides 100,000 BTU of heat for $${THERM_RATE.toFixed(2)}. Delivering that same 100,000 BTU with electric resistance baseboards or space heaters (29.3 kWh at ${ELEC_RATE_CENTS.toFixed(2)}¢/kWh) costs $${(29.3 * ELEC_RATE_USD).toFixed(2)}—making natural gas about ${Math.round((1 - THERM_RATE / (29.3 * ELEC_RATE_USD)) * 100)}% cheaper per unit of raw thermal energy.`,
   },
 ];
 

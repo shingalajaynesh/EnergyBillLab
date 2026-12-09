@@ -28,18 +28,17 @@
   - KEPT - tankless vs storage vs heat pump water heater (no other page covers tankless), EV vs gas, whole-house fan, census division breakdown.
   - PASS - format, typecheck, lint, test (505 web), `build:web` (160/160 pages).
 - Insight rate freshness (December 3, 2026):
-  - Finding: 18 published insights calculate costs at the May 2026 EIA average (18.44¢/kWh) and label that data period; the canonical benchmark is now 18.16¢/kWh (August 2026).
+  - Finding: 18 published insights calculate costs at the May 2026 EIA average (18.44¢/kWh) and label that data period; the canonical benchmark is now 18.17¢/kWh (September 2026).
   - DONE - Added optional `costBenchmark` field to `InsightRecord`, set to `{ rateCentsPerKwh: 18.44, period: 'May 2026' }` on those 18 articles.
   - DONE - `apps/web/src/lib/insight-rate-update.ts` + article-page note: automatically shows the % difference vs `CANONICAL_ELECTRICITY_SNAPSHOT` (currently 1.5% lower) and disappears once they match. Figures themselves were not rewritten (accurate for their stated data period).
   - DONE - `apps/web/tests/insight-rate-update.test.ts` enforces that every published insight quoting 18.44 declares `costBenchmark`.
-  - PASS - format, typecheck, lint, test (508 web), `build:web` (160/160; note renders on 17 indexed articles).
-- Known follow-up: evergreen guide content still hardcodes 18.44¢/kWh — ~20 chart captions/values in `content/guides-visuals.ts`, the electric kettle guide, two guide examples (billing cycle, electric furnace), and the `compare-states` fallback rate.
+- Evergreen Rate Synchronization & September 2026 EIA Update (December 3, 2026):
+  - DONE - Updated `CANONICAL_ELECTRICITY_SNAPSHOT`, `HISTORICAL_ELECTRICITY_BENCHMARKS`, and `BUNDLED_STATE_RATES_SNAPSHOT` (all 52 geographies) to September 2026 EIA Table 5.3 / 5.6.A (`18.17¢/kWh`, released Nov 24, 2026) — aligning static fallbacks, calculator defaults, and Insight rate-update notes with the live database.
+  - DONE - Updated `CANONICAL_NATURAL_GAS_SNAPSHOT`, `HISTORICAL_NATURAL_GAS_BENCHMARKS` (adding August 2026 `$27.05/Mcf` and September 2026 `$26.05/Mcf`), and `BUNDLED_NATURAL_GAS_STATE_RATES_2026_09` (38 reporting states + 13 EIA Table 20 withheld/NA jurisdictions, released Nov 30, 2026).
+  - DONE - Eliminated all hardcoded `18.44¢/kWh`, `18.4¢/kWh`, `16.5¢/kWh`, `32.40¢/kWh`, `32.5¢/kWh`, `14.8¢/kWh`, `18.31¢/kWh`, and `$19.73/Mcf` rates across evergreen `content/guides-visuals.ts`, `content/guides.ts`, guide pages (`how-billing-cycle-length-affects-electricity-bills`, `how-much-electricity-does-an-electric-furnace-use`, `how-much-electricity-does-an-electric-kettle-use`), `/compare-states`, and all 10 calculator FAQ sections by computing values dynamically from canonical EIA constants.
+  - DONE - Synchronized `/data-sources` snapshot log and `sitemap.ts` `DEFAULT_LAST_MODIFIED` (`2026-12-03`).
 - Remaining before requesting AdSense review (earliest Dec 5, 2026):
-  1. Deploy and confirm state pages, redirects, merged guides, and archived insights live.
-  2. Submit the updated sitemap in Search Console; confirm indexing and real traffic.
+  1. Deploy updated commit and verify live routes, redirects, and September 2026 electricity & natural gas benchmarks.
+  2. Submit updated `sitemap.xml` (148 URLs) in Search Console and request AdSense review on/after Dec 5, 2026.
 - Governance: no Git write commands; all changes left unstaged.
-- Suggested Commits:
-  1. `feat(state-rates): replace templated state page boilerplate with data-derived per-state analysis`
-  2. `refactor(guides): consolidate 8 thin and overlapping guides into canonical pages with 308 redirects`
-  3. `refactor(insights): archive 3 overlapping insights with 308 redirects`
-  4. `feat(insights): show automatic rate-update note when article benchmark differs from current EIA rate`
+- Suggested Commit: `fix(data): sync September 2026 EIA electricity & natural gas benchmarks and eliminate stale rates across evergreen guides & calculators`

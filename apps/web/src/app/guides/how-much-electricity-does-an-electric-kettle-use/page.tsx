@@ -3,9 +3,16 @@ import Link from 'next/link';
 
 import { GuideArticleView } from '@/components/guide-article-view';
 import { energyGuides } from '@/content/guides';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
+import { BUNDLED_STATE_RATES_SNAPSHOT } from '@/lib/constants/state-rates-snapshot';
 import { createPageMetadata } from '@/lib/metadata';
 
 import styles from '@/components/guide-article-view.module.css';
+
+const NATIONAL_RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+const NATIONAL_RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
+const NATIONAL_RATE_USD_STR = `$${NATIONAL_RATE_USD.toFixed(4)}`;
+const CA_RATE_CENTS = BUNDLED_STATE_RATES_SNAPSHOT['CA']?.priceCentsPerKwh ?? 30.86;
 
 const guide = energyGuides['how-much-electricity-does-an-electric-kettle-use']!;
 
@@ -28,9 +35,14 @@ export default function GuideElectricKettleElectricityPage() {
         </p>
         <p>
           At the U.S. national average residential electricity rate of{' '}
-          <strong>18.44 cents per kWh</strong>, boiling a 1,200W kettle for 5 minutes costs
-          approximately <strong>$0.018 (1.8 cents) per boil</strong>. A 1,500W kettle running for 5
-          minutes consumes <strong>0.125 kWh</strong> ($0.023 per boil).
+          <strong>{NATIONAL_RATE_CENTS.toFixed(2)} cents per kWh</strong>, boiling a 1,200W kettle
+          for 5 minutes costs approximately{' '}
+          <strong>
+            ${(0.1 * NATIONAL_RATE_USD).toFixed(3)} ({(0.1 * NATIONAL_RATE_CENTS).toFixed(1)} cents)
+            per boil
+          </strong>
+          . A 1,500W kettle running for 5 minutes consumes <strong>0.125 kWh</strong> ($
+          {(0.125 * NATIONAL_RATE_USD).toFixed(3)} per boil).
         </p>
         <div className={styles.formulaBox}>
           <strong>Transparent Calculation:</strong>
@@ -41,7 +53,8 @@ export default function GuideElectricKettleElectricityPage() {
           <br />
           1.2 kW × 0.0833 hours ≈ <strong>0.10 kWh</strong>
           <br />
-          0.10 kWh × $0.1844/kWh = <strong>$0.0184 per boil</strong>
+          0.10 kWh × {NATIONAL_RATE_USD_STR}/kWh ={' '}
+          <strong>${(0.1 * NATIONAL_RATE_USD).toFixed(4)} per boil</strong>
         </div>
       </section>
 
@@ -52,14 +65,17 @@ export default function GuideElectricKettleElectricityPage() {
           Electric kettle power consumption depends strictly on heating element wattage (typically
           1,200W to 1,800W) and total operating runtime. The table below models energy consumption
           and cost across common wattage levels and usage schedules at the national average
-          electricity rate (18.44 ¢/kWh).
+          electricity rate ({NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh).
         </p>
         <div className={styles.tableWrapper}>
           <table
             aria-label="Electric kettle energy consumption and cost worked examples"
             className={styles.dataTable}
           >
-            <caption>Electric Kettle Energy & Cost Examples (18.44 ¢/kWh National Average)</caption>
+            <caption>
+              Electric Kettle Energy & Cost Examples ({NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh
+              National Average)
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Usage Scenario</th>
@@ -76,55 +92,56 @@ export default function GuideElectricKettleElectricityPage() {
                 <td>1,200 W</td>
                 <td>5 minutes (0.0833h)</td>
                 <td>0.100 kWh</td>
-                <td>$0.018</td>
-                <td>(1,200W × 0.0833h ÷ 1,000) × $0.1844</td>
+                <td>${(0.1 * NATIONAL_RATE_USD).toFixed(3)}</td>
+                <td>(1,200W × 0.0833h ÷ 1,000) × {NATIONAL_RATE_USD_STR}</td>
               </tr>
               <tr>
                 <td>High-Power 1,500W Kettle (Single Boil)</td>
                 <td>1,500 W</td>
                 <td>5 minutes (0.0833h)</td>
                 <td>0.125 kWh</td>
-                <td>$0.023</td>
-                <td>(1,500W × 0.0833h ÷ 1,000) × $0.1844</td>
+                <td>${(0.125 * NATIONAL_RATE_USD).toFixed(3)}</td>
+                <td>(1,500W × 0.0833h ÷ 1,000) × {NATIONAL_RATE_USD_STR}</td>
               </tr>
               <tr>
                 <td>Ultra-Fast 1,800W Kettle (Single Boil)</td>
                 <td>1,800 W</td>
                 <td>5 minutes (0.0833h)</td>
                 <td>0.150 kWh</td>
-                <td>$0.028</td>
-                <td>(1,800W × 0.0833h ÷ 1,000) × $0.1844</td>
+                <td>${(0.15 * NATIONAL_RATE_USD).toFixed(3)}</td>
+                <td>(1,800W × 0.0833h ÷ 1,000) × {NATIONAL_RATE_USD_STR}</td>
               </tr>
               <tr>
                 <td>Extended Boil / Multi-Liter (1,500W)</td>
                 <td>1,500 W</td>
                 <td>10 minutes (0.1667h)</td>
                 <td>0.250 kWh</td>
-                <td>$0.046</td>
-                <td>(1,500W × 0.1667h ÷ 1,000) × $0.1844</td>
+                <td>${(0.25 * NATIONAL_RATE_USD).toFixed(3)}</td>
+                <td>(1,500W × 0.1667h ÷ 1,000) × {NATIONAL_RATE_USD_STR}</td>
               </tr>
               <tr>
                 <td>Daily Use (3 Boils / Day @ 1,500W)</td>
                 <td>1,500 W</td>
                 <td>15 min/day (0.2500h)</td>
                 <td>0.375 kWh/day</td>
-                <td>$0.069 / day</td>
-                <td>(0.125 kWh × 3 boils) × $0.1844</td>
+                <td>${(0.375 * NATIONAL_RATE_USD).toFixed(3)} / day</td>
+                <td>(0.125 kWh × 3 boils) × {NATIONAL_RATE_USD_STR}</td>
               </tr>
               <tr>
                 <td>Monthly Household Use (30 Days)</td>
                 <td>1,500 W</td>
                 <td>450 min/mo (7.5000h)</td>
                 <td>11.250 kWh/mo</td>
-                <td>$2.07 / month</td>
-                <td>11.25 kWh × $0.1844/kWh</td>
+                <td>${(11.25 * NATIONAL_RATE_USD).toFixed(2)} / month</td>
+                <td>11.25 kWh × {NATIONAL_RATE_USD_STR}/kWh</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className={styles.tableFootnote}>
-          * Note: All cost calculations use the U.S. EIA residential electricity benchmark of 18.44
-          ¢/kWh. To check your specific state utility pricing, view our{' '}
+          * Note: All cost calculations use the U.S. EIA residential electricity benchmark of{' '}
+          {NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh ({CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod}).
+          To check your specific state utility pricing, view our{' '}
           <Link href="/electricity-rates">State Electricity Rates Hub</Link>.
         </p>
       </section>
@@ -152,23 +169,32 @@ export default function GuideElectricKettleElectricityPage() {
           A 1,200-watt (1,200-W) electric kettle operating for 5 minutes uses exactly{' '}
           <strong>0.10 kilowatt-hours (kWh)</strong> (equivalent to <strong>360,000 Joules</strong>{' '}
           or 360 kJ / 100 watt-hours). The formula is: (1,200 W × (5 ÷ 60) hours) ÷ 1,000 = 0.10
-          kWh. At the U.S. national average rate of 18.44 ¢/kWh, this single 5-minute operation
-          costs <strong>$0.018 (1.8 cents)</strong>.
+          kWh. At the U.S. national average rate of {NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh, this
+          single 5-minute operation costs{' '}
+          <strong>
+            ${(0.1 * NATIONAL_RATE_USD).toFixed(3)} ({(0.1 * NATIONAL_RATE_CENTS).toFixed(1)} cents)
+          </strong>
+          .
         </p>
 
         <h3>How much does it cost to boil a kettle?</h3>
         <p>
           At national average power rates, boiling a full kettle costs approximately{' '}
-          <strong>1.8 to 2.8 cents per boil</strong>. In high-rate states like California (32.40
-          ¢/kWh), boiling a 1,500W kettle for 5 minutes costs about 4.1 cents.
+          <strong>
+            {(0.1 * NATIONAL_RATE_CENTS).toFixed(1)} to {(0.15 * NATIONAL_RATE_CENTS).toFixed(1)}{' '}
+            cents per boil
+          </strong>
+          . In high-rate states like California ({CA_RATE_CENTS.toFixed(2)} ¢/kWh), boiling a 1,500W
+          kettle for 5 minutes costs about {(0.125 * CA_RATE_CENTS).toFixed(1)} cents.
         </p>
 
         <h3>How much electricity does a kettle use per day and per month?</h3>
         <p>
           A household that boils a 1,500W kettle 3 times daily (15 total runtime minutes per day)
-          uses <strong>0.375 kWh per day</strong> ($0.069/day). Over a 30-day billing cycle, this
-          totals <strong>11.25 kWh per month</strong>, adding approximately{' '}
-          <strong>$2.07 per month</strong> to your electric bill. Compare this baseline in our{' '}
+          uses <strong>0.375 kWh per day</strong> (${(0.375 * NATIONAL_RATE_USD).toFixed(3)}/day).
+          Over a 30-day billing cycle, this totals <strong>11.25 kWh per month</strong>, adding
+          approximately <strong>${(11.25 * NATIONAL_RATE_USD).toFixed(2)} per month</strong> to your
+          electric bill. Compare this baseline in our{' '}
           <Link href="/guides/how-much-electricity-do-household-appliances-use">
             Household Appliance Electricity Usage Guide
           </Link>

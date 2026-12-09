@@ -5,6 +5,7 @@ import { DataSourceNote } from '@/components/data-source-note';
 import { PageContainer } from '@/components/page-container';
 import { RelatedLinks } from '@/components/related-links';
 import { AcCalculatorContainer } from '@/features/ac-calculator';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
@@ -35,8 +36,7 @@ const faqs = [
   },
   {
     question: 'How much does it cost to run a central AC vs a window AC per hour?',
-    answer:
-      'At national average rates (~18.4¢/kWh), a 1,200W window AC costs about $0.22 per active hour ($0.11/hr at 50% duty cycle). A central 3.5-ton AC drawing 3,500W costs about $0.64 per active hour ($0.32/hr at 50% duty cycle).',
+    answer: `At national average rates (${CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh.toFixed(2)}¢/kWh), a 1,200W window AC costs about $${(1.2 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} per active hour ($${(0.6 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/hr at 50% duty cycle). A central 3.5-ton AC drawing 3,500W costs about $${(3.5 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)} per active hour ($${(1.75 * CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh).toFixed(2)}/hr at 50% duty cycle).`,
   },
   {
     question: 'Does raising the thermostat by 2°F really lower electric bills?',

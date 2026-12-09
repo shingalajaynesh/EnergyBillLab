@@ -3,9 +3,13 @@ import Link from 'next/link';
 
 import { GuideArticleView } from '@/components/guide-article-view';
 import { energyGuides } from '@/content/guides';
+import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 
 import styles from '@/components/guide-article-view.module.css';
+
+const NATIONAL_RATE_CENTS = CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh;
+const NATIONAL_RATE_USD = CANONICAL_ELECTRICITY_SNAPSHOT.priceDollarsPerKwh;
 
 const guide = energyGuides['how-much-electricity-does-an-electric-furnace-use']!;
 
@@ -121,9 +125,11 @@ export default function GuideElectricFurnaceElectricityPage() {
           Because electric resistance furnaces convert 100% of electrical energy directly into heat
           (COP 1.0), upgrading to an air-source heat pump (COP 2.5–3.5) reduces winter heating kWh
           consumption by 50% to 60%. At the U.S. EIA national average rate of{' '}
-          <strong>18.44 ¢/kWh</strong> (May 2026 benchmark release), a 15 kW furnace operating 6
-          hours daily costs $248.94 per month, whereas a heat pump delivering identical warmth costs
-          $83.00 to $99.50.
+          <strong>{NATIONAL_RATE_CENTS.toFixed(2)} ¢/kWh</strong> (
+          {CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod} benchmark release), a 15 kW furnace
+          operating 6 hours daily at a 50% duty cycle costs ${(1350 * NATIONAL_RATE_USD).toFixed(2)}{' '}
+          per month, whereas a heat pump delivering identical warmth costs $
+          {(450 * NATIONAL_RATE_USD).toFixed(2)} to ${(540 * NATIONAL_RATE_USD).toFixed(2)}.
         </p>
         <p>
           Calculate room heating operating costs with our{' '}
