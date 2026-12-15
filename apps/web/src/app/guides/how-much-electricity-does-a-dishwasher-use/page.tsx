@@ -40,7 +40,7 @@ export default function GuideDishwasherElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Dishwasher Electricity Use & Cost</h2>
+        <h2>Dishwasher Electricity Use & Cost</h2>
         <p>
           A standard ENERGY STAR residential dishwasher uses between{' '}
           <strong>0.85 kWh and 1.35 kWh per load</strong>, drawing 1,200 to 1,800 Watts during

@@ -345,7 +345,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   // 10. Home Battery Storage Usable Capacity & Round-Trip Efficiency
-  'august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark': {
+  'home-battery-round-trip-efficiency': {
     title: '13.5 kWh Home Battery Usable Energy & AC Efficiency Delivery',
     subtitle:
       'Energy retained after Depth of Discharge (DoD) limits and AC round-trip conversion losses',
@@ -807,7 +807,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   // 24. August 2026 Induction vs Electric Radiant vs Gas Cooktop Energy Cost Benchmark
-  'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark': {
+  'induction-vs-electric-vs-gas-cooktop-cost': {
     title: 'Cooktop Annual Operating Cost & Thermal Efficiency Benchmark',
     subtitle:
       'Annual energy expense for 1 hour of daily cooking at 18.44¢/kWh electricity and $19.73/Mcf (≈ $1.90/therm) natural gas',
@@ -996,7 +996,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   // 29. August 2026 Electric Water Heater Standby Heat Loss & Temperature Setpoint Benchmark
-  'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark': {
+  'water-heater-temperature-setting-standby-loss': {
     title: 'Electric Water Heater Annual Electricity Expense by Setpoint & Insulation',
     subtitle:
       'Calculated for a 50-gallon tank (60 gal/day hot water demand) at May 2026 EIA average of 18.44¢/kWh',
@@ -1039,7 +1039,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   // 30. August 2026 Heat Pump Auxiliary Electric Resistance Heat Strip Benchmark
-  'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark': {
+  'heat-pump-auxiliary-heat-cost': {
     title: 'Heat Pump Heating Cost per Hour: Compressor vs 5 kW–15 kW Auxiliary Heat Strips',
     subtitle:
       'Hourly electricity cost and power draw delivering 34,120 BTU/hr of heat at May 2026 U.S. average rate of 18.44¢/kWh',
@@ -1083,7 +1083,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   // 31. August 2026 Hot Tub Electricity Consumption & Operating Cost Benchmark
-  'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark': {
+  'hot-tub-electricity-cost': {
     title: 'Hot Tub Monthly Electricity Expense & Power Consumption Benchmark',
     subtitle:
       'Calculated for a standard 350-gallon spa across insulation grades and operating conditions at May 2026 U.S. average 18.44¢/kWh',
@@ -1222,7 +1222,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
       'Baseload Rule of Thumb: Every 1 Watt of continuous 24/7 idle phantom power draws 8.76 kWh per year, costing $1.62/year nationally ($2.84/year in California and $3.69/year in Hawaii).',
   },
 
-  'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark': {
+  'whole-house-fan-vs-central-ac-cost': {
     title: 'Electricity cost per modeled evening',
     subtitle: 'A 250 W fan, a 3 kW central AC, and a flat rate of $0.20/kWh',
     items: [
@@ -1249,7 +1249,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
       'Four fan hours break even at 20 minutes of AC runtime avoided. The bars compare operating costs at the stated runtimes. Cooling and humidity depend on outdoor conditions.',
   },
 
-  'august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark': {
+  'ev-vs-gas-car-cost-per-100-miles': {
     title: 'Modeled fuel cost for the same 100 miles',
     subtitle: 'Illustrative driving and charging scenarios',
     items: EV_CHARGING_COST_EXAMPLES.map(({ label, cost }) => ({
@@ -1262,7 +1262,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
       'The cost changes with the EV’s wall energy use, the gas car’s MPG, and the prices you pay.',
   },
 
-  'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark': {
+  'tankless-vs-tank-vs-heat-pump-water-heater-cost': {
     title: 'Modeled water heater electricity costs',
     subtitle: 'Illustrative annual use at 18.44¢/kWh',
     items: WATER_HEATER_COST_EXAMPLES.map(({ label, annualKwh, annualCost }) => ({

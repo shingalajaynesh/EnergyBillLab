@@ -8,7 +8,6 @@ import { RelatedLinks } from '@/components/related-links';
 import { DiagnosticWizard } from '@/features/bill-spike-detective';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Bill Spike Detective | Why Is My Electric Bill So High?',
@@ -53,14 +52,8 @@ const relatedLinks: PublicRouteHref[] = [
 ];
 
 export default function BillSpikeDetectivePage() {
-  const faqSchema = createFaqStructuredData(faqs);
-
   return (
     <PageContainer>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
-      />
       <Breadcrumbs items={breadcrumbs} />
 
       <PageHeader
@@ -151,7 +144,7 @@ export default function BillSpikeDetectivePage() {
       {/* Frequently Asked Questions */}
       <section style={{ marginTop: 40, marginBottom: 48 }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: '#1f1f1f', marginBottom: 20 }}>
-          Frequently Asked Questions About Bill Spikes
+          Common questions about bill spikes
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {faqs.map((faq, idx) => (

@@ -19,7 +19,7 @@ export default function GuideSupplyVsDeliveryPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Supply vs. Delivery Charges Defined</h2>
+        <h2>Supply vs. Delivery Charges Defined</h2>
         <p>Your monthly electric bill is split into two major service categories:</p>
         <ul>
           <li>

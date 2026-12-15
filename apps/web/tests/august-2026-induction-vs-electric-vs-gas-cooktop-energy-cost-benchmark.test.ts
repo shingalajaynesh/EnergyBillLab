@@ -18,28 +18,26 @@ describe('August 2026 Induction vs Electric vs Gas Cooktop Energy Cost Benchmark
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug(
-      'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-    );
+    const found = getInsightBySlug('induction-vs-electric-vs-gas-cooktop-cost');
     expect(found).toBeDefined();
-    expect(found?.id).toBe(
-      'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-    );
+    expect(found?.id).toBe('induction-vs-electric-vs-gas-cooktop-cost');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-16T00:00:00.000Z');
     const found = published.find(
-      (item) =>
-        item.slug === 'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
+      (item) => item.slug === 'induction-vs-electric-vs-gas-cooktop-cost',
     );
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-16T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the appliances category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('appliances');
+    expect(inCategory.map((item) => item.slug)).toContain(
+      'induction-vs-electric-vs-gas-cooktop-cost',
+    );
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

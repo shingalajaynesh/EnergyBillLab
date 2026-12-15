@@ -19,7 +19,7 @@ export default function GuideHeatPumpVsResistanceHeatingPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Heat Pump vs. Resistance Heating Cost Comparison</h2>
+        <h2>Heat Pump vs. Resistance Heating Cost Comparison</h2>
         <p>
           Electric heat pumps achieve a{' '}
           <strong>Coefficient of Performance (COP) of 2.0 to 4.0</strong>, transferring 2 to 4 units

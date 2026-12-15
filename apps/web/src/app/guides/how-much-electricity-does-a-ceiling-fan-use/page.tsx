@@ -19,7 +19,7 @@ export default function GuideCeilingFanElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Ceiling Fan Power Consumption & Cost</h2>
+        <h2>Ceiling Fan Power Consumption & Cost</h2>
         <p>
           Standard AC ceiling fans draw <strong>50 to 75 Watts on high speed</strong> (and 15 to 30
           Watts on low speed), consuming 0.6 kWh per 12 hours of operation. At a 20 ¢/kWh

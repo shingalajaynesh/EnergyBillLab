@@ -19,7 +19,7 @@ export default function GuideKwVsKwhPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: What Is the Difference Between kW and kWh?</h2>
+        <h2>What Is the Difference Between kW and kWh?</h2>
         <p>
           The difference between a kilowatt (kW) and a kilowatt-hour (kWh) comes down to{' '}
           <strong>power capacity</strong> versus <strong>energy consumption over time</strong>:

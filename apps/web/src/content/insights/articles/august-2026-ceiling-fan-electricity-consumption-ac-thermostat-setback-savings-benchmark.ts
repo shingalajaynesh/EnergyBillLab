@@ -9,7 +9,7 @@ export const august2026CeilingFanElectricityConsumptionAcThermostatSetbackSaving
     metaTitle: 'Ceiling Fan Electricity Cost & AC Thermostat Setback Benchmark | EnergyBillLab',
     metaDescription:
       'Ceiling fan energy benchmark using May 2026 EIA electricity data (18.44¢/kWh). Running a ceiling fan costs $1.20–$4.32/mo. Pairing fans with a 4°F AC thermostat setback saves $17.04/mo ($68.16/season) in net cooling costs. Compare AC vs DC motors and state savings.',
-    status: 'published',
+    status: 'archived',
     costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
     publishedAt: '2026-08-23',
     updatedAt: '2026-11-17',

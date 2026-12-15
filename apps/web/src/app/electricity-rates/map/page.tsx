@@ -11,7 +11,6 @@ import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { formatSourcePeriod } from '@/lib/server/get-state-page-data';
 import { getStateRatesSnapshotUncached } from '@/lib/server/get-state-rates';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Interactive U.S. Electricity Rate Map & 50-State Price Heatmap',
@@ -110,7 +109,6 @@ const REGION_LOOKUP: Record<
 
 export default async function StateRateMapPage() {
   const snapshot = await getStateRatesSnapshotUncached();
-  const faqStructuredData = createFaqStructuredData(faqs);
 
   const stateRecords: StateMapRecord[] = snapshot.geographies
     .filter((g) => g.code !== 'US' && snapshot.rates[g.code])
@@ -158,7 +156,7 @@ export default async function StateRateMapPage() {
       </section>
 
       <section style={{ marginTop: 32 }}>
-        <h2>Frequently Asked Questions</h2>
+        <h2>Common questions</h2>
         {faqs.map((faq) => (
           <div key={faq.question} style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f2937', marginBottom: 4 }}>
@@ -176,13 +174,6 @@ export default async function StateRateMapPage() {
       </DataSourceNote>
 
       <RelatedLinks links={relatedLinks} />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(faqStructuredData),
-        }}
-      />
     </PageContainer>
   );
 }

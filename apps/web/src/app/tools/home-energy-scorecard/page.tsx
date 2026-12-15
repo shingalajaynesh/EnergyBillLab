@@ -8,7 +8,6 @@ import { RelatedLinks } from '@/components/related-links';
 import { AuditWizard } from '@/features/home-energy-scorecard';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Home Energy Scorecard & Efficiency Audit Tool',
@@ -54,15 +53,13 @@ const relatedLinks: PublicRouteHref[] = [
 ];
 
 export default function HomeEnergyScorecardPage() {
-  const faqStructuredData = createFaqStructuredData(faqs);
-
   return (
     <PageContainer>
       <Breadcrumbs items={breadcrumbs} />
 
       <PageHeader
         title="Whole-Home Energy Efficiency Scorecard"
-        description="Comprehensive virtual home energy audit. Calculate your home's thermal efficiency grade, quantify annual energy waste, and generate a customized retrofit ROI roadmap."
+        description="A guided self-check of your home's energy use. Calculate your home's thermal efficiency grade, quantify annual energy waste, and generate a customized retrofit ROI roadmap."
       />
 
       <AuditWizard />
@@ -85,7 +82,7 @@ export default function HomeEnergyScorecardPage() {
       </section>
 
       <section style={{ marginTop: 32 }}>
-        <h2>Frequently Asked Questions</h2>
+        <h2>Common questions</h2>
         {faqs.map((faq) => (
           <div key={faq.question} style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f2937', marginBottom: 4 }}>
@@ -102,13 +99,6 @@ export default function HomeEnergyScorecardPage() {
       </DataSourceNote>
 
       <RelatedLinks links={relatedLinks} />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(faqStructuredData),
-        }}
-      />
     </PageContainer>
   );
 }

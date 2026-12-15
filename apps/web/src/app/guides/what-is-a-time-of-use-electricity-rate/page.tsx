@@ -19,7 +19,7 @@ export default function GuideTimeOfUseRatePage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: What Is a Time-of-Use (TOU) Electricity Rate?</h2>
+        <h2>What Is a Time-of-Use (TOU) Electricity Rate?</h2>
         <p>
           A <strong>Time-of-Use (TOU)</strong> rate is a variable utility pricing structure where
           the price of electricity ($/kWh) changes based on the time of day, day of the week, and

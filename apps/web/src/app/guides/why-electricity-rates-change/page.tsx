@@ -19,7 +19,7 @@ export default function GuideWhyRatesChangePage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Why Do Electricity Rates Change?</h2>
+        <h2>Why Do Electricity Rates Change?</h2>
         <p>
           Residential electricity rates ($/kWh) change due to four primary economic drivers:{' '}
           <strong>fuel generation costs</strong> (natural gas and coal prices),{' '}

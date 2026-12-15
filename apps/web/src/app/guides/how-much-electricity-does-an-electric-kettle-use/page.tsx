@@ -25,9 +25,9 @@ export const metadata: Metadata = createPageMetadata({
 export default function GuideElectricKettleElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
-      {/* Immediate Above-the-Fold Direct Answer */}
+      {/* Above-the-fold short answer */}
       <section className={styles.section}>
-        <h2>Direct Answer: How Much Electricity Does an Electric Kettle Use?</h2>
+        <h2>How Much Electricity Does an Electric Kettle Use?</h2>
         <p>
           <strong>
             A 1,200-watt electric kettle running for 5 minutes uses 0.1 kWh of electricity.
@@ -146,7 +146,7 @@ export default function GuideElectricKettleElectricityPage() {
         </p>
       </section>
 
-      {/* Comprehensive Search Intent Coverage */}
+      {/* Related questions */}
       <section className={styles.section}>
         <h2>Search Intent Breakdown: Key Kettle Energy Questions</h2>
 

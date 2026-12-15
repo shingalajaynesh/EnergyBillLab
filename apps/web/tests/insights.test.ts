@@ -68,9 +68,9 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   // Test 2: Published registry renders public articles
   it('2. production registry contains the published launch Insights plus daily updates', () => {
     expect(insightsRegistry).toHaveLength(36);
-    expect(insightsRegistry.filter((r) => r.status === 'published')).toHaveLength(21);
-    expect(insightsRegistry.filter((r) => r.status === 'archived')).toHaveLength(15);
-    expect(getPublishedInsights()).toHaveLength(20);
+    expect(insightsRegistry.filter((r) => r.status === 'published')).toHaveLength(9);
+    expect(insightsRegistry.filter((r) => r.status === 'archived')).toHaveLength(27);
+    expect(getPublishedInsights()).toHaveLength(8);
   });
 
   // Test 2b: getPublishedInsights returns articles in descending order by publishedAt (latest first)
@@ -81,9 +81,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       const next = new Date(published[i + 1]!.publishedAt).getTime();
       expect(current).toBeGreaterThanOrEqual(next);
     }
-    expect(published[0]?.slug).toBe(
-      'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-    );
+    expect(published[0]?.slug).toBe('tankless-vs-tank-vs-heat-pump-water-heater-cost');
   });
 
   // Test 3: Hub is indexable after launch threshold
@@ -317,26 +315,18 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   // Test 26: Published sitemap inventory includes hub and article URLs
   it('26. sitemap inventory includes /insights and the published article URLs', () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(148);
+    expect(entries).toHaveLength(138);
     expect(entries.some((e) => e.url.endsWith('/insights'))).toBe(true);
     expect(
       entries.some((e) =>
-        e.url.endsWith(
-          '/insights/august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-        ),
+        e.url.endsWith('/insights/tankless-vs-tank-vs-heat-pump-water-heater-cost'),
       ),
     ).toBe(true);
+    expect(entries.some((e) => e.url.endsWith('/insights/ev-vs-gas-car-cost-per-100-miles'))).toBe(
+      true,
+    );
     expect(
-      entries.some((e) =>
-        e.url.endsWith('/insights/august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark'),
-      ),
-    ).toBe(true);
-    expect(
-      entries.some((e) =>
-        e.url.endsWith(
-          '/insights/august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
-        ),
-      ),
+      entries.some((e) => e.url.endsWith('/insights/whole-house-fan-vs-central-ac-cost')),
     ).toBe(true);
     // Archived insight is excluded from sitemap
     expect(
@@ -346,20 +336,20 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       entries.some((e) =>
         e.url.endsWith('/insights/may-2026-residential-electricity-price-bill-impact'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) => e.url.endsWith('/insights/may-2026-cooling-demand-residential-sales')),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith('/insights/april-2026-residential-natural-gas-price-heating-cost'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith('/insights/may-2026-heat-pump-water-heater-savings-benchmark'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     // Seasonal forecast marked noindex is excluded from sitemap
     expect(
       entries.some((e) =>
@@ -370,13 +360,9 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       entries.some((e) =>
         e.url.endsWith('/insights/may-2026-rooftop-solar-generation-retail-savings-benchmark'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
-      entries.some((e) =>
-        e.url.endsWith(
-          '/insights/august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark',
-        ),
-      ),
+      entries.some((e) => e.url.endsWith('/insights/home-battery-round-trip-efficiency')),
     ).toBe(true);
     expect(
       entries.some((e) =>
@@ -391,12 +377,12 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
           '/insights/august-2026-time-of-use-peak-rate-spread-appliance-load-shifting-benchmark',
         ),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith('/insights/may-2026-residential-natural-gas-price-off-season-bill-impact'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     // Archived insights are excluded from sitemap
     expect(
       entries.some((e) =>
@@ -411,19 +397,19 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
           '/insights/august-2026-census-division-residential-electricity-rate-breakdown',
         ),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith('/insights/august-2026-home-appliance-operating-cost-hierarchy-benchmark'),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith(
           '/insights/august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
         ),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       entries.some((e) =>
         e.url.endsWith('/insights/august-2026-electric-dishwasher-kwh-operating-cost-benchmark'),
@@ -455,9 +441,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
     ).toBe(false);
     expect(
       entries.some((e) =>
-        e.url.endsWith(
-          '/insights/august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-        ),
+        e.url.endsWith('/insights/water-heater-temperature-setting-standby-loss'),
       ),
     ).toBe(true);
   });
@@ -469,12 +453,12 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
     expect(urls).not.toContain('https://energybilllab.com/insights/category/electricity-rates');
     expect(urls).not.toContain('https://energybilllab.com/insights/category/appliances');
     expect(urls).not.toContain('https://energybilllab.com/insights/category/natural-gas');
-    expect(getInsightsByCategory('home-energy-costs')).toHaveLength(6);
-    expect(getInsightsByCategory('electricity-rates')).toHaveLength(2);
-    expect(getInsightsByCategory('appliances')).toHaveLength(7);
-    expect(getInsightsByCategory('natural-gas')).toHaveLength(3);
+    expect(getInsightsByCategory('home-energy-costs')).toHaveLength(3);
+    expect(getInsightsByCategory('electricity-rates')).toHaveLength(0);
+    expect(getInsightsByCategory('appliances')).toHaveLength(4);
+    expect(getInsightsByCategory('natural-gas')).toHaveLength(0);
     expect(getInsightsByCategory('energy-markets')).toHaveLength(0);
-    expect(getInsightsByCategory('solar')).toHaveLength(1);
+    expect(getInsightsByCategory('solar')).toHaveLength(0);
     expect(getInsightsByCategory('battery-storage')).toHaveLength(1);
   });
 
@@ -510,12 +494,13 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('28. verifies pagination pageSize is 12 and activates when article count exceeds 12', () => {
     const articles = getPublishedInsights();
     const totalPages = Math.ceil(articles.length / 12);
-    expect(totalPages).toBe(2);
+    // Eight consolidated insights fit on a single hub page (December 15, 2026).
+    expect(totalPages).toBe(1);
   });
 
   // Test 29: Thin category pages are not indexable
   it('29. thin category queries stay below category indexing threshold', () => {
-    const catArticles = getInsightsByCategory('solar');
+    const catArticles = getInsightsByCategory('battery-storage');
     expect(catArticles).toHaveLength(1);
     expect(catArticles.length >= INSIGHTS_PUBLICATION_THRESHOLD).toBe(false);
   });
@@ -534,7 +519,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('31. validates the May 2026 price launch Insight metadata, sources, and privacy bounds', () => {
     const article = getInsightBySlug('may-2026-residential-electricity-price-bill-impact');
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
     expect(article?.summary).toContain('18.44 cents/kWh');
@@ -556,7 +541,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('32. validates the May 2026 cooling-demand launch Insight metadata, sources, and privacy bounds', () => {
     const article = getInsightBySlug('may-2026-cooling-demand-residential-sales');
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('home-energy-costs');
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -582,7 +567,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('33. validates the April 2026 natural-gas launch Insight metadata, sources, and privacy bounds', () => {
     const article = getInsightBySlug('april-2026-residential-natural-gas-price-heating-cost');
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('natural-gas');
     expect(article?.reportingPeriod).toBe('April 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -636,7 +621,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('33c. validates the May 2026 heat pump water heater Insight metadata, sources, and privacy bounds', () => {
     const article = getInsightBySlug('may-2026-heat-pump-water-heater-savings-benchmark');
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('appliances');
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -693,7 +678,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('33e. validates the May 2026 rooftop solar generation Insight metadata, sources, and privacy bounds', () => {
     const article = getInsightBySlug('may-2026-rooftop-solar-generation-retail-savings-benchmark');
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('solar');
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -719,9 +704,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
 
   // Test 33f: Daily home battery storage Insight is public and source-backed
   it('33f. validates the August 2026 home battery storage Insight metadata, sources, and privacy bounds', () => {
-    const article = getInsightBySlug(
-      'august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark',
-    );
+    const article = getInsightBySlug('home-battery-round-trip-efficiency');
     expect(article).toBeDefined();
     expect(article?.status).toBe('published');
     expect(article?.category).toBe('battery-storage');
@@ -783,7 +766,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       'may-2026-residential-natural-gas-price-off-season-bill-impact',
     );
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('natural-gas');
     expect(article?.reportingPeriod).toBe('May 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -848,7 +831,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   });
 
   // Test 35: Existing guides, state pages, calculators and research routes remain intact
-  it('35. maintains exact baseline count of 10 calculators, 50 state pages, and 42 guides', () => {
+  it('35. maintains exact baseline count of 10 calculators, 50 state pages, and 44 guides', () => {
     const paths = publicRoutes.map((r) => r.href);
     const calculators = paths.filter(
       (path) => path === '/electricity-bill-analyzer' || path.startsWith('/tools/'),
@@ -861,7 +844,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
     expect(statePages).toHaveLength(50);
 
     const guides = paths.filter((path) => path.startsWith('/guides/') && path !== '/guides');
-    expect(guides).toHaveLength(42);
+    expect(guides).toHaveLength(44);
   });
 
   // Test 36: Human-readable publication date presentation
@@ -935,7 +918,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       'august-2026-time-of-use-peak-rate-spread-appliance-load-shifting-benchmark',
     );
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('home-energy-costs');
     expect(article?.reportingPeriod).toBe('August 2026');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -982,9 +965,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
 
   // Test 42: August 2026 Electric Water Heater Standby Heat Loss & Temperature Setpoint Benchmark Insight verification
   it('42. validates the August 2026 Electric Water Heater Standby Loss Insight metadata, sources, and privacy bounds', () => {
-    const article = getInsightBySlug(
-      'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-    );
+    const article = getInsightBySlug('water-heater-temperature-setting-standby-loss');
     expect(article).toBeDefined();
     expect(article?.status).toBe('published');
     expect(article?.category).toBe('appliances');
@@ -1000,7 +981,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
 
   // Test 43: August 2026 Heat Pump Auxiliary Electric Resistance Heat Strip Benchmark Insight verification
   it('43. validates the August 2026 Heat Pump Auxiliary Heat Strip Insight metadata, sources, and privacy bounds', () => {
-    const article = getInsightBySlug('august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark');
+    const article = getInsightBySlug('heat-pump-auxiliary-heat-cost');
     expect(article).toBeDefined();
     expect(article?.status).toBe('published');
     expect(article?.category).toBe('home-energy-costs');
@@ -1016,9 +997,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
 
   // Test 44: August 2026 Hot Tub Electricity Consumption & Operating Cost Benchmark Insight verification
   it('44. validates the August 2026 Hot Tub Electricity Benchmark Insight metadata, sources, and privacy bounds', () => {
-    const article = getInsightBySlug(
-      'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-    );
+    const article = getInsightBySlug('hot-tub-electricity-cost');
     expect(article).toBeDefined();
     expect(article?.status).toBe('published');
     expect(article?.category).toBe('appliances');
@@ -1035,7 +1014,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
   it('45. renders markdown tables into structured HTML table elements for heat pump auxiliary benchmark', async () => {
     const page = await InsightDetailPage({
       params: Promise.resolve({
-        slug: 'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
+        slug: 'heat-pump-auxiliary-heat-cost',
       }),
     });
     expect(page).toBeDefined();
@@ -1053,7 +1032,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
       'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
     );
     expect(article).toBeDefined();
-    expect(article?.status).toBe('published');
+    expect(article?.status).toBe('archived'); // retired December 15, 2026
     expect(article?.category).toBe('appliances');
     expect(article?.reportingPeriod).toBe('August 2026 (May 2026 EIA Electricity Releases)');
     expect(article?.authorName).toBe('Jaynesh Shingala');
@@ -1067,9 +1046,7 @@ describe('Energy Insights Publishing Infrastructure & Quality Gates', () => {
 
   // Test 47: August 2026 Electric Tankless vs Storage vs Heat Pump Water Heater Benchmark Insight verification
   it('47. validates the August 2026 Electric Tankless vs Storage vs Heat Pump Water Heater Insight metadata, sources, and privacy bounds', () => {
-    const article = getInsightBySlug(
-      'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-    );
+    const article = getInsightBySlug('tankless-vs-tank-vs-heat-pump-water-heater-cost');
     expect(article).toBeDefined();
     expect(article?.status).toBe('published');
     expect(article?.category).toBe('appliances');

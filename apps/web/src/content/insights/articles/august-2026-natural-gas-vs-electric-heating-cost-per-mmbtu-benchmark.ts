@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const august2026NaturalGasVsElectricHeatingCostPerMmtuBenchmark: InsightRecord = {
   id: 'insight-2026-08-05-august-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
   slug: 'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
-  status: 'published',
+  status: 'archived',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title:
     'August 2026 Residential Natural Gas vs. Electric Heating Cost-per-MMBtu & AFUE Efficiency Benchmark',

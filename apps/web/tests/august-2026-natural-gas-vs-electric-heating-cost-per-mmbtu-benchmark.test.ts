@@ -25,19 +25,25 @@ describe('August 2026 Natural Gas vs. Electric Heating Cost-per-MMBtu Insight', 
     );
   });
 
-  it('3. is included in published insights', () => {
-    const published = getPublishedInsights('2026-08-05T12:00:00.000Z');
-    const found = published.find(
-      (item) =>
-        item.slug === 'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
+  it('3. is archived and excluded from published insights', () => {
+    const found = getInsightBySlug(
+      'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
     );
     expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found?.status).toBe('archived');
+    expect(
+      getPublishedInsights().find(
+        (item) =>
+          item.slug === 'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
+      ),
+    ).toBeUndefined();
   });
 
-  it('4. activates natural-gas category with at least 3 published articles', () => {
-    const naturalGasInsights = getInsightsByCategory('natural-gas', '2026-08-05T12:00:00.000Z');
-    expect(naturalGasInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is no longer listed in the natural-gas category', () => {
+    const inCategory = getInsightsByCategory('natural-gas').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
+    );
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

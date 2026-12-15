@@ -23,7 +23,7 @@ export default function GuideElectricFurnaceElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Electric Furnace Power Draw & Winter Cost</h2>
+        <h2>Electric Furnace Power Draw & Winter Cost</h2>
         <p>
           A central electric furnace has a high rated power capacity between{' '}
           <strong>10 kW and 25 kW</strong> (10,000W to 25,000W), making it one of the largest single
@@ -140,11 +140,8 @@ export default function GuideElectricFurnaceElectricityPage() {
           </Link>
           , analyze overall bill spikes with our{' '}
           <Link href="/electricity-bill-analyzer">Electricity Bill Analyzer</Link>, or compare
-          delivered thermal costs in our{' '}
-          <Link href="/insights/august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark">
-            August 2026 Gas vs. Electric Heating $/MMBtu Benchmark
-          </Link>
-          .
+          delivered heating costs across fuels with the{' '}
+          <Link href="/tools/heating-fuel-comparator">Heating Fuel Cost Comparator</Link>.
         </p>
       </section>
     </GuideArticleView>

@@ -16,23 +16,22 @@ describe('August 2026 Heat Pump Auxiliary Electric Resistance Heat Strip Benchma
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug('august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark');
+    const found = getInsightBySlug('heat-pump-auxiliary-heat-cost');
     expect(found).toBeDefined();
-    expect(found?.id).toBe('august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark');
+    expect(found?.id).toBe('heat-pump-auxiliary-heat-cost');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-22T00:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
-    );
+    const found = published.find((item) => item.slug === 'heat-pump-auxiliary-heat-cost');
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates home-energy-costs category with published articles', () => {
-    const costInsights = getInsightsByCategory('home-energy-costs', '2026-08-22T00:00:00.000Z');
-    expect(costInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the home-energy-costs category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('home-energy-costs');
+    expect(inCategory.map((item) => item.slug)).toContain('heat-pump-auxiliary-heat-cost');
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

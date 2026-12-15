@@ -19,7 +19,7 @@ export default function GuideElectricBaseboardHeatingPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Electric Baseboard Heating Power & Cost</h2>
+        <h2>Electric Baseboard Heating Power & Cost</h2>
         <p>
           Electric baseboard heaters draw approximately <strong>250 Watts per linear foot</strong>{' '}
           of heater length based on standard manufacturer equipment specifications. A standard

@@ -21,7 +21,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = createPageMetadata({
   title: 'U.S. Residential Electricity-Rate Report',
   description:
-    'Comprehensive national data report analyzing U.S. residential electricity rates, state rankings, month-over-month price changes, annual trends, and household energy charge benchmarks.',
+    'Monthly report on U.S. residential electricity rates, state rankings, month-over-month price changes, annual trends, and household energy charge benchmarks.',
   path: '/research/us-residential-electricity-rate-report',
 });
 
@@ -31,7 +31,7 @@ export default async function NationalRateReportPage() {
   const reportJsonLd = createReportStructuredData({
     title: 'U.S. Residential Electricity-Rate Report',
     description:
-      'Comprehensive national data report analyzing U.S. residential electricity rates, state rankings, month-over-month price changes, annual trends, and household energy charge benchmarks.',
+      'Monthly report on U.S. residential electricity rates, state rankings, month-over-month price changes, annual trends, and household energy charge benchmarks.',
     path: '/research/us-residential-electricity-rate-report',
     datePublished: '2026-07-24',
     dateModified: report.generatedAt ? report.generatedAt.slice(0, 10) : '2026-07-24',

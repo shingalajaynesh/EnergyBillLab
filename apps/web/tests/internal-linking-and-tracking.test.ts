@@ -90,7 +90,7 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
 
   // Test 3: Every mapped guide links to its intended calculator
   it('3. Every mapped guide links to its intended primary calculator', () => {
-    expect(guideSlugs.length).toBe(42);
+    expect(guideSlugs.length).toBe(44);
     guideSlugs.forEach((slug) => {
       const guide = energyGuides[slug];
       expect(guide).toBeDefined();
@@ -102,7 +102,7 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
   // Test 4: No internal-link target is missing from canonical route registries
   it('4. No internal-link target in publicRoutes is missing from sitemap or registry', () => {
     const validHrefs = new Set(publicRoutes.map((r) => r.href));
-    expect(validHrefs.size).toBe(130);
+    expect(validHrefs.size).toBe(132);
 
     APPROVED_STATE_SLUGS.forEach((slug) => {
       expect(validHrefs.has(`/electricity-rates/${slug}`)).toBe(true);
@@ -213,18 +213,18 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
   // Test 11: Sitemap includes Insights launch batch and daily updates while excluding archived and noindexed URLs
   it('11. Sitemap includes Insights launch batch and daily updates', () => {
     const sitemapEntries = sitemap();
-    expect(sitemapEntries).toHaveLength(148);
+    expect(sitemapEntries).toHaveLength(138);
 
     const urls = sitemapEntries.map((e) => e.url);
-    expect(new Set(urls).size).toBe(148);
+    expect(new Set(urls).size).toBe(138);
     expect(urls).toContain('https://energybilllab.com/insights');
     expect(urls).not.toContain(
       'https://energybilllab.com/insights/may-2026-ev-home-charging-cost-benchmark',
     );
-    expect(urls).toContain(
+    expect(urls).not.toContain(
       'https://energybilllab.com/insights/april-2026-residential-natural-gas-price-heating-cost',
     );
-    expect(urls).toContain(
+    expect(urls).not.toContain(
       'https://energybilllab.com/insights/may-2026-heat-pump-water-heater-savings-benchmark',
     );
     expect(urls).not.toContain(
@@ -233,20 +233,14 @@ describe('Search Console Readiness, Internal Linking, and Analytics Tracking', (
     expect(urls).not.toContain(
       'https://energybilllab.com/insights/august-2026-vampire-power-phantom-load-standby-electricity-cost-benchmark',
     );
-    expect(urls).toContain(
-      'https://energybilllab.com/insights/august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
-    );
-    expect(urls).toContain(
-      'https://energybilllab.com/insights/august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-    );
-    expect(urls).toContain(
+    expect(urls).toContain('https://energybilllab.com/insights/heat-pump-auxiliary-heat-cost');
+    expect(urls).toContain('https://energybilllab.com/insights/hot-tub-electricity-cost');
+    expect(urls).not.toContain(
       'https://energybilllab.com/insights/august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
     );
+    expect(urls).toContain('https://energybilllab.com/insights/ev-vs-gas-car-cost-per-100-miles');
     expect(urls).toContain(
-      'https://energybilllab.com/insights/august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark',
-    );
-    expect(urls).toContain(
-      'https://energybilllab.com/insights/august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
+      'https://energybilllab.com/insights/tankless-vs-tank-vs-heat-pump-water-heater-cost',
     );
   });
 

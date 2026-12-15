@@ -19,7 +19,7 @@ export default function GuideElectricOvenCostPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Electric Oven Power Draw & Cost</h2>
+        <h2>Electric Oven Power Draw & Cost</h2>
         <p>
           An electric oven draws <strong>2,000 to 5,000 Watts</strong> when heating elements are
           active. However, because internal thermostats cycle elements on and off (duty cycle of 50%

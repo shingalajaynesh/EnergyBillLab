@@ -8,7 +8,6 @@ import { RelatedLinks } from '@/components/related-links';
 import { FuelComparatorTool } from '@/features/heating-fuel-comparator';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Heating Fuel & Heat Pump Breakeven Calculator | Natural Gas vs Heat Pump',
@@ -54,8 +53,6 @@ const relatedLinks: PublicRouteHref[] = [
 ];
 
 export default function HeatingFuelComparatorPage() {
-  const faqStructuredData = createFaqStructuredData(faqs);
-
   return (
     <PageContainer>
       <Breadcrumbs items={breadcrumbs} />
@@ -94,7 +91,7 @@ export default function HeatingFuelComparatorPage() {
       </section>
 
       <section style={{ marginTop: 32 }}>
-        <h2>Frequently Asked Questions</h2>
+        <h2>Common questions</h2>
         {faqs.map((faq) => (
           <div key={faq.question} style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, fontWeight: 600, color: '#1f2937', marginBottom: 4 }}>
@@ -112,13 +109,6 @@ export default function HeatingFuelComparatorPage() {
       </DataSourceNote>
 
       <RelatedLinks links={relatedLinks} />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeStructuredData(faqStructuredData),
-        }}
-      />
     </PageContainer>
   );
 }

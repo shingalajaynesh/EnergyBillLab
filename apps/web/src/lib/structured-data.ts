@@ -211,8 +211,8 @@ export function createDatasetStructuredData({
 export function createPersonStructuredData({
   name = 'Jaynesh Shingala',
   url = '/authors/jaynesh-shingala',
-  jobTitle = 'Software Engineer & Energy Data Analyst',
-  description = 'Jaynesh Shingala is a software engineer, energy data analyst, and the publisher of Energy Bill Lab, focusing on transparent calculation engines and U.S. utility rate modeling.',
+  jobTitle = 'Publisher',
+  description = 'Jaynesh Shingala writes and maintains Energy Bill Lab, an independent site that explains U.S. household electricity and natural gas costs using public EIA data.',
   sameAs = [],
 }: {
   description?: string;
@@ -234,20 +234,5 @@ export function createPersonStructuredData({
       url: getSiteUrl('/'),
     },
     sameAs,
-  };
-}
-
-export function createFaqStructuredData(faqs: Array<{ answer: string; question: string }>) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
   };
 }

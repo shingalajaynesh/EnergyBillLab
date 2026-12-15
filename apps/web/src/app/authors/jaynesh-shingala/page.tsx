@@ -15,9 +15,9 @@ import { createPersonStructuredData, serializeStructuredData } from '@/lib/struc
 import styles from './author-profile.module.css';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jaynesh Shingala — Author & Publisher at Energy Bill Lab',
+  title: 'Jaynesh Shingala — Publisher of Energy Bill Lab',
   description:
-    'Engineering background, editorial standards, calculation methodologies, and published home-energy research by Jaynesh Shingala, publisher of Energy Bill Lab.',
+    'Who writes Energy Bill Lab, how each guide and calculator is checked, and what Jaynesh Shingala has published on U.S. electricity and natural gas costs.',
   path: '/authors/jaynesh-shingala',
 });
 
@@ -27,9 +27,9 @@ export default function AuthorProfilePage() {
 
   const personStructuredData = createPersonStructuredData({
     name: 'Jaynesh Shingala',
-    jobTitle: 'Publisher, Software Engineer & Energy Data Analyst',
+    jobTitle: 'Publisher',
     description:
-      'Jaynesh Shingala is a software engineer and energy data analyst who designs transparent calculation engines, models utility rate structures, and publishes research on U.S. home energy costs.',
+      'Jaynesh Shingala writes and maintains Energy Bill Lab, an independent site that explains U.S. household electricity and natural gas costs using public EIA data.',
     url: '/authors/jaynesh-shingala',
   });
 
@@ -54,9 +54,9 @@ export default function AuthorProfilePage() {
 
       <article className={styles.authorContainer}>
         <PageHeader
-          eyebrow="Author & Publisher Profile"
+          eyebrow="Author"
           title="Jaynesh Shingala"
-          description="Publisher, Software Engineer & Energy Data Analyst at Energy Bill Lab. Designing transparent, public-first home energy calculation engines, mathematical rate models, and official U.S. EIA data benchmarks."
+          description="Writes, builds, and maintains every guide, calculator, and state rate page on Energy Bill Lab."
         />
 
         {/* Bio Summary Card */}
@@ -69,75 +69,67 @@ export default function AuthorProfilePage() {
               <h2 id="author-bio-heading" className={styles.authorName}>
                 Jaynesh Shingala
               </h2>
-              <p className={styles.authorRole}>Creator & Technical Lead · Energy Bill Lab</p>
+              <p className={styles.authorRole}>Publisher · Energy Bill Lab</p>
               <div className={styles.contactRow}>
                 <span>
                   Email: <a href="mailto:shingala.jaynesh@gmail.com">shingala.jaynesh@gmail.com</a>
                 </span>
-                <span>•</span>
-                <span>Location: India & U.S. Energy Focus</span>
-                <span>•</span>
-                <span>Status: Active Editorial Reviewer</span>
               </div>
             </div>
           </div>
 
           <div className={styles.bioBody}>
-            <h3>Background & Focus</h3>
+            <h3>What I work on</h3>
             <p>
-              Jaynesh Shingala is the software engineer, energy data analyst, and publisher behind
-              Energy Bill Lab. His technical work focuses on building reproducible, decimal-safe
-              calculation engines that demystify residential electricity bills, natural gas tariffs,
-              HVAC efficiency ratings (SEER2, HSPF2, AFUE), and appliance power consumption.
+              I write Energy Bill Lab and build its calculators. The site covers one narrow topic:
+              what U.S. households pay for electricity and natural gas, and why a bill changes from
+              one month to the next. I am not affiliated with any utility, energy retailer, or solar
+              company, and no page on the site is sponsored.
             </p>
             <p>
-              Frustrated by generic AI-generated blogs and opaque commercial lead-generation tools,
-              Jaynesh founded Energy Bill Lab as a public-first, evidence-led utility platform. All
-              tools and reference reports on Energy Bill Lab are built with transparent formulas,
-              deterministic rounding, explicit boundary checks, and direct citations to official
-              U.S. government datasets (primarily Form EIA-861M monthly retail sales reports).
+              Most of what I publish starts from a specific question a reader would ask, such as
+              &ldquo;why did my bill go up when I used less?&rdquo; or &ldquo;what does a space
+              heater really cost per night?&rdquo;, and answers it with a formula you can check and
+              a dated source you can open yourself.
             </p>
           </div>
         </section>
 
         {/* Editorial Standards & Methodology Responsibilities */}
         <section className={styles.section} aria-labelledby="editorial-standards-heading">
-          <h2 id="editorial-standards-heading">Editorial & Calculation Responsibilities</h2>
+          <h2 id="editorial-standards-heading">How I check what gets published</h2>
           <div className={styles.gridTwoCol}>
             <div className={styles.featureCard}>
-              <h3>Calculation Engine Architecture</h3>
+              <h3>Rates are tied to a dated source</h3>
               <p>
-                Author and maintainer of Energy Bill Lab’s pure TypeScript calculation engine
-                package (@energy-bill-lab/calculation-engine), comprising 10 specialized
-                mathematical formula modules and powering 15 public interactive energy tools.
-                Engineered with IEEE-754 decimal safety, explicit unit conversions (Watts, kWh,
-                BTU/hr, therms, Mcf), and zero third-party framework dependencies in the
-                mathematical core.
+                State and national prices come from the U.S. Energy Information
+                Administration&apos;s monthly reports. Each figure on the site carries the month it
+                describes, and when a new month is released the state pages, calculator defaults,
+                and national average are updated together.
               </p>
             </div>
             <div className={styles.featureCard}>
-              <h3>Data Verification & Integrity</h3>
+              <h3>Formulas are shown, not hidden</h3>
               <p>
-                Conducts monthly ingestion and statistical verification of U.S. Energy Information
-                Administration (EIA) state electricity rates (50 U.S. states and the District of
-                Columbia) and natural gas price snapshots, maintaining historical 24-month baselines
-                and quality status tracking.
+                Every calculator prints the formula and the rate it used next to the result, so you
+                can redo the math with the numbers from your own bill. Worked examples in the guides
+                use the same formulas.
               </p>
             </div>
             <div className={styles.featureCard}>
-              <h3>Creation Methodology & Quality Verification</h3>
+              <h3>Estimates say what they leave out</h3>
               <p>
-                Jaynesh designs and operates custom TypeScript pipelines that ingest official EIA
-                datasets and compute deterministic model scenarios. All analysis, narrative context,
-                and technical explanations are personally researched, written, and verified by
-                Jaynesh prior to publication.
+                A state average is not your rate. Pages point out the fixed customer charges,
+                delivery charges, riders, taxes, and tiered or time-of-use pricing that make a real
+                bill differ from an estimate.
               </p>
             </div>
             <div className={styles.featureCard}>
-              <h3>Public Corrections Process</h3>
+              <h3>Corrections</h3>
               <p>
-                Personally reviews and responds to all public source correction requests and
-                accessibility inquiries within a committed 48-hour service level agreement (SLA).
+                I read every correction sent to shingala.jaynesh@gmail.com. Confirmed errors are
+                fixed on the page and the page&apos;s updated date changes. See the{' '}
+                <Link href="/editorial-policy">editorial policy</Link> for details.
               </p>
             </div>
           </div>
@@ -146,11 +138,10 @@ export default function AuthorProfilePage() {
         {/* Published Daily Insights by Jaynesh */}
         <section className={styles.section} aria-labelledby="published-insights-heading">
           <h2 id="published-insights-heading">
-            Recent Data Research & Daily Insights ({publishedInsights.length} Published)
+            Recent data articles ({publishedInsights.length} published)
           </h2>
           <p className={styles.sectionLead}>
-            Source-backed analytical benchmarks published by Jaynesh Shingala evaluating current
-            market trends, rate disparities, and appliance efficiency standards:
+            Short analyses of new EIA releases and household cost comparisons:
           </p>
           <div className={styles.articleList}>
             {publishedInsights.slice(0, 6).map((art) => (
@@ -172,7 +163,7 @@ export default function AuthorProfilePage() {
                       textDecoration: 'none',
                     }}
                   >
-                    Read Entire Insight →
+                    Read article →
                   </Link>
                 </div>
               </div>
@@ -180,16 +171,14 @@ export default function AuthorProfilePage() {
           </div>
           <div style={{ marginTop: 16 }}>
             <Link href="/insights" style={{ fontWeight: 600, color: '#176b5b' }}>
-              View All {publishedInsights.length} Energy Insights →
+              View all {publishedInsights.length} articles →
             </Link>
           </div>
         </section>
 
         {/* Core Educational Guides */}
         <section className={styles.section} aria-labelledby="published-guides-heading">
-          <h2 id="published-guides-heading">
-            Selected Problem-Solving Guides ({guideSlugs.length} Published)
-          </h2>
+          <h2 id="published-guides-heading">Selected guides ({guideSlugs.length} published)</h2>
           <div className={styles.gridTwoCol}>
             {guidesList.map((g) => (
               <div key={g.href} className={styles.guideCard}>
@@ -197,23 +186,21 @@ export default function AuthorProfilePage() {
                   {g.h1Title}
                 </Link>
                 <p className={styles.guideDesc}>{g.description}</p>
-                <span className={styles.guideAuthor}>
-                  Written & data-checked by Jaynesh Shingala
-                </span>
+                <span className={styles.guideAuthor}>Written by Jaynesh Shingala</span>
               </div>
             ))}
           </div>
           <div style={{ marginTop: 16 }}>
             <Link href="/guides" style={{ fontWeight: 600, color: '#176b5b' }}>
-              View All {guideSlugs.length} Home Energy Problem Guides →
+              View all {guideSlugs.length} guides →
             </Link>
           </div>
         </section>
 
         {/* Trust Note & Navigation */}
         <DataSourceNote>
-          Energy Bill Lab calculations represent informational estimates. All methodologies and rate
-          benchmarks are documented transparently under our editorial and data source guidelines.
+          Energy Bill Lab results are estimates. Formulas are explained on the methodology page and
+          every data source is listed on the data sources page.
         </DataSourceNote>
 
         <section style={{ marginTop: 32 }}>

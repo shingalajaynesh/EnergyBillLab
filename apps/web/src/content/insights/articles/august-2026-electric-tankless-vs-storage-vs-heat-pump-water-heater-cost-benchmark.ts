@@ -15,8 +15,8 @@ const tanklessSavings = resistance!.annualCost - tankless!.annualCost;
 
 export const august2026ElectricTanklessVsStorageVsHeatPumpWaterHeaterCostBenchmark: InsightRecord =
   {
-    id: 'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-    slug: 'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
+    id: 'tankless-vs-tank-vs-heat-pump-water-heater-cost',
+    slug: 'tankless-vs-tank-vs-heat-pump-water-heater-cost',
     title:
       'Electric Tankless, Storage, or Heat Pump Water Heater: Compare Running Costs and Quotes',
     metaTitle: 'Electric Tankless vs. Storage vs. Heat Pump Water Heater Cost',

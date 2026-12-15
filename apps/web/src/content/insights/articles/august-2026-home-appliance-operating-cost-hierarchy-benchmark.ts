@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const august2026HomeApplianceOperatingCostHierarchyBenchmark: InsightRecord = {
   id: 'insight-2026-08-04-august-appliance-operating-cost-hierarchy-benchmark',
   slug: 'august-2026-home-appliance-operating-cost-hierarchy-benchmark',
-  status: 'published',
+  status: 'archived',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'August 2026 Home Appliance Operating Cost Hierarchy & Monthly Expense Benchmark',
   metaTitle: 'August 2026 Home Appliance Operating Cost Hierarchy & Monthly Expense Benchmark',

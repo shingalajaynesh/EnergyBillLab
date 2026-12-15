@@ -18,6 +18,7 @@ import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
 import styles from './page.module.css';
 
 export const metadata: Metadata = createPageMetadata({
+  // Leads with the brand; createPageMetadata does not append it again to Open Graph/Twitter titles.
   title: 'Energy Bill Lab | Electricity Rates, Natural Gas & Home Energy Calculators',
   description:
     'Compare residential electricity and natural gas rates across all U.S. states, analyze your electric bill, and estimate household energy costs using transparent formulas and U.S. EIA data.',

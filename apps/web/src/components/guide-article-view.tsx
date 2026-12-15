@@ -112,7 +112,7 @@ export function GuideArticleView({
 
         {guide.summaryTakeaways.length > 0 ? (
           <div className={styles.takeawayPanel}>
-            <h2>Key Takeaways & Core Facts</h2>
+            <h2>At a glance</h2>
             <ul>
               {guide.summaryTakeaways.map((point) => (
                 <li key={point}>{point}</li>

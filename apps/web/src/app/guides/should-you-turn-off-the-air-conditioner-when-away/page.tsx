@@ -19,7 +19,7 @@ export default function GuideTurnOffAcWhenAwayPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Should You Turn Off the AC When Away?</h2>
+        <h2>Should You Turn Off the AC When Away?</h2>
         <p>
           For all-day absences (8+ hours),{' '}
           <strong>raising your thermostat setting by 7°F to 10°F</strong> consumes significantly

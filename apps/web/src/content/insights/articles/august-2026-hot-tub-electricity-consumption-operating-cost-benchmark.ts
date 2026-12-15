@@ -1,13 +1,12 @@
 import type { InsightRecord } from '../types';
 
 export const august2026HotTubElectricityConsumptionOperatingCostBenchmark: InsightRecord = {
-  id: 'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-  slug: 'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-  title:
-    'August 2026 Hot Tub Electricity Consumption & Monthly Operating Cost Benchmark: Standby Heat Losses vs. Active Jet Heating Costs (120V vs. 240V)',
-  metaTitle: 'Hot Tub Electricity Cost per Month & kWh Benchmark | EnergyBillLab',
+  id: 'hot-tub-electricity-cost',
+  slug: 'hot-tub-electricity-cost',
+  title: 'Hot Tub Electricity Use and Monthly Cost: Summer vs. Winter, 120V vs. 240V',
+  metaTitle: 'Hot Tub Electricity Cost per Month: Summer vs Winter',
   metaDescription:
-    'Hot tub electricity benchmark using May 2026 EIA data. A standard 350-gal hot tub uses 268 kWh/mo in summer ($49.36/mo) and surges to 570 kWh/mo in winter ($105.11/mo). Compare 120V vs 240V, standby loss, and cover savings.',
+    'A typical 350-gallon hot tub uses about 268 kWh a month in summer and 570 kWh in winter. See the monthly cost at the May 2026 EIA average rate, 120V vs 240V differences, standby loss, and what a good cover saves.',
   status: 'published',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-23',

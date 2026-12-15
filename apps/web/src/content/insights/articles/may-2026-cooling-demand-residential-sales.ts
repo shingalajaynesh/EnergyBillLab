@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const may2026CoolingDemandResidentialSales: InsightRecord = {
   id: 'insight-2026-07-30-may-cooling-demand-residential-sales',
   slug: 'may-2026-cooling-demand-residential-sales',
-  status: 'published',
+  status: 'archived',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'May 2026 Cooling Demand and Home Electricity Sales',
   metaTitle: 'May 2026 Cooling Demand and Home Electricity Sales',

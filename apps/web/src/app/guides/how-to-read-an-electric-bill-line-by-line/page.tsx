@@ -19,7 +19,7 @@ export default function GuideReadElectricBillPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: How to Read Your Electric Bill Line by Line</h2>
+        <h2>How to Read Your Electric Bill Line by Line</h2>
         <p>
           A standard residential electric bill breaks down into two core charges:{' '}
           <strong>Supply (Generation)</strong> and{' '}

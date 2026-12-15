@@ -23,7 +23,7 @@ export default function GuideBillingCycleLengthPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Why Billing Cycle Days Matter</h2>
+        <h2>Why Billing Cycle Days Matter</h2>
         <p>
           Electric utility billing cycles vary between 28 and 35 days depending on weekends,
           holidays, calendar months, and meter reading schedules. A statement covering 34 billing

@@ -56,7 +56,7 @@ export const MAY_2026_REGIONAL_RATES = [
 export const august2026CensusDivisionResidentialElectricityRateBreakdown: InsightRecord = {
   id: 'insight-2026-08-03-august-census-division-electricity-rate-breakdown',
   slug: 'august-2026-census-division-residential-electricity-rate-breakdown',
-  status: 'published',
+  status: 'archived',
   title: 'August 2026 U.S. Census Division Residential Electricity Rate Breakdown',
   metaTitle: 'August 2026 U.S. Census Division Residential Electricity Rate Breakdown',
   metaDescription:

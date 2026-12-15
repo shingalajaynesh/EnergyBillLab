@@ -93,7 +93,7 @@ export const august2026ElectricDishwasherKwhOperatingCostBenchmark: InsightRecor
     },
   ],
   practicalExample:
-    'Practical Scenario: A family in California (electricity rate: 32.40¢/kWh) runs 215 dishwasher cycles per year. Running standard heated dry (1.35 kWh/load) consumes 290.25 kWh annually, costing $94.04 per year. By selecting Eco air-dry (0.85 kWh/load), annual consumption drops to 182.75 kWh, reducing yearly electricity costs to $59.21—saving $34.83 per year ($348.30 over a 10-year unit lifetime) simply by pressing one button.',
+    'Example: A family in California (electricity rate: 32.40¢/kWh) runs 215 dishwasher cycles per year. Running standard heated dry (1.35 kWh/load) consumes 290.25 kWh annually, costing $94.04 per year. By selecting Eco air-dry (0.85 kWh/load), annual consumption drops to 182.75 kWh, reducing yearly electricity costs to $59.21—saving $34.83 per year ($348.30 over a 10-year unit lifetime) simply by pressing one button.',
   methodologyNotes:
     'Dishwasher cycle energy baselines reflect U.S. Department of Energy (DOE) 10 CFR Part 430 test standards and ENERGY STAR Version 6.0 specifications. Annual benchmark frequency is set to 215 cycles per year (4.13 loads per week). Electricity rates reflect official U.S. Energy Information Administration (EIA) Form EIA-861M / Monthly Energy Review residential data for May 2026 (released July 2026). Hand-washing thermodynamic calculations assume 18 gallons of water heated from 60°F to 120°F (ΔT 60°F) via a 0.90 EF electric resistance water heater (1 gal H2O = 8.34 lbs; 1 kWh = 3,412.14 BTU; thermal energy input = 18 gal * 8.34 lbs * 60°F / 3,412.14 BTU/kWh / 0.90 EF = 2.45 kWh).',
   sources: [

@@ -19,26 +19,22 @@ describe('August 2026 EV vs. Gasoline Car Fuel Cost & eGallon Benchmark Insight'
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug('august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark');
+    const found = getInsightBySlug('ev-vs-gas-car-cost-per-100-miles');
     expect(found).toBeDefined();
-    expect(found?.id).toBe('august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark');
+    expect(found?.id).toBe('ev-vs-gas-car-cost-per-100-miles');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-26T00:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark',
-    );
+    const found = published.find((item) => item.slug === 'ev-vs-gas-car-cost-per-100-miles');
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates home-energy-costs category with published articles', () => {
-    const homeEnergyInsights = getInsightsByCategory(
-      'home-energy-costs',
-      '2026-08-26T00:00:00.000Z',
-    );
-    expect(homeEnergyInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the home-energy-costs category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('home-energy-costs');
+    expect(inCategory.map((item) => item.slug)).toContain('ev-vs-gas-car-cost-per-100-miles');
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

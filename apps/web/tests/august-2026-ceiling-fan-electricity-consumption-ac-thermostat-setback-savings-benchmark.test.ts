@@ -27,20 +27,26 @@ describe('August 2026 Ceiling Fan Electricity Consumption & AC Thermostat Setbac
     );
   });
 
-  it('3. is included in published insights', () => {
-    const published = getPublishedInsights('2026-08-23T00:00:00.000Z');
-    const found = published.find(
-      (item) =>
-        item.slug ===
-        'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
+  it('3. is archived and excluded from published insights', () => {
+    const found = getInsightBySlug(
+      'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
     );
     expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found?.status).toBe('archived');
+    expect(
+      getPublishedInsights().find(
+        (item) =>
+          item.slug ===
+          'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
+      ),
+    ).toBeUndefined();
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-23T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is no longer listed in the appliances category', () => {
+    const inCategory = getInsightsByCategory('appliances').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
+    );
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

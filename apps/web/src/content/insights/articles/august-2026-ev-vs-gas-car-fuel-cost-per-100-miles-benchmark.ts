@@ -22,8 +22,8 @@ export const EV_CHARGING_COST_EXAMPLES = [
 ];
 
 export const august2026EvVsGasCarFuelCostPer100MilesBenchmark: InsightRecord = {
-  id: 'august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark',
-  slug: 'august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark',
+  id: 'ev-vs-gas-car-cost-per-100-miles',
+  slug: 'ev-vs-gas-car-cost-per-100-miles',
   title: 'EV vs. Gasoline Cost per 100 Miles: When Does Charging Break Even?',
   metaTitle: 'EV vs. Gasoline Cost per 100 Miles and Break-Even Rate',
   metaDescription:

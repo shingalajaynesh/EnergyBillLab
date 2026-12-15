@@ -19,7 +19,7 @@ export default function GuideCalculateCostPerKwhPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Calculating Your Effective All-In Electricity Rate</h2>
+        <h2>Calculating Your Effective All-In Electricity Rate</h2>
         <p>
           To calculate your true effective electricity cost per kilowatt-hour (kWh), divide your
           total monthly bill dollar amount by the total number of kilowatt-hours consumed during

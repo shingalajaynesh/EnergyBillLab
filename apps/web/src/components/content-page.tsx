@@ -17,7 +17,7 @@ export function ContentPageView({
 }) {
   return (
     <PageContainer narrow>
-      <PageHeader title={page.title} description={page.description} eyebrow="Trust foundation" />
+      <PageHeader title={page.title} description={page.description} eyebrow="Energy Bill Lab" />
       <EditorialByline />
       <LastUpdated date={page.updatedAt} />
       <div className={styles.article}>

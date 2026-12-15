@@ -3,13 +3,14 @@ import type { InsightRecord } from '../types';
 export const august2026HomeBatteryStorageUsableCapacityRoundTripEfficiencyBenchmark: InsightRecord =
   {
     id: 'insight-2026-08-01-august-home-battery-storage-usable-capacity-benchmark',
-    slug: 'august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark',
+    slug: 'home-battery-round-trip-efficiency',
     status: 'published',
     costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
-    title: 'August 2026 Home Battery Storage Usable Capacity & Round-Trip Efficiency Benchmark',
-    metaTitle: 'August 2026 Home Battery Storage Usable Capacity & Efficiency Benchmark',
+    title:
+      'Home Battery Usable Capacity and Round-Trip Efficiency: How Much Stored Energy You Get Back',
+    metaTitle: 'Home Battery Usable Capacity & Round-Trip Efficiency',
     metaDescription:
-      'EIA and DOE technical benchmarks: nominal capacity vs usable kWh, 85% round-trip AC efficiency, and TOU peak shaving economics for home batteries.',
+      'Nominal vs. usable kWh, roughly 85% round-trip AC efficiency, and what those losses mean for time-of-use peak shaving with a home battery.',
     summary:
       'Translating nameplate battery storage into household utility impact requires accounting for Depth of Discharge (DoD) and AC-to-AC round-trip efficiency (RTE). Under Department of Energy (DOE) and National Renewable Energy Laboratory (NREL) benchmarks, a typical 13.5 kWh nominal residential battery with 90% DoD provides 12.15 kWh of usable energy, delivering approximately 10.33 kWh of net AC electricity to household circuits at an 85% round-trip efficiency. Under a 20-cent/kWh time-of-use rate differential, daily peak shaving models to about $2.07 per cycle in net energy value.',
     category: 'battery-storage',

@@ -1,13 +1,13 @@
 import type { InsightRecord } from '../types';
 
 export const august2026ElectricWaterHeaterStandbyLossTemperatureSetpointBenchmark: InsightRecord = {
-  id: 'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-  slug: 'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
+  id: 'water-heater-temperature-setting-standby-loss',
+  slug: 'water-heater-temperature-setting-standby-loss',
   title:
-    'August 2026 Electric Water Heater Standby Heat Loss & Temperature Setpoint Benchmark: 120°F vs. 140°F Electricity Costs & Tank Insulation Savings',
-  metaTitle: 'Water Heater Standby Loss Benchmark: 120°F vs 140°F Costs | EnergyBillLab',
+    'Electric Water Heater Standby Loss: What 120°F vs. 140°F Costs and What a Tank Jacket Saves',
+  metaTitle: 'Water Heater Standby Loss: 120°F vs 140°F Cost',
   metaDescription:
-    'Electric water heater standby loss benchmark using May 2026 EIA data. Standby heat loss wastes 640–880 kWh/yr ($118–$162/yr). Lowering from 140°F to 120°F saves $123.84/yr (13.8%), while an R-10 jacket saves an additional $47.11/yr.',
+    'An electric tank water heater can waste 640–880 kWh a year just keeping water hot. See what lowering the setpoint from 140°F to 120°F and adding an R-10 jacket save, at the May 2026 EIA average rate.',
   status: 'published',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-21',

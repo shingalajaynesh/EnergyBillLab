@@ -37,6 +37,39 @@
   - DONE - Updated `CANONICAL_NATURAL_GAS_SNAPSHOT`, `HISTORICAL_NATURAL_GAS_BENCHMARKS` (adding August 2026 `$27.05/Mcf` and September 2026 `$26.05/Mcf`), and `BUNDLED_NATURAL_GAS_STATE_RATES_2026_09` (38 reporting states + 13 EIA Table 20 withheld/NA jurisdictions, released Nov 30, 2026).
   - DONE - Eliminated all hardcoded `18.44¢/kWh`, `18.4¢/kWh`, `16.5¢/kWh`, `32.40¢/kWh`, `32.5¢/kWh`, `14.8¢/kWh`, `18.31¢/kWh`, and `$19.73/Mcf` rates across evergreen `content/guides-visuals.ts`, `content/guides.ts`, guide pages (`how-billing-cycle-length-affects-electricity-bills`, `how-much-electricity-does-an-electric-furnace-use`, `how-much-electricity-does-an-electric-kettle-use`), `/compare-states`, and all 10 calculator FAQ sections by computing values dynamically from canonical EIA constants.
   - DONE - Synchronized `/data-sources` snapshot log and `sitemap.ts` `DEFAULT_LAST_MODIFIED` (`2026-12-03`).
+- Restore high-traffic device guides (December 11, 2026):
+  - Finding: Search Console (last 3 months) showed the Wi-Fi router (60 clicks / 19.8k impressions, pos 6.0) and gaming PC (40 / 11.8k, pos 6.3) guides among the top pages; they had been 308-redirected into the household appliances hub on Dec 3.
+  - DONE - Restored both guides with rewritten content: per-device wattage tables, GPU tier table, console comparison, PSU efficiency math, and cheapest/U.S./most-expensive state costs computed from `CANONICAL_ELECTRICITY_SNAPSHOT` and `BUNDLED_STATE_RATES_SNAPSHOT` via new `src/lib/state-rate-extremes.ts`.
+  - DONE - Removed their redirects from `next.config.ts`, re-added registry, visual and IndexNow entries, and linked both from the appliances hub. Microwave, TV, portable AC, laptop and air fryer remain merged (low traffic).
+  - DONE - Counts: 44 guides, 150 sitemap URLs, 132 publicRoutes. New `tests/restored-device-guides.test.ts`.
+  - PASS - format, typecheck, lint, test (512 web), `build:web` (162/162).
+  - Suggested Commit: `feat(guides): restore Wi-Fi router and gaming PC guides with current EIA state-rate cost tables`
+- Trust pages & templated headings (December 15, 2026):
+  - Finding: About, author profile and Editorial Policy were written in engineering jargon ("IEEE-754 decimal safety", "public-first", "pure TypeScript") that read as machine-written; author page exposed a location and job titles contrary to the publisher-identity rule (name + email only). Every guide used "Key Takeaways & Core Facts" + "Direct Answer: …" headings and every insight "Direct Answer & Summary" / "Key Analytical Findings" — a scaled-content pattern.
+  - DONE - Rewrote `/about` and `/editorial-policy` (`content/pages.ts`) in reader-first language with concrete, verifiable practices (sources, formula checks, update rules, AI-assistance disclosure, corrections). No new credentials or anecdotes invented.
+  - DONE - Rewrote `/authors/jaynesh-shingala`: removed location, "Software Engineer & Energy Data Analyst", 48-hour SLA and jargon; Person schema `jobTitle` now `Publisher` (also the default in `lib/structured-data.ts`).
+  - DONE - Guide takeaway panel → "At a glance"; removed "Direct Answer:" prefix from 33 guide H2s; insight headings → "Summary" / "What the data shows"; content-page eyebrow "Trust foundation" → "Energy Bill Lab".
+  - DONE - Homepage Open Graph/Twitter title no longer repeats the brand (`createPageMetadata` skips the suffix when a title already starts with the site name).
+  - PASS - format, typecheck, lint, test (512 web), `build:web` (162/162).
+  - Search Console (Dec 15, last 28 days): 414 clicks (+81%), 96.7K impressions (+133%), 141 indexed. Not-indexed items are expected (redirects, canonicals, intentional noindex on `/research` hub, retired insight and CSV) plus 3 junk 404s Google parsed from text like "/load)".
+  - Suggested Commit: `fix(content): rewrite trust pages in reader-first language and remove templated guide/insight headings`
+- Policy pages, wording & FAQ schema (December 15, 2026):
+  - DONE - Expanded `/terms` (~140 → 7 sections: use, permitted reuse, ownership incl. EIA public data, no warranty, liability, outside links & AdSense, changes), `/disclaimer` (estimates, state averages vs own rate, EIA lag, appliance/savings assumptions, not professional advice, independence) and `/accessibility` (goal, what is built in, known limitations, report a barrier; removed 48-hour promise). AI-assistance disclosure in Editorial Policy kept by the owner's decision.
+  - DONE - Removed "Practical Scenario:" (4 insights) and "Comprehensive" marketing wording (research, scorecard, tools hub).
+  - DONE - Removed FAQPage JSON-LD from all 18 calculator/hub pages and the unused `createFaqStructuredData` helper (Google limits FAQ rich results to authoritative gov/health sites, so the markup only served as an SEO pattern). Visible, page-specific Q&A kept; headings now "Common questions about …".
+  - DONE - `createPageMetadata` uses `{ absolute }` for child titles that already contain the brand ("About Energy Bill Lab", "Contact Energy Bill Lab") so the brand is not repeated.
+  - DONE - New `tests/content-quality-guards.test.ts` (no FAQPage schema, banned template headings, no duplicate brand in titles, minimum policy-page length).
+  - PASS - format, typecheck, lint, test (516 web), `build:web` (162/162).
+  - Suggested Commit: `fix(content): expand policy pages, drop FAQ schema and templated wording`
+- Insight consolidation (December 15, 2026): 20 → 8 indexed insights, sitemap 150 → 138 URLs.
+  - Evidence: Search Console (Sep 14–Dec 13) showed all insights together at 23 clicks / 3.9K impressions; most had 0 clicks, several repeated a guide/tool or reported superseded May 2026 data.
+  - DONE - Archived 12 with 308 redirects in `next.config.ts`: HPWH savings → tankless comparison insight; gas-vs-electric $/MMBtu → `/tools/heating-fuel-comparator`; appliance hierarchy, ductless mini-split, ceiling fan, TOU load shifting, May rooftop solar → matching guides; May electricity price, census division, May cooling demand → national rate report; April and May natural gas → `/natural-gas-rates`.
+  - DONE - Renamed the 8 kept insights to plain slugs (`slug` and `id` changed; file/export names unchanged) with 308s from the dated slugs: `whole-house-fan-vs-central-ac-cost`, `tankless-vs-tank-vs-heat-pump-water-heater-cost`, `ev-vs-gas-car-cost-per-100-miles`, `hot-tub-electricity-cost`, `induction-vs-electric-vs-gas-cooktop-cost`, `heat-pump-auxiliary-heat-cost`, `water-heater-temperature-setting-standby-loss`, `home-battery-round-trip-efficiency`. Titles no longer start with "August 2026 … Benchmark"; meta titles no longer append "| EnergyBillLab"; cooktop meta rewritten (pos 4.9, 0 clicks).
+  - DONE - Repointed internal links (electric furnace guide, revalidation route), visual config keys, IndexNow list (8 insights; only `appliances` and `home-energy-costs` categories, no pagination URLs). Redirect-integrity test now accepts published insight destinations.
+  - DONE - Tests updated for archived status and new counts; guard added for undated insight slugs/titles.
+  - PASS - format, typecheck, lint, test (517 web), `build:web` (150/150).
+  - Open: `/natural-gas-rates` is indexable but excluded from the sitemap unless `NATURAL_GAS_LAUNCH_ENABLED`/`NATURAL_GAS_DATA_AVAILABLE` and `NATURAL_GAS_DATA_VERIFIED` are `true` in production — owner to confirm.
+  - Suggested Commit: `refactor(insights): consolidate 20 insights into 8 with plain slugs and 308 redirects`
 - Remaining before requesting AdSense review (earliest Dec 5, 2026):
   1. Deploy updated commit and verify live routes, redirects, and September 2026 electricity & natural gas benchmarks.
   2. Submit updated `sitemap.xml` (148 URLs) in Search Console and request AdSense review on/after Dec 5, 2026.

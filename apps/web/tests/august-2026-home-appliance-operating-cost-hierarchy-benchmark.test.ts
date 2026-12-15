@@ -23,18 +23,22 @@ describe('August 2026 Home Appliance Operating Cost Hierarchy Insight', () => {
     );
   });
 
-  it('3. is included in published insights', () => {
-    const published = getPublishedInsights('2026-08-04T12:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-home-appliance-operating-cost-hierarchy-benchmark',
-    );
+  it('3. is archived and excluded from published insights', () => {
+    const found = getInsightBySlug('august-2026-home-appliance-operating-cost-hierarchy-benchmark');
     expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found?.status).toBe('archived');
+    expect(
+      getPublishedInsights().find(
+        (item) => item.slug === 'august-2026-home-appliance-operating-cost-hierarchy-benchmark',
+      ),
+    ).toBeUndefined();
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-04T12:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(1);
+  it('4. is no longer listed in the appliances category', () => {
+    const inCategory = getInsightsByCategory('appliances').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-home-appliance-operating-cost-hierarchy-benchmark',
+    );
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

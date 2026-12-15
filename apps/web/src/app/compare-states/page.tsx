@@ -13,7 +13,6 @@ import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getNaturalGasHubData } from '@/lib/server/get-natural-gas-data';
 import { getStateRatesSnapshotUncached } from '@/lib/server/get-state-rates';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'State-to-State Electricity & Energy Cost Comparison Tool',
@@ -89,14 +88,8 @@ export default async function CompareStatesPage() {
     };
   }
 
-  const faqSchema = createFaqStructuredData(faqs);
-
   return (
     <PageContainer>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
-      />
       <Breadcrumbs items={breadcrumbs} />
 
       <PageHeader
@@ -187,7 +180,7 @@ export default async function CompareStatesPage() {
       {/* Frequently Asked Questions */}
       <section style={{ marginTop: 40, marginBottom: 48 }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: '#1f1f1f', marginBottom: 20 }}>
-          Frequently Asked Questions
+          Common questions
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {faqs.map((faq, idx) => (

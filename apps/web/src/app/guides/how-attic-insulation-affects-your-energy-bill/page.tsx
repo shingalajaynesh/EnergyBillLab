@@ -19,7 +19,7 @@ export default function GuideAtticInsulationEnergyBillPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: How Attic Insulation Affects Your Energy Bill</h2>
+        <h2>How Attic Insulation Affects Your Energy Bill</h2>
         <p>
           Attic insulation acts as a thermal barrier, slowing conductive heat transfer between your
           living space and outdoor weather.

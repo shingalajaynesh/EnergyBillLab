@@ -3,6 +3,7 @@ import path from 'path';
 import { describe, expect, it } from 'vitest';
 import nextConfig from '../next.config';
 import { energyGuides } from '../src/content/guides';
+import { getPublishedInsights } from '../src/content/insights';
 import { publicRoutes } from '../src/lib/routes';
 
 describe('Redirect Integrity & Internal Link Scan Gate', () => {
@@ -20,6 +21,9 @@ describe('Redirect Integrity & Internal Link Scan Gate', () => {
     const redirectSources = new Set<string>(redirects.map((r) => r.source));
     const publicHrefs = new Set<string>(publicRoutes.map((r) => r.href));
     const guideHrefs = new Set<string>(Object.values(energyGuides).map((g) => g.href));
+    const insightHrefs = new Set<string>(
+      getPublishedInsights().map((insight) => `/insights/${insight.slug}`),
+    );
 
     for (const r of redirects) {
       // 1. Must be permanent (Next.js emits HTTP 308 Permanent Redirect for permanent: true)
@@ -32,7 +36,10 @@ describe('Redirect Integrity & Internal Link Scan Gate', () => {
       ).toBe(false);
 
       // 3. Destination must exist in public routes or registered guides (resolves to HTTP 200)
-      const destinationExists = publicHrefs.has(r.destination) || guideHrefs.has(r.destination);
+      const destinationExists =
+        publicHrefs.has(r.destination) ||
+        guideHrefs.has(r.destination) ||
+        insightHrefs.has(r.destination);
       expect(
         destinationExists,
         `Destination ${r.destination} must resolve to a valid registered route`,

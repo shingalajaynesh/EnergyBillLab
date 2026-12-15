@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const may2026ResidentialElectricityPriceBillImpact: InsightRecord = {
   id: 'insight-2026-07-30-may-residential-electricity-price-bill-impact',
   slug: 'may-2026-residential-electricity-price-bill-impact',
-  status: 'published',
+  status: 'archived',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'May 2026 Residential Electricity Price Bill Impact',
   metaTitle: 'May 2026 Residential Electricity Price Bill Impact',

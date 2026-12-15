@@ -46,7 +46,7 @@ export default function GuideWashingMachineElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Washing Machine Electricity Use & Cost</h2>
+        <h2>Washing Machine Electricity Use & Cost</h2>
         <p>
           A clothes washing machine uses <strong>0.20 kWh per load</strong> for cold-water washes
           (costing about <strong>${coldCost.toFixed(3)} per cycle</strong> at the current U.S.

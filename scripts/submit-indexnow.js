@@ -140,6 +140,8 @@ const GUIDE_SLUGS = [
   'how-much-does-it-cost-to-run-an-electric-water-heater',
   'how-much-electricity-do-household-appliances-use',
   'how-much-electricity-does-a-ceiling-fan-use',
+  'how-much-electricity-does-a-gaming-pc-use',
+  'how-much-electricity-does-a-wifi-router-use',
   'how-much-electricity-does-a-dishwasher-use',
   'how-much-electricity-does-a-ductless-mini-split-use',
   'how-much-electricity-does-a-heat-pump-use',
@@ -165,48 +167,25 @@ const GUIDE_SLUGS = [
 ];
 const GUIDE_URLS = GUIDE_SLUGS.map((g) => `https://${HOST}/guides/${g}`);
 
-// All 32 Published Daily Insight URLs
+// Published Insight URLs (consolidated December 15, 2026)
 const INSIGHT_SLUGS = [
-  'may-2026-ev-home-charging-cost-benchmark',
-  'may-2026-residential-electricity-price-bill-impact',
-  'may-2026-cooling-demand-residential-sales',
-  'april-2026-residential-natural-gas-price-heating-cost',
-  'may-2026-heat-pump-water-heater-savings-benchmark',
-  'july-2026-summer-wholesale-electricity-price-forecast',
-  'may-2026-rooftop-solar-generation-retail-savings-benchmark',
-  'august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark',
-  'august-2026-time-of-use-peak-rate-spread-appliance-load-shifting-benchmark',
-  'may-2026-residential-natural-gas-price-off-season-bill-impact',
-  'august-2026-central-air-conditioner-seer2-cooling-cost-benchmark',
-  'august-2026-census-division-residential-electricity-rate-breakdown',
-  'august-2026-home-appliance-operating-cost-hierarchy-benchmark',
-  'august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
-  'august-2026-portable-electric-space-heater-operating-cost-benchmark',
-  'august-2026-electric-clothes-dryer-kwh-operating-cost-benchmark',
-  'august-2026-refrigerator-kwh-annual-operating-cost-benchmark',
-  'august-2026-electric-dishwasher-kwh-operating-cost-benchmark',
-  'august-2026-electric-clothes-washer-kwh-operating-cost-benchmark',
-  'august-2026-electric-dehumidifier-kwh-operating-cost-benchmark',
-  'august-2026-swimming-pool-pump-kwh-operating-cost-benchmark',
-  'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-  'august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark',
-  'august-2026-ev-home-charging-efficiency-losses-benchmark',
-  'august-2026-window-air-conditioner-wattage-operating-cost-benchmark',
-  'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-  'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
-  'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-  'august-2026-ceiling-fan-electricity-consumption-ac-thermostat-setback-savings-benchmark',
+  'whole-house-fan-vs-central-ac-cost',
+  'tankless-vs-tank-vs-heat-pump-water-heater-cost',
+  'ev-vs-gas-car-cost-per-100-miles',
+  'hot-tub-electricity-cost',
+  'induction-vs-electric-vs-gas-cooktop-cost',
+  'heat-pump-auxiliary-heat-cost',
+  'water-heater-temperature-setting-standby-loss',
+  'home-battery-round-trip-efficiency',
 ];
 const INSIGHT_URLS = INSIGHT_SLUGS.map((i) => `https://${HOST}/insights/${i}`);
 
 // Category and Pagination URLs
+// Only categories with at least INSIGHTS_PUBLICATION_THRESHOLD (3) published articles.
+// Eight published insights fit on one hub page, so no /insights/page/N URLs are submitted.
 const CATEGORY_URLS = [
-  `https://${HOST}/insights/category/electricity-rates`,
   `https://${HOST}/insights/category/home-energy-costs`,
   `https://${HOST}/insights/category/appliances`,
-  `https://${HOST}/insights/category/natural-gas`,
-  `https://${HOST}/insights/page/2`,
-  `https://${HOST}/insights/page/3`,
 ];
 
 const ALL_SITE_URLS = Array.from(

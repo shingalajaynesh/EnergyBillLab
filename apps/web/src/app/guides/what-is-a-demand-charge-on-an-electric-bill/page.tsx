@@ -19,7 +19,7 @@ export default function GuideDemandChargePage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: What Is a Demand Charge on an Electric Bill?</h2>
+        <h2>What Is a Demand Charge on an Electric Bill?</h2>
         <p>
           A <strong>Demand Charge ($/kW)</strong> is a utility billing fee based on the single
           highest rate of electricity consumption (peak power draw in kilowatts) measured over a

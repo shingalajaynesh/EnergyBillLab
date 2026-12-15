@@ -25,13 +25,20 @@ export function createPageMetadata({ description, path, title }: PageMetadataInp
   const brandSuffix = ` | ${SITE_NAME}`;
   const cleanTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
 
-  const fullTitle = cleanTitle === SITE_NAME ? SITE_NAME : `${cleanTitle}${brandSuffix}`;
+  // Titles that already contain the brand (e.g. the homepage, "About Energy Bill Lab") are not
+  // suffixed a second time, in either the document title or the Open Graph/Twitter titles.
+  const containsBrand = cleanTitle.includes(SITE_NAME);
+  const fullTitle = containsBrand ? cleanTitle : `${cleanTitle}${brandSuffix}`;
+  // The root page is not wrapped by the layout's `%s | SITE_NAME` template; child pages are, so a
+  // child title that already mentions the brand opts out of the template with `absolute`.
+  const documentTitle: Metadata['title'] =
+    containsBrand && !cleanTitle.startsWith(SITE_NAME) ? { absolute: cleanTitle } : cleanTitle;
   const ogImageUrl = getSiteUrl('/opengraph-image.png');
   const twitterImageUrl = getSiteUrl('/twitter-image.png');
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: cleanTitle,
+    title: documentTitle,
     description,
     alternates: {
       canonical: path,

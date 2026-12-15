@@ -19,7 +19,7 @@ export default function GuideAirLeaksEnergyBillPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: How Air Leaks Increase Your Energy Bill</h2>
+        <h2>How Air Leaks Increase Your Energy Bill</h2>
         <p>
           Unsealed gaps, cracks, and duct leaks allow conditioned indoor air to escape while drawing
           unconditioned outdoor air into your home.

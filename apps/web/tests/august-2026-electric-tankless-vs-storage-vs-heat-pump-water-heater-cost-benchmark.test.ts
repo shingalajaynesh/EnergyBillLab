@@ -21,29 +21,26 @@ describe('August 2026 Electric Tankless vs. Storage vs. Heat Pump Water Heater C
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug(
-      'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-    );
+    const found = getInsightBySlug('tankless-vs-tank-vs-heat-pump-water-heater-cost');
     expect(found).toBeDefined();
-    expect(found?.id).toBe(
-      'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
-    );
+    expect(found?.id).toBe('tankless-vs-tank-vs-heat-pump-water-heater-cost');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-27T00:00:00.000Z');
     const found = published.find(
-      (item) =>
-        item.slug ===
-        'august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark',
+      (item) => item.slug === 'tankless-vs-tank-vs-heat-pump-water-heater-cost',
     );
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-27T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the appliances category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('appliances');
+    expect(inCategory.map((item) => item.slug)).toContain(
+      'tankless-vs-tank-vs-heat-pump-water-heater-cost',
+    );
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

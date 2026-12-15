@@ -19,7 +19,7 @@ export default function GuideDuctlessMiniSplitElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Ductless Mini-Split Power & Operating Cost</h2>
+        <h2>Ductless Mini-Split Power & Operating Cost</h2>
         <p>
           A single-zone ductless mini-split heat pump draws between <strong>200W and 1,500W</strong>{' '}
           depending on compressor inverter speed. Because DC inverter compressors modulate power

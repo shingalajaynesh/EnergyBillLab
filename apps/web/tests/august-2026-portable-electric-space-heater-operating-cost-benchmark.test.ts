@@ -40,12 +40,11 @@ describe('August 2026 Portable Electric Space Heater Operating Cost Benchmark In
     expect(inPublished).toBeUndefined();
   });
 
-  it('4. activates home-energy-costs category with at least 3 published articles', () => {
-    const homeEnergyInsights = getInsightsByCategory(
-      'home-energy-costs',
-      '2026-08-05T12:00:00.000Z',
+  it('4. is no longer listed in the home-energy-costs category', () => {
+    const inCategory = getInsightsByCategory('home-energy-costs').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-portable-electric-space-heater-operating-cost-benchmark',
     );
-    expect(homeEnergyInsights.length).toBeGreaterThanOrEqual(1);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

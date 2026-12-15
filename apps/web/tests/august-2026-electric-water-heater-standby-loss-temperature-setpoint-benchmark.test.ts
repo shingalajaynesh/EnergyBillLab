@@ -18,29 +18,26 @@ describe('August 2026 Electric Water Heater Standby Heat Loss & Temperature Setp
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug(
-      'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-    );
+    const found = getInsightBySlug('water-heater-temperature-setting-standby-loss');
     expect(found).toBeDefined();
-    expect(found?.id).toBe(
-      'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
-    );
+    expect(found?.id).toBe('water-heater-temperature-setting-standby-loss');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-21T00:00:00.000Z');
     const found = published.find(
-      (item) =>
-        item.slug ===
-        'august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark',
+      (item) => item.slug === 'water-heater-temperature-setting-standby-loss',
     );
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-21T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the appliances category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('appliances');
+    expect(inCategory.map((item) => item.slug)).toContain(
+      'water-heater-temperature-setting-standby-loss',
+    );
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

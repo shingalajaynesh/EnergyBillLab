@@ -58,8 +58,8 @@ export default async function ResearchHubPage() {
             </Link>
           </h2>
           <p className={styles.reportDescription}>
-            Comprehensive national analysis comparing residential electricity rates across all 50
-            U.S. states for one common EIA reporting period (
+            National analysis comparing residential electricity rates across all 50 U.S. states for
+            one common EIA reporting period (
             {report.reportingPeriodFormatted || 'Latest EIA Release'}). Includes highest and lowest
             state rankings, month-over-month rate shifts, and normalized household energy charge
             benchmarks.

@@ -1,10 +1,10 @@
 import type { InsightRecord } from '../types';
 
 export const august2026WholeHouseFanVsCentralAcCoolingCostBenchmark: InsightRecord = {
-  id: 'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
-  slug: 'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
-  title: 'August 2026 Whole-House Fan vs. Central AC: How Much Runtime Must the Fan Replace?',
-  metaTitle: 'Whole-House Fan vs Central AC Electricity Cost Benchmark | EnergyBillLab',
+  id: 'whole-house-fan-vs-central-ac-cost',
+  slug: 'whole-house-fan-vs-central-ac-cost',
+  title: 'Whole-House Fan vs. Central AC: How Much AC Runtime the Fan Must Replace to Save Money',
+  metaTitle: 'Whole-House Fan vs Central AC: Electricity Cost',
   metaDescription:
     'Compare whole-house fan and central AC costs using active runtime. Calculate how long the fan must displace AC operation to save electricity.',
   status: 'published',

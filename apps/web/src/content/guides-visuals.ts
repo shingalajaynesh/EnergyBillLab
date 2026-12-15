@@ -613,6 +613,65 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
       'Normalized Metric: Always calculate kWh per day (Total kWh ÷ Billing Days) to compare true month-over-month energy use.',
   },
 
+  'how-much-electricity-does-a-wifi-router-use': {
+    title: 'Home Network Equipment: Annual 24/7 Electricity Cost',
+    subtitle: `Always-on (8,760 hours/year) at the U.S. average of ${RATE_CENTS_LABEL}`,
+    badge: 'Always-On Device',
+    badgeType: 'primary',
+    items: [
+      { label: '3-node mesh system + modem (30W total)', watts: 30, color: 'warning' as const },
+      {
+        label: 'ISP modem + separate Wi-Fi 6/7 router (18W)',
+        watts: 18,
+        color: 'primary' as const,
+      },
+      { label: 'All-in-one ISP gateway (12W)', watts: 12, color: 'primary' as const },
+      { label: 'Basic dual-band router alone (6W)', watts: 6, color: 'success' as const },
+    ].map((d, i) => {
+      const kwh = (d.watts * 8760) / 1000;
+      const cost = kwh * RATE_USD;
+      return {
+        label: d.label,
+        displayValue: `$${cost.toFixed(2)} / yr`,
+        value: Number(cost.toFixed(2)),
+        color: d.color,
+        subLabel: `${kwh.toFixed(1)} kWh/yr · ${(kwh / 12).toFixed(1)} kWh/month`,
+        ...(i === 3 ? { highlight: true, badge: 'Lowest Load' } : {}),
+      };
+    }),
+    footerNote: `Rule of thumb: every watt a device draws around the clock uses 8.76 kWh a year, about $${(8.76 * RATE_USD).toFixed(2)} at the U.S. average rate.`,
+  },
+
+  'how-much-electricity-does-a-gaming-pc-use': {
+    title: 'Gaming PC vs. Console vs. Laptop: Monthly Gaming Cost',
+    subtitle: `4 hours of gaming a day at the U.S. average of ${RATE_CENTS_LABEL}, including the screen`,
+    badge: 'Hardware Power',
+    badgeType: 'primary',
+    items: [
+      {
+        label: 'Flagship gaming PC + monitor (700W at the wall)',
+        watts: 700,
+        color: 'danger' as const,
+      },
+      { label: 'Mid-range gaming PC + monitor (420W)', watts: 420, color: 'warning' as const },
+      { label: 'Current-gen console + 55" TV (300W)', watts: 300, color: 'primary' as const },
+      { label: 'Gaming laptop on charger (150W)', watts: 150, color: 'success' as const },
+    ].map((d, i) => {
+      const kwh = (d.watts * 4 * 30) / 1000;
+      const cost = kwh * RATE_USD;
+      return {
+        label: d.label,
+        displayValue: `$${cost.toFixed(2)} / mo`,
+        value: Number(cost.toFixed(2)),
+        color: d.color,
+        subLabel: `${kwh.toFixed(1)} kWh/month · $${(cost * 12).toFixed(0)}/yr`,
+        ...(i === 3 ? { highlight: true, badge: 'Most Efficient' } : {}),
+      };
+    }),
+    footerNote:
+      'Heat output: every 100W a PC draws adds about 341 BTU per hour to the room, which your air conditioner then has to remove in summer.',
+  },
+
   'how-much-electricity-does-a-dishwasher-use': {
     title: 'Dishwasher Electricity Consumption: Wash Cycle vs Heated Dry',
     subtitle: `Electrical breakdown per wash load at national average ${RATE_CENTS_LABEL}`,

@@ -108,13 +108,13 @@ describe('Sitemap Exact Inventory & Accounting Gate', () => {
     expect(counts.electricityStatePages).toBe(50);
     expect(counts.electricityMap).toBe(1);
     expect(counts.tools).toBe(16);
-    expect(counts.guides).toBe(42);
+    expect(counts.guides).toBe(44);
     expect(counts.researchReport).toBe(1);
-    expect(counts.insights).toBe(20);
+    expect(counts.insights).toBe(8);
     expect(counts.other).toBe(0);
 
     expect(sumCategories).toBe(uniqueUrls.length);
-    expect(uniqueUrls.length).toBe(148);
+    expect(uniqueUrls.length).toBe(138);
 
     // 3. Verify zero redirect sources are in sitemap
     const redirects = await (

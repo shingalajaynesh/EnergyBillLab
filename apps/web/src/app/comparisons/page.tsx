@@ -7,7 +7,7 @@ import { PageContainer } from '@/components/page-container';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getSiteUrl, SITE_NAME } from '@/lib/site';
-import { createFaqStructuredData, serializeStructuredData } from '@/lib/structured-data';
+import { serializeStructuredData } from '@/lib/structured-data';
 
 import { CategoryNavSection } from './category-nav-section';
 import styles from './comparisons-hub.module.css';
@@ -64,16 +64,11 @@ const collectionStructuredData = {
 };
 
 export default function ComparisonsPage() {
-  const faqSchema = createFaqStructuredData(faqs);
   return (
     <PageContainer>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(collectionStructuredData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
       />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -411,7 +406,7 @@ export default function ComparisonsPage() {
           <div className={styles.sectionHeader}>
             <span className={styles.eyebrow}>COMMON QUESTIONS</span>
             <h2 id="faq-heading" className={styles.sectionTitle}>
-              Frequently Asked Questions About Energy Cost Comparisons
+              Common questions about energy cost comparisons
             </h2>
             <p className={styles.sectionIntro}>
               Clear answers on comparing heating fuels, efficiency ratings, equipment types, and

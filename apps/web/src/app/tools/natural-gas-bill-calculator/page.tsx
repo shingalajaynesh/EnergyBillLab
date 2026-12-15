@@ -10,11 +10,7 @@ import { CANONICAL_NATURAL_GAS_SNAPSHOT } from '@/lib/constants/natural-gas';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getNaturalGasHubData } from '@/lib/server/get-natural-gas-data';
-import {
-  createFaqStructuredData,
-  createWebApplicationStructuredData,
-  serializeStructuredData,
-} from '@/lib/structured-data';
+import { createWebApplicationStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Natural Gas Bill Calculator: Usage in Therms & Mcf',
@@ -83,8 +79,6 @@ export default async function NaturalGasBillCalculatorPage() {
     applicationCategory: 'UtilityApplication',
   });
 
-  const faqSchema = createFaqStructuredData(faqs);
-
   return (
     <>
       <PageContainer>
@@ -128,7 +122,7 @@ export default async function NaturalGasBillCalculatorPage() {
           </div>
 
           <h3 style={{ fontSize: 20, fontWeight: 700, marginTop: 32, marginBottom: 16 }}>
-            Frequently Asked Questions About Natural Gas Bills
+            Common questions about natural gas bills
           </h3>
           <div
             style={{
@@ -172,10 +166,6 @@ export default async function NaturalGasBillCalculatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
       />
     </>
   );

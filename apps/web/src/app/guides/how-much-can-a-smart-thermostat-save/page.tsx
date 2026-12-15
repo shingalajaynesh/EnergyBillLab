@@ -19,7 +19,7 @@ export default function GuideSmartThermostatSavingsPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: How Much Can a Smart Thermostat Save?</h2>
+        <h2>How Much Can a Smart Thermostat Save?</h2>
         <p>
           According to independent field research by <strong>ENERGY STAR</strong> and the{' '}
           <strong>U.S. Department of Energy (DOE)</strong>, certified smart thermostats save

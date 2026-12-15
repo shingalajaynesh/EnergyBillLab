@@ -52,7 +52,7 @@ describe('TechnicalVisualCard Component & Full Visual Coverage', () => {
 
   it('2. provides valid visual configs for published Insight articles and registered insights', () => {
     const publishedInsights = getPublishedInsights();
-    expect(publishedInsights).toHaveLength(20);
+    expect(publishedInsights).toHaveLength(8);
 
     insightsRegistry.forEach((insight) => {
       const config = INSIGHT_VISUAL_CONFIGS[insight.slug];
@@ -67,8 +67,8 @@ describe('TechnicalVisualCard Component & Full Visual Coverage', () => {
     });
   });
 
-  it('3. provides valid visual configs for all 42 energy guides', () => {
-    expect(guideSlugs).toHaveLength(42);
+  it('3. provides valid visual configs for all 44 energy guides', () => {
+    expect(guideSlugs).toHaveLength(44);
 
     guideSlugs.forEach((slug) => {
       const config = GUIDE_VISUAL_CONFIGS[slug];

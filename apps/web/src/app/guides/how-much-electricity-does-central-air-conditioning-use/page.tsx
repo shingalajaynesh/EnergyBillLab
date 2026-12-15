@@ -52,7 +52,7 @@ export default function GuideCentralAcElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Central Air Conditioning Electricity Use & Cost</h2>
+        <h2>Central Air Conditioning Electricity Use & Cost</h2>
         <p>
           A residential central air conditioning system draws between{' '}
           <strong>2,000W and 5,500W</strong> (2.0 to 5.5 kW) of electrical power during active

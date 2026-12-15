@@ -423,14 +423,14 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
   });
 
   describe('7. Sitemap & Robots Index Integrity', () => {
-    it('has exactly 148 unique indexable URLs in sitemap', () => {
+    it('has exactly 138 unique indexable URLs in sitemap', () => {
       const entries = sitemap();
-      expect(entries).toHaveLength(148);
+      expect(entries).toHaveLength(138);
 
       // Verify no duplicates
       const urls = entries.map((e) => e.url);
       const uniqueUrls = new Set(urls);
-      expect(uniqueUrls.size).toBe(148);
+      expect(uniqueUrls.size).toBe(138);
     });
 
     it('excludes directory hubs (/research, /insights/category/*) from sitemap', () => {
@@ -456,7 +456,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
       );
     });
 
-    it('reconciles the exact sitemap universe breakdown (13 core/trust + 1 author + 4 hubs + 51 state pages/map + 16 tools + 42 guides + 1 report + 20 insights = 148 total)', () => {
+    it('reconciles the exact sitemap universe breakdown (13 core/trust + 1 author + 4 hubs + 51 state pages/map + 16 tools + 44 guides + 1 report + 8 insights = 138 total)', () => {
       const entries = sitemap();
       const urls = entries.map((e) => e.url);
 
@@ -509,7 +509,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
           u.startsWith('https://energybilllab.com/guides/') &&
           u !== 'https://energybilllab.com/guides',
       );
-      expect(guideUrls).toHaveLength(42);
+      expect(guideUrls).toHaveLength(44);
 
       const researchUrls = urls.filter((u) => u.startsWith('https://energybilllab.com/research/'));
       expect(researchUrls).toHaveLength(1);
@@ -520,7 +520,7 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
           u !== 'https://energybilllab.com/insights' &&
           !u.includes('/insights/category/'),
       );
-      expect(insightUrls).toHaveLength(20);
+      expect(insightUrls).toHaveLength(8);
 
       const totalCount =
         coreTrustUrls.length +
@@ -532,15 +532,15 @@ describe('AdSense Low-Value Content Remediation Quality Gates', () => {
         researchUrls.length +
         insightUrls.length;
 
-      expect(totalCount).toBe(148);
-      expect(urls).toHaveLength(148);
+      expect(totalCount).toBe(138);
+      expect(urls).toHaveLength(138);
     });
   });
 
   describe('8. Strengthened Canonical Guides & Deterministic Math', () => {
-    it('confirms all 42 energy guides are registered and valid', () => {
+    it('confirms all 44 energy guides are registered and valid', () => {
       const slugs = Object.keys(energyGuides);
-      expect(slugs).toHaveLength(42);
+      expect(slugs).toHaveLength(44);
     });
 
     it('verifies appliance guides disclose benchmark rate and use canonical constants', () => {

@@ -19,7 +19,7 @@ export default function GuideHeatPumpElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Heat Pump Electricity Usage in Heating & Cooling</h2>
+        <h2>Heat Pump Electricity Usage in Heating & Cooling</h2>
         <p>
           A residential air-source heat pump draws between <strong>1,500W and 4,500W</strong> of
           electrical power depending on mode, outdoor temperature, and compressor capacity.

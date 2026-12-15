@@ -1,14 +1,12 @@
 import type { InsightRecord } from '../types';
 
 export const august2026InductionVsElectricVsGasCooktopEnergyCostBenchmark: InsightRecord = {
-  id: 'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-  slug: 'august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-  title:
-    'August 2026 Induction vs. Electric Radiant vs. Gas Cooktop Energy Cost & Efficiency Benchmark',
-  metaTitle:
-    'August 2026 Induction vs Electric vs Gas Cooktop Energy Cost Benchmark | EnergyBillLab',
+  id: 'induction-vs-electric-vs-gas-cooktop-cost',
+  slug: 'induction-vs-electric-vs-gas-cooktop-cost',
+  title: 'Induction vs. Electric vs. Gas Cooktop: Which Costs Less to Run?',
+  metaTitle: 'Induction vs Electric vs Gas Cooktop: Cost to Run per Year',
   metaDescription:
-    'Cooktop operating cost benchmark using May 2026 EIA data. Induction is 85% efficient ($94.23/yr) vs radiant electric ($108.43/yr) and natural gas ($62.56/yr).',
+    'At May 2026 average prices, cooking with gas costs about $62.56/yr, induction $94.23/yr, and a radiant electric cooktop $108.43/yr. See why induction wastes less heat and how your state’s rates change the answer.',
   status: 'published',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-15',

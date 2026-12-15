@@ -19,7 +19,7 @@ export default function GuideEstimatedVsActualMeterPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Estimated vs. Actual Meter Reading</h2>
+        <h2>Estimated vs. Actual Meter Reading</h2>
         <p>
           An <strong>Actual Meter Reading</strong> measures exact cumulative kilowatt-hours (kWh)
           recorded directly from a physical meter dial or digital smart meter on your scheduled

@@ -34,10 +34,8 @@ export function POST(request: NextRequest) {
       '/electricity-rates',
       '/research/us-residential-electricity-rate-report',
       '/insights',
-      '/insights/august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark',
-      '/insights/august-2026-natural-gas-vs-electric-heating-cost-per-mmbtu-benchmark',
-      '/insights/may-2026-residential-natural-gas-price-off-season-bill-impact',
-      '/insights/april-2026-residential-natural-gas-price-heating-cost',
+      '/insights/induction-vs-electric-vs-gas-cooktop-cost',
+      '/tools/heating-fuel-comparator',
       '/sitemap.xml',
     ];
 

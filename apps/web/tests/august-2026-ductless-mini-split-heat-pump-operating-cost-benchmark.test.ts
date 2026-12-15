@@ -23,18 +23,25 @@ describe('August 2026 Ductless Mini-Split Heat Pump Operating Cost Benchmark Ins
     expect(found?.id).toBe('august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark');
   });
 
-  it('3. is included in published insights', () => {
-    const published = getPublishedInsights('2026-08-17T00:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark',
+  it('3. is archived and excluded from published insights', () => {
+    const found = getInsightBySlug(
+      'august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark',
     );
     expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found?.status).toBe('archived');
+    expect(
+      getPublishedInsights().find(
+        (item) =>
+          item.slug === 'august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark',
+      ),
+    ).toBeUndefined();
   });
 
-  it('4. activates home-energy-costs category with published articles', () => {
-    const homeCostInsights = getInsightsByCategory('home-energy-costs', '2026-08-17T00:00:00.000Z');
-    expect(homeCostInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is no longer listed in the home-energy-costs category', () => {
+    const inCategory = getInsightsByCategory('home-energy-costs').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-ductless-mini-split-heat-pump-operating-cost-benchmark',
+    );
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

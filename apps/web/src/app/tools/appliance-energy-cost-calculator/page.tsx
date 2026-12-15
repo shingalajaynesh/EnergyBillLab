@@ -9,11 +9,7 @@ import { CANONICAL_ELECTRICITY_SNAPSHOT } from '@/lib/constants/electricity';
 import { createPageMetadata } from '@/lib/metadata';
 import { publicRoutes, type PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
-import {
-  createFaqStructuredData,
-  createWebApplicationStructuredData,
-  serializeStructuredData,
-} from '@/lib/structured-data';
+import { createWebApplicationStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 const routeInfo = publicRoutes.find((r) => r.href === '/tools/appliance-energy-cost-calculator')!;
 
@@ -76,8 +72,6 @@ export default async function ApplianceEnergyCostCalculatorPage() {
     path: '/tools/appliance-energy-cost-calculator',
     applicationCategory: 'UtilityApplication',
   });
-
-  const faqSchema = createFaqStructuredData(faqs);
 
   return (
     <PageContainer>
@@ -198,7 +192,7 @@ export default async function ApplianceEnergyCostCalculatorPage() {
 
         {/* Frequently Asked Questions Section */}
         <h3 style={{ fontSize: 20, fontWeight: 700, marginTop: 32, marginBottom: 16 }}>
-          Frequently Asked Questions About Appliance Power
+          Common questions about appliance power
         </h3>
         <div
           style={{
@@ -260,10 +254,6 @@ export default async function ApplianceEnergyCostCalculatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
       />
     </PageContainer>
   );

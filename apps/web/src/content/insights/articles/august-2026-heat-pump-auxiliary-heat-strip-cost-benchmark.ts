@@ -1,13 +1,12 @@
 import type { InsightRecord } from '../types';
 
 export const august2026HeatPumpAuxiliaryHeatStripCostBenchmark: InsightRecord = {
-  id: 'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
-  slug: 'august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark',
-  title:
-    'August 2026 Heat Pump Auxiliary Electric Resistance Heat Strip Benchmark: 5 kW to 15 kW Operating Costs & Thermostat Lockout Savings',
-  metaTitle: 'Heat Pump Auxiliary Heat Strip Cost & Lockout Benchmark | EnergyBillLab',
+  id: 'heat-pump-auxiliary-heat-cost',
+  slug: 'heat-pump-auxiliary-heat-cost',
+  title: 'Heat Pump Auxiliary Heat: What 5–15 kW Heat Strips Cost and How Lockout Settings Help',
+  metaTitle: 'Heat Pump Auxiliary Heat Strip Cost per Hour',
   metaDescription:
-    'Heat pump auxiliary electric heat strip benchmark using May 2026 EIA data. A 10 kW heat strip draws 10 kWh/hr ($1.84/hr at 18.44¢/kWh), costing 3.2x more than compressor heating. Learn how outdoor thermostat lockout settings save $150–$320/winter.',
+    'A 10 kW auxiliary heat strip uses 10 kWh for every hour it runs, about 3.2 times the cost of compressor heating. See hourly costs by strip size and how an outdoor lockout setting cuts winter bills.',
   status: 'published',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   publishedAt: '2026-08-22',
@@ -238,7 +237,7 @@ export const august2026HeatPumpAuxiliaryHeatStripCostBenchmark: InsightRecord = 
         '• Space Heater Cost Calculator: Compare portable electric resistance heating costs against whole-home systems. /tools/space-heater-cost-calculator',
         '• Electricity Bill Analyzer: Normalize billing cycle days and isolate rate adjustments from usage spikes. /electricity-bill-analyzer',
         '• State Residential Electricity Rates: Compare current electricity prices and historical EIA benchmarks across all 50 states. /electricity-rates',
-        '• Diagnostic Guide: Why Is My Electric Bill So High? Comprehensive 10-step home energy diagnostic checklist. /guides/why-is-my-electric-bill-so-high',
+        '• Diagnostic Guide: Why Is My Electric Bill So High? 10-step home energy diagnostic checklist. /guides/why-is-my-electric-bill-so-high',
       ],
     },
     {

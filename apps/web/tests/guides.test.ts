@@ -31,10 +31,10 @@ const BATCH_5_SLUGS = [
 ];
 
 describe('Energy Guides Architecture & Integrity', () => {
-  it('defines 42 guide definitions (50 published, 8 consolidated Dec 2026) with 0 duplicate slugs', () => {
-    expect(guideSlugs).toHaveLength(42);
-    expect(new Set(guideSlugs).size).toBe(42);
-    expect(GUIDE_ROUTES).toHaveLength(42);
+  it('defines 44 guide definitions (50 published, 6 consolidated Dec 2026) with 0 duplicate slugs', () => {
+    expect(guideSlugs).toHaveLength(44);
+    expect(new Set(guideSlugs).size).toBe(44);
+    expect(GUIDE_ROUTES).toHaveLength(44);
 
     BATCH_5_SLUGS.forEach((slug) => {
       expect(guideSlugs).toContain(slug);
@@ -45,8 +45,8 @@ describe('Energy Guides Architecture & Integrity', () => {
     const publicHrefs = publicRoutes.map((r) => r.href);
     const sitemapHrefs = sitemapRoutes.map((r) => r.href);
 
-    expect(guideSlugs).toHaveLength(42);
-    expect(new Set(guideSlugs).size).toBe(42);
+    expect(guideSlugs).toHaveLength(44);
+    expect(new Set(guideSlugs).size).toBe(44);
 
     guideSlugs.forEach((slug) => {
       const guideHref = `/guides/${slug}` as const;

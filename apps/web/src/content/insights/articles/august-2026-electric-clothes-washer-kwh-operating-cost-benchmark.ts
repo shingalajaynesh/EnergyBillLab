@@ -92,7 +92,7 @@ export const august2026ElectricClothesWasherKwhOperatingCostBenchmark: InsightRe
     },
   ],
   practicalExample:
-    'Practical Scenario: A family of four in California (electricity rate: 32.40¢/kWh) runs 300 laundry loads per year. Running all loads on Hot wash (2.45 kWh/load) consumes 735.0 kWh annually, costing $238.14 per year in electricity. By changing the washer temperature dial to Cold wash (0.20 kWh/load), annual consumption drops to 60.0 kWh, reducing yearly power costs to $19.44—saving $218.70 per year ($2,187.00 over 10 years) with zero financial investment.',
+    'Example: A family of four in California (electricity rate: 32.40¢/kWh) runs 300 laundry loads per year. Running all loads on Hot wash (2.45 kWh/load) consumes 735.0 kWh annually, costing $238.14 per year in electricity. By changing the washer temperature dial to Cold wash (0.20 kWh/load), annual consumption drops to 60.0 kWh, reducing yearly power costs to $19.44—saving $218.70 per year ($2,187.00 over 10 years) with zero financial investment.',
   methodologyNotes:
     'Clothes washer energy baselines reflect U.S. Department of Energy (DOE) 10 CFR Part 430 Appendix J2 test procedure standards and ENERGY STAR Version 8.1 Integrated Modified Energy Factor (IMEF) test criteria. Standard workload frequency is set to 300 cycles per year (5.77 loads/week). Electricity rates reflect official U.S. Energy Information Administration (EIA) Form EIA-861M / Monthly Energy Review residential data for May 2026 (released July 2026). Water-heating energy calculations assume 20 gallons of hot water for Hot wash (ΔT 70°F from 60°F tap to 130°F wash) and 10 gallons for Warm wash (ΔT 45°F from 60°F tap to 105°F wash) supplied by a 0.90 EF electric resistance water heater (1 gal H2O = 8.34 lbs; 1 kWh = 3,412.14 BTU; Hot thermal input = 20 gal * 8.34 lbs * 70°F / 3,412.14 BTU/kWh / 0.90 EF = 2.25 kWh; motor & control draw = 0.20 kWh).',
   sources: [
@@ -120,7 +120,7 @@ export const august2026ElectricClothesWasherKwhOperatingCostBenchmark: InsightRe
   relatedRoutes: [
     '/tools/appliance-energy-cost-calculator',
     '/insights/august-2026-electric-clothes-dryer-kwh-operating-cost-benchmark',
-    '/insights/may-2026-heat-pump-water-heater-savings-benchmark',
+    '/insights/tankless-vs-tank-vs-heat-pump-water-heater-cost',
     '/electricity-rates',
     '/data-sources',
   ],

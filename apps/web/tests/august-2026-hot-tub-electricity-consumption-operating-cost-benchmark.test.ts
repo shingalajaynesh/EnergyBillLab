@@ -18,26 +18,22 @@ describe('August 2026 Hot Tub Electricity Consumption & Operating Cost Benchmark
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug(
-      'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-    );
+    const found = getInsightBySlug('hot-tub-electricity-cost');
     expect(found).toBeDefined();
-    expect(found?.id).toBe('august-2026-hot-tub-electricity-consumption-operating-cost-benchmark');
+    expect(found?.id).toBe('hot-tub-electricity-cost');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-23T00:00:00.000Z');
-    const found = published.find(
-      (item) =>
-        item.slug === 'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
-    );
+    const found = published.find((item) => item.slug === 'hot-tub-electricity-cost');
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-23T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the appliances category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('appliances');
+    expect(inCategory.map((item) => item.slug)).toContain('hot-tub-electricity-cost');
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

@@ -41,9 +41,11 @@ describe('August 2026 Household Vampire Power & Standby Electricity Cost Benchma
     expect(inPublished).toBeUndefined();
   });
 
-  it('4. activates appliances category with published articles', () => {
-    const applianceInsights = getInsightsByCategory('appliances', '2026-08-24T00:00:00.000Z');
-    expect(applianceInsights.length).toBeGreaterThanOrEqual(1);
+  it('4. is no longer listed in the appliances category', () => {
+    const inCategory = getInsightsByCategory('appliances').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-vampire-power-phantom-load-standby-electricity-cost-benchmark',
+    );
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

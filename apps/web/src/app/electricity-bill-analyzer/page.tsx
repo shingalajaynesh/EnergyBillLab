@@ -9,11 +9,7 @@ import { CalculatorIsland } from '@/features/electricity-bill-analyzer';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getStateRatesSnapshot } from '@/lib/server/get-state-rates';
-import {
-  createFaqStructuredData,
-  createWebApplicationStructuredData,
-  serializeStructuredData,
-} from '@/lib/structured-data';
+import { createWebApplicationStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 import styles from './page.module.css';
 
@@ -68,8 +64,6 @@ export default async function ElectricityBillAnalyzerPage() {
     path: '/electricity-bill-analyzer',
     applicationCategory: 'UtilityApplication',
   });
-
-  const faqSchema = createFaqStructuredData(faqs);
 
   return (
     <PageContainer>
@@ -205,7 +199,7 @@ export default async function ElectricityBillAnalyzerPage() {
 
       {/* Frequently Asked Questions Section */}
       <section className={styles.methodologySection} aria-labelledby="analyzer-faq-heading">
-        <h2 id="analyzer-faq-heading">Frequently Asked Questions</h2>
+        <h2 id="analyzer-faq-heading">Common questions</h2>
         <div className={styles.checklistGrid}>
           {faqs.map((faq) => (
             <div key={faq.question} className={styles.checkCard}>
@@ -229,10 +223,6 @@ export default async function ElectricityBillAnalyzerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
       />
     </PageContainer>
   );

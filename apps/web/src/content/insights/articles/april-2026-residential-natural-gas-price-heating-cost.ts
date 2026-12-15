@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const april2026ResidentialNaturalGasPriceHeatingCost: InsightRecord = {
   id: 'insight-2026-07-30-april-residential-natural-gas-price-heating-cost',
   slug: 'april-2026-residential-natural-gas-price-heating-cost',
-  status: 'published',
+  status: 'archived',
   title: 'April 2026 Residential Natural Gas Price Heating Cost',
   metaTitle: 'April 2026 Residential Natural Gas Price Heating Cost',
   metaDescription:

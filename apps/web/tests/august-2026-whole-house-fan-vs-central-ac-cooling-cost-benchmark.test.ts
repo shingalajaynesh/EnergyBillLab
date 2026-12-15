@@ -16,28 +16,22 @@ describe('August 2026 Whole-House Fan vs. Central AC Electricity Cost & Cooling 
   });
 
   it('2. is registered in the global insights registry', () => {
-    const found = getInsightBySlug(
-      'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
-    );
+    const found = getInsightBySlug('whole-house-fan-vs-central-ac-cost');
     expect(found).toBeDefined();
-    expect(found?.id).toBe('august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark');
+    expect(found?.id).toBe('whole-house-fan-vs-central-ac-cost');
   });
 
   it('3. is included in published insights', () => {
     const published = getPublishedInsights('2026-08-25T00:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
-    );
+    const found = published.find((item) => item.slug === 'whole-house-fan-vs-central-ac-cost');
     expect(found).toBeDefined();
     expect(found?.status).toBe('published');
   });
 
-  it('4. activates home-energy-costs category with published articles', () => {
-    const homeEnergyInsights = getInsightsByCategory(
-      'home-energy-costs',
-      '2026-08-25T00:00:00.000Z',
-    );
-    expect(homeEnergyInsights.length).toBeGreaterThanOrEqual(3);
+  it('4. is listed in the home-energy-costs category, which meets the publication threshold', () => {
+    const inCategory = getInsightsByCategory('home-energy-costs');
+    expect(inCategory.map((item) => item.slug)).toContain('whole-house-fan-vs-central-ac-cost');
+    expect(inCategory.length).toBeGreaterThanOrEqual(3);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {

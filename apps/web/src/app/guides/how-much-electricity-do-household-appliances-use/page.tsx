@@ -223,6 +223,17 @@ export default function GuideApplianceUsagePage() {
             </tbody>
           </table>
         </div>
+        <p>
+          For device-level detail, see the full{' '}
+          <Link href="/guides/how-much-electricity-does-a-wifi-router-use">
+            Wi-Fi router electricity guide
+          </Link>{' '}
+          (modems, mesh nodes, and state-by-state annual cost) and the{' '}
+          <Link href="/guides/how-much-electricity-does-a-gaming-pc-use">
+            gaming PC electricity guide
+          </Link>{' '}
+          (graphics card tiers, consoles, and power supply efficiency).
+        </p>
         <ul>
           <li>
             <strong>Charger and power-supply ratings are maximums.</strong> A 65W or 100W laptop

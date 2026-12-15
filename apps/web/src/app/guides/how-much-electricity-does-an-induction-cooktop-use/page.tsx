@@ -19,7 +19,7 @@ export default function GuideInductionCooktopElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Induction Cooktop Power & Cooking Cost</h2>
+        <h2>Induction Cooktop Power & Cooking Cost</h2>
         <p>
           Induction cooktop burners feature power ratings between <strong>1,400W and 3,700W</strong>{' '}
           per element. Because induction transfers magnetic energy directly into ferrous cookware

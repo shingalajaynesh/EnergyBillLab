@@ -63,7 +63,7 @@ export default function GuideWindowAirConditionerElectricityPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Window AC Power & Monthly Cooling Cost</h2>
+        <h2>Window AC Power & Monthly Cooling Cost</h2>
         <p>
           A window air conditioner consumes between <strong>450W and 1,400W</strong> of electrical
           power depending on cooling capacity (5,000 BTU to 15,000 BTU) and CEER energy efficiency

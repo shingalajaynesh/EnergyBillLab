@@ -3,7 +3,7 @@ import type { InsightRecord } from '../types';
 export const august2026TimeOfUsePeakRateSpreadApplianceLoadShiftingBenchmark: InsightRecord = {
   id: 'insight-2026-08-01-august-time-of-use-peak-rate-spread-appliance-load-shifting-benchmark',
   slug: 'august-2026-time-of-use-peak-rate-spread-appliance-load-shifting-benchmark',
-  status: 'published',
+  status: 'archived',
   costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
   title: 'August 2026 Time-of-Use Peak Rate Spread & Appliance Load-Shifting Savings Benchmark',
   metaTitle: 'August 2026 Time-of-Use Peak Rate Spread & Appliance Load-Shifting Benchmark',

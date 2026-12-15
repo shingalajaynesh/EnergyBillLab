@@ -11,11 +11,7 @@ import { CANONICAL_NATURAL_GAS_SNAPSHOT } from '@/lib/constants/natural-gas';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
 import { getNaturalGasHubData } from '@/lib/server/get-natural-gas-data';
-import {
-  createFaqStructuredData,
-  createWebApplicationStructuredData,
-  serializeStructuredData,
-} from '@/lib/structured-data';
+import { createWebApplicationStructuredData, serializeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Gas Furnace Cost Calculator: AFUE Heating Expense',
@@ -83,8 +79,6 @@ export default async function GasFurnaceCostCalculatorPage() {
     applicationCategory: 'UtilityApplication',
   });
 
-  const faqSchema = createFaqStructuredData(faqs);
-
   return (
     <>
       <PageContainer>
@@ -127,7 +121,7 @@ export default async function GasFurnaceCostCalculatorPage() {
           </div>
 
           <h3 style={{ fontSize: 20, fontWeight: 700, marginTop: 32, marginBottom: 16 }}>
-            Frequently Asked Questions About Gas Furnace Costs
+            Common questions about gas furnace costs
           </h3>
           <div
             style={{
@@ -171,10 +165,6 @@ export default async function GasFurnaceCostCalculatorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(faqSchema) }}
       />
     </>
   );

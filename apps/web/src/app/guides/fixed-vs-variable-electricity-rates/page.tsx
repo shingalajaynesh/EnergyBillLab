@@ -19,7 +19,7 @@ export default function GuideFixedVsVariableRatePage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Fixed vs. Variable Electricity Rates</h2>
+        <h2>Fixed vs. Variable Electricity Rates</h2>
         <p>
           A <strong>Fixed-Rate</strong> electricity contract locks in a constant supply price per
           kilowatt-hour ($/kWh) for a set term (typically 12, 24, or 36 months), protecting

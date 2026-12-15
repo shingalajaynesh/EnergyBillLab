@@ -28,7 +28,7 @@ export default function ToolsPage() {
           href: '/tools/home-energy-scorecard' as PublicRouteHref,
           name: 'Whole-Home Energy Scorecard',
           description:
-            'Comprehensive virtual home energy audit delivering a thermal efficiency letter grade (A+ to F), energy waste estimate, and prioritized retrofit ROI roadmap.',
+            'A guided self-check of your home energy use, giving a thermal efficiency letter grade (A+ to F), energy waste estimate, and prioritized retrofit ROI roadmap.',
         },
         {
           href: '/tools/bill-spike-detective' as PublicRouteHref,

@@ -19,7 +19,7 @@ export default function GuideFuelAdjustmentsAndRidersPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: What Are Fuel Adjustments and Utility Riders?</h2>
+        <h2>What Are Fuel Adjustments and Utility Riders?</h2>
         <p>
           <strong>Fuel Adjustment Clauses (FAC)</strong> and <strong>Utility Riders</strong> are
           separate line-item surcharges on your electric bill designed to recover specific variable

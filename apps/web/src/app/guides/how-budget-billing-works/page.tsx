@@ -19,7 +19,7 @@ export default function GuideBudgetBillingPage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: How Does Budget Billing Work?</h2>
+        <h2>How Does Budget Billing Work?</h2>
         <p>
           <strong>Budget Billing</strong> (also known as Levelized Payment or Balanced Billing) is a
           voluntary utility payment plan that averages your annual electricity expenditures into

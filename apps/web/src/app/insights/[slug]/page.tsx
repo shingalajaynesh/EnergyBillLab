@@ -256,7 +256,7 @@ export default async function InsightDetailPage(props: InsightPageProps) {
           ) : null}
 
           <div className={styles.summaryBox}>
-            <div className={styles.summaryHeading}>Direct Answer & Summary</div>
+            <div className={styles.summaryHeading}>Summary</div>
             <p className={styles.summaryText}>{article.summary}</p>
           </div>
 
@@ -273,7 +273,7 @@ export default async function InsightDetailPage(props: InsightPageProps) {
 
           {article.keyFindings && article.keyFindings.length > 0 ? (
             <div className={styles.keyFindings}>
-              <h2 className={styles.findingsHeading}>Key Analytical Findings</h2>
+              <h2 className={styles.findingsHeading}>What the data shows</h2>
               <ul className={styles.findingsList}>
                 {article.keyFindings.map((finding, idx) => (
                   <li key={idx}>{finding}</li>

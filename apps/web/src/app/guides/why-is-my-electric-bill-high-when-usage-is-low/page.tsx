@@ -19,7 +19,7 @@ export default function GuideHighBillLowUsagePage() {
   return (
     <GuideArticleView guide={guide}>
       <section className={styles.section}>
-        <h2>Direct Answer: Why Your Bill Remains High Despite Lower Usage</h2>
+        <h2>Why Your Bill Remains High Despite Lower Usage</h2>
         <p>
           An electric bill can remain high or even increase when your kilowatt-hour (kWh)
           consumption drops due to five primary drivers: fixed monthly customer account charges,

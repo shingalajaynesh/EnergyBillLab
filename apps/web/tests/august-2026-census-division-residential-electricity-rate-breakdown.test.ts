@@ -25,21 +25,25 @@ describe('August 2026 U.S. Census Division Electricity Rate Breakdown Insight', 
     expect(found?.id).toBe('insight-2026-08-03-august-census-division-electricity-rate-breakdown');
   });
 
-  it('3. is included in published insights', () => {
-    const published = getPublishedInsights('2026-08-03T12:00:00.000Z');
-    const found = published.find(
-      (item) => item.slug === 'august-2026-census-division-residential-electricity-rate-breakdown',
+  it('3. is archived and excluded from published insights', () => {
+    const found = getInsightBySlug(
+      'august-2026-census-division-residential-electricity-rate-breakdown',
     );
     expect(found).toBeDefined();
-    expect(found?.status).toBe('published');
+    expect(found?.status).toBe('archived');
+    expect(
+      getPublishedInsights().find(
+        (item) =>
+          item.slug === 'august-2026-census-division-residential-electricity-rate-breakdown',
+      ),
+    ).toBeUndefined();
   });
 
-  it('4. activates electricity-rates category with at least 2 published articles', () => {
-    const electricityRatesInsights = getInsightsByCategory(
-      'electricity-rates',
-      '2026-08-03T12:00:00.000Z',
+  it('4. is no longer listed in the electricity-rates category', () => {
+    const inCategory = getInsightsByCategory('electricity-rates').map((item) => item.slug);
+    expect(inCategory).not.toContain(
+      'august-2026-census-division-residential-electricity-rate-breakdown',
     );
-    expect(electricityRatesInsights.length).toBeGreaterThanOrEqual(2);
   });
 
   it('5. adheres to strict author and privacy boundaries', () => {
