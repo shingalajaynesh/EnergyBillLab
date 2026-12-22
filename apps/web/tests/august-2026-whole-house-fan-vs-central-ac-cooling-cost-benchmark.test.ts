@@ -65,8 +65,8 @@ describe('August 2026 Whole-House Fan vs. Central AC Electricity Cost & Cooling 
   it('shows costs on both sides of the runtime break-even', () => {
     const record = august2026WholeHouseFanVsCentralAcCoolingCostBenchmark;
     const rows = record.sections?.flatMap(({ paragraphs }) => paragraphs);
-    expect(rows).toContain('| 10 minutes | 0.5 kWh | 0.5 kWh more | $0.10 more |');
-    expect(rows).toContain('| 20 minutes | 1.0 kWh | No change | No change |');
-    expect(rows).toContain('| 40 minutes | 2.0 kWh | 1.0 kWh less | $0.20 less |');
+    expect(rows).toContain('| 250 W | 1.00 kWh | $0.18 | 20 minutes |');
+    expect(rows).toContain('| 20 minutes | None | None |');
+    expect(rows).toContain('| 40 minutes | 90 kWh | $16.35 |');
   });
 });

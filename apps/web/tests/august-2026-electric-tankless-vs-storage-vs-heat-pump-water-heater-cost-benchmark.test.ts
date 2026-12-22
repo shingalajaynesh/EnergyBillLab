@@ -73,12 +73,12 @@ describe('August 2026 Electric Tankless vs. Storage vs. Heat Pump Water Heater C
 
   it('compares operating cost and payback for the stated quote and energy assumptions', () => {
     expect(WATER_HEATER_COST_EXAMPLES.map(({ annualCost }) => annualCost.toFixed(2))).toEqual([
-      '682.28',
-      '599.30',
-      '184.40',
+      '726.80',
+      '639.58',
+      '218.04',
     ]);
     expect(
       august2026ElectricTanklessVsStorageVsHeatPumpWaterHeaterCostBenchmark.practicalExample,
-    ).toContain('3.0 years');
+    ).toContain('2.9 years');
   });
 });

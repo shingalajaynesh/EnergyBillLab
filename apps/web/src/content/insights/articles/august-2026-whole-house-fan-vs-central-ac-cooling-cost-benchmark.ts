@@ -1,98 +1,147 @@
+import {
+  INSIGHT_COST_BENCHMARK,
+  INSIGHT_RATE,
+  INSIGHT_RATE_CENTS,
+  kwh,
+  usd,
+} from '../insight-rates';
 import type { InsightRecord } from '../types';
+
+const AC_KW = 3;
+const FAN_HOURS = 4;
+const SEASON_EVENINGS = 90;
+const FAN_KWH = 0.25 * FAN_HOURS;
+
+export const FAN_SIZE_EXAMPLES = [120, 250, 400, 600].map((watts) => {
+  const energy = (watts / 1000) * FAN_HOURS;
+  return {
+    watts,
+    energy,
+    cost: energy * INSIGHT_RATE,
+    breakEvenMinutes: (energy / AC_KW) * 60,
+  };
+});
+
+export const FAN_SEASON_EXAMPLES = [20, 40, 60, 120].map((minutes) => {
+  const netKwh = ((AC_KW * minutes) / 60 - FAN_KWH) * SEASON_EVENINGS;
+  return { minutes, netKwh, savings: netKwh * INSIGHT_RATE };
+});
+
+const fortyMinutes = FAN_SEASON_EXAMPLES[1]!;
+const twoHours = FAN_SEASON_EXAMPLES[3]!;
 
 export const august2026WholeHouseFanVsCentralAcCoolingCostBenchmark: InsightRecord = {
   id: 'whole-house-fan-vs-central-ac-cost',
   slug: 'whole-house-fan-vs-central-ac-cost',
-  title: 'Whole-House Fan vs. Central AC: How Much AC Runtime the Fan Must Replace to Save Money',
+  title: 'Whole-House Fan vs. Central AC: When the Fan Saves Money',
   metaTitle: 'Whole-House Fan vs Central AC: Electricity Cost',
   metaDescription:
-    'Compare whole-house fan and central AC costs using active runtime. Calculate how long the fan must displace AC operation to save electricity.',
+    'A 250-watt whole-house fan costs about 18 cents for a four-hour evening. See how much AC time it has to replace, what a season saves, and when to skip it.',
   status: 'published',
+  costBenchmark: INSIGHT_COST_BENCHMARK,
   publishedAt: '2026-08-25',
-  updatedAt: '2026-11-17',
+  updatedAt: '2026-12-22',
   category: 'home-energy-costs',
   canonicalTopic: 'august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark',
   intentFingerprint: 'whole-house-fan-central-ac-electricity-cost-wattage-savings-benchmark-2026',
   primaryIntent:
-    'Estimate cooling electricity savings from actual AC runtime displaced by a whole-house fan on suitable evenings.',
+    'Work out how much air conditioner runtime a whole-house fan must replace before it lowers the bill.',
   primaryQuery: 'whole house fan electricity cost vs central ac',
   secondaryQueries: [
     'how much electricity does a whole house fan use per month',
-    'whole house fan wattage vs central air',
-    'whole house fan monthly cost to run',
     'does a whole house fan save money on electric bill',
     'whole house fan vs air conditioner savings',
-    'how many cfm for whole house fan calculator',
   ],
   geography: 'united-states',
-  reportingPeriod: null,
+  reportingPeriod: 'September 2026 electricity',
   authorName: 'Jaynesh Shingala',
   updateCadence: 'annual',
   noindex: false,
-  summary:
-    'A 250-watt whole-house fan running for four hours uses 1 kWh. A central AC drawing 3 kW uses the same electricity in 20 minutes of active operation. On a cool, dry evening, the fan saves energy if it prevents more than 20 minutes of AC runtime.',
+  summary: `A 250-watt whole-house fan running for four hours uses 1 kWh, or about ${usd(FAN_KWH * INSIGHT_RATE)} at the September 2026 U.S. average rate. A 3 kW central AC uses that much in 20 minutes. If the fan keeps the AC off for longer than that, you save. If the AC runs just as long anyway, the fan is an extra cost.`,
   keyFindings: [
-    'Use active AC runtime. A thermostat schedule can include hours when the compressor is off.',
-    'Compare the cost of electricity during the hours each device runs. Fixed monthly charges stay the same.',
-    'Outdoor temperature, humidity, and air quality determine whether ventilation is an option.',
-  ],
-  bodyParagraphs: [
-    'A whole-house fan draws cooler outside air through open windows. The U.S. Department of Energy recommends considering ventilation cooling where evenings are cool and dry. Air conditioning also removes moisture, so the two systems can deliver different indoor conditions.',
+    `Replacing 40 minutes of AC on each of ${SEASON_EVENINGS} evenings saves about ${usd(fortyMinutes.savings, 0)} a season. Replacing two hours saves about ${usd(twoHours.savings, 0)}.`,
+    'Dry climates with cool nights suit these fans. In humid weather the AC has to remove the moisture the fan brings in.',
+    'Do not install one in a home with a standing-pilot gas appliance, or a gas appliance that takes its air from indoors. The fan can pull exhaust gases into the house.',
   ],
   sections: [
     {
-      heading: 'How much AC runtime does the fan need to replace?',
+      heading: 'Your fan size sets the target',
       paragraphs: [
-        'Multiply fan power in kilowatts by fan runtime in hours. Divide the result by the AC power draw while cooling, including the indoor blower. This gives the minimum AC runtime the fan must prevent before total electricity use drops.',
-        'The table models one evening with a 250-watt fan running for four hours, a 3-kW AC, and a flat rate of $0.20/kWh.',
-        '| AC runtime avoided | AC electricity avoided | Net change after fan use | Change in electricity cost |',
-        '| :--- | :--- | :--- | :--- |',
-        '| 10 minutes | 0.5 kWh | 0.5 kWh more | $0.10 more |',
-        '| 20 minutes | 1.0 kWh | No change | No change |',
-        '| 40 minutes | 2.0 kWh | 1.0 kWh less | $0.20 less |',
-        '| 60 minutes | 3.0 kWh | 2.0 kWh less | $0.40 less |',
+        'Find the wattage on the fan label or in the manual. Multiply it by the hours you run it, then divide by 1,000 to get kWh. Dividing that by the power your AC draws gives the AC time you need to avoid.',
+        'This table assumes a four-hour evening and a central AC that draws 3 kW including its indoor blower.',
+        '| Fan power | Electricity per evening | Cost | AC time to break even |',
+        '| :--- | ---: | ---: | ---: |',
+        ...FAN_SIZE_EXAMPLES.map(
+          ({ watts, energy, cost, breakEvenMinutes }) =>
+            `| ${watts} W | ${kwh(energy, 2)} kWh | ${usd(cost)} | ${breakEvenMinutes.toFixed(0)} minutes |`,
+        ),
+        'Count only the minutes when the compressor is running. A thermostat set to “cool” from 6 p.m. to midnight may have run the compressor for just two of those six hours.',
       ],
     },
     {
-      heading: 'Check your own cooling costs',
+      heading: 'What a season looks like',
       paragraphs: [
-        'Compare thermostat runtime records from evenings with similar outdoor temperature, humidity, and indoor setpoints. For variable-speed AC, use measured kWh where available because power changes during operation. Check the full overnight period in case some AC operation shifts to a later hour.',
-        'Multiply the fan and AC energy by the prices that apply during their respective hours. On a time-of-use plan, avoiding one kWh at the peak price and adding one kWh off peak can still reduce costs.',
+        `Here is the same 250-watt fan used on ${SEASON_EVENINGS} evenings, after subtracting its own electricity.`,
+        '| AC time avoided each evening | Net electricity saved | Net savings per season |',
+        '| :--- | ---: | ---: |',
+        ...FAN_SEASON_EXAMPLES.map(
+          ({ minutes, netKwh, savings }) =>
+            `| ${minutes} minutes | ${netKwh === 0 ? 'None' : `${kwh(netKwh)} kWh`} | ${netKwh === 0 ? 'None' : usd(savings)} |`,
+        ),
+        `The range matters if you are deciding whether to buy one. At ${usd(fortyMinutes.savings, 0)} a season, a $1,000 installation would take about ${(1000 / fortyMinutes.savings).toFixed(0)} years to pay for itself. At ${usd(twoHours.savings, 0)}, it would take about ${(1000 / twoHours.savings).toFixed(0)}. A home that cools down well at night and pays a high rate sits at the better end.`,
       ],
     },
     {
-      heading: 'When to keep windows closed',
+      heading: 'Why the fan can be the cheaper way to cool',
       paragraphs: [
-        'Use outdoor air for cooling when it is cooler and dry enough for your home. Humid air, smoke, and poor outdoor air quality can make ventilation unsuitable even after temperatures fall.',
-        'A whole-house fan can depressurize a home and draw combustion gases indoors. Ask a qualified installer to assess combustion appliances, makeup air, and attic exhaust. Follow the equipment instructions for opening windows and operating the fan.',
+        'A fan only moves air, so its cooling depends on how much colder it is outside. A U.S. Department of Energy guide works through one case: with outdoor air 15°F cooler than indoors, a 1,200 cubic-foot-per-minute system drawing 360 watts gives about 25 Btu of useful cooling per watt-hour. The guide compares that with about 14 for an efficient air conditioner running in the daytime.',
+        'When the gap between indoors and outdoors shrinks to a few degrees, that advantage disappears. Waiting until the outdoor air is clearly cooler usually works better than switching the fan on at sunset.',
+      ],
+    },
+    {
+      heading: 'Check these before you use or buy one',
+      paragraphs: [
+        'Humidity: the Department of Energy says ventilation is not an effective cooling strategy in hot, humid climates. If the house feels sticky the next morning, the AC will spend part of the day drying the air.',
+        'Open windows: the fan needs them. Running it with the house closed pulls air through chimneys and flues instead.',
+        'Gas appliances: the same guide says a whole-house fan should never be installed where a gas appliance with a standing pilot is in the house or attic, or where a gas appliance takes its combustion air from inside. A qualified installer can test this.',
+        'Smoke and pollen: skip the fan on poor air-quality days, whatever the temperature.',
+      ],
+    },
+    {
+      heading: 'Test it with your own thermostat',
+      paragraphs: [
+        'Many smart thermostats record cooling runtime. Pick a few evenings with similar weather, use the fan on half of them, and compare total AC runtime through the following afternoon. Looking only at the evening can miss cooling that has simply moved to the next day.',
+        'If you pay time-of-use prices, price each kWh at the hour it was used. Avoiding AC at a 35¢ evening peak is worth more than the fan costs to run overnight at 15¢.',
       ],
     },
   ],
-  practicalExample:
-    'Suppose the fan replaces 40 minutes of active AC on each of 12 comparable evenings. You avoid 24 kWh of AC use and add 12 kWh of fan use. At $0.20/kWh, the net reduction is 12 kWh, or $2.40 for the month.',
-  methodologyNotes:
-    'The power draws, runtime, and flat electricity price are illustrative inputs. This comparison covers operating electricity. Actual comfort, runtime avoided, and costs depend on the equipment, weather, building, and tariff.',
+  practicalExample: `Say the fan replaces 40 minutes of AC on 12 evenings in one month. You avoid 24 kWh of cooling and add 12 kWh of fan use. The net saving is 12 kWh, or ${usd(12 * INSIGHT_RATE)}.`,
+  methodologyNotes: `Costs use the EIA U.S. residential average of ${INSIGHT_RATE_CENTS}¢/kWh for September 2026. The 3 kW AC, four-hour evening, ${SEASON_EVENINGS}-evening season and $1,000 installation are example inputs, so replace them with your own. Maintenance is not included.`,
   sources: [
     {
       organization: 'U.S. Department of Energy',
-      title: 'Home Cooling',
-      topic: 'Climate and humidity limits of ventilation cooling',
-      url: 'https://www.energy.gov/home-cooling',
+      title: 'Measure Guideline: Ventilation Cooling',
+      topic: 'Fan efficiency example, climate suitability and combustion safety',
+      url: 'https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_vent_cooling.pdf',
     },
     {
       organization: 'U.S. Department of Energy',
-      title: 'Measure Guideline: Ventilation Cooling',
-      topic: 'Installation and combustion backdrafting',
-      url: 'https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_vent_cooling.pdf',
+      title: 'Home Cooling',
+      topic: 'Limits of ventilation in hot, humid climates',
+      url: 'https://www.energy.gov/home-cooling',
+    },
+    {
+      organization: 'U.S. Energy Information Administration',
+      title: 'Electric Power Monthly, Table 5.3',
+      topic: 'September 2026 U.S. residential electricity price',
+      url: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3',
     },
   ],
   relatedRoutes: [
     '/tools/ac-cost-calculator',
     '/tools/appliance-energy-cost-calculator',
-    '/tools/bill-spike-detective',
-    '/tools/home-energy-scorecard',
+    '/guides/how-much-electricity-does-central-air-conditioning-use',
+    '/guides/what-is-a-time-of-use-electricity-rate',
     '/electricity-rates',
-    '/data-sources',
-    '/methodology',
   ],
 };

@@ -1,234 +1,160 @@
+import {
+  INSIGHT_COST_BENCHMARK,
+  INSIGHT_RATE,
+  INSIGHT_RATE_CENTS,
+  kwh,
+  usd,
+} from '../insight-rates';
 import type { InsightRecord } from '../types';
+
+const HOURS_PER_MONTH = 730;
+const WATER_TEMP = 102;
+const TEST_AIR_TEMP = 56; // DOE test-procedure ambient temperature
+
+const monthlyKwh = (watts: number) => (watts * HOURS_PER_MONTH) / 1000;
+
+export const HOT_TUB_STANDBY_EXAMPLES = [100, 200, 300, 450].map((watts) => ({
+  watts,
+  energy: monthlyKwh(watts),
+  cost: monthlyKwh(watts) * INSIGHT_RATE,
+}));
+
+export const HOT_TUB_SEASON_EXAMPLES = [
+  { label: 'Warm month', airTemp: 75 },
+  { label: 'Mild month', airTemp: 56 },
+  { label: 'Cold month', airTemp: 35 },
+  { label: 'Very cold month', airTemp: 15 },
+].map((row) => {
+  const watts = (200 * (WATER_TEMP - row.airTemp)) / (WATER_TEMP - TEST_AIR_TEMP);
+  return { ...row, energy: monthlyKwh(watts), cost: monthlyKwh(watts) * INSIGHT_RATE };
+});
+
+const DOE_YEARLY = [
+  { label: 'Least efficient standard tub modeled', annualKwh: 2570 },
+  { label: 'One efficiency step better', annualKwh: 1542 },
+  { label: 'Most efficient standard tub modeled', annualKwh: 756 },
+].map((row) => ({ ...row, cost: row.annualKwh * INSIGHT_RATE }));
+
+const warm = HOT_TUB_SEASON_EXAMPLES[0]!;
+const cold = HOT_TUB_SEASON_EXAMPLES[2]!;
+const jetKwh = 1.5 * 0.75 * 12;
 
 export const august2026HotTubElectricityConsumptionOperatingCostBenchmark: InsightRecord = {
   id: 'hot-tub-electricity-cost',
   slug: 'hot-tub-electricity-cost',
-  title: 'Hot Tub Electricity Use and Monthly Cost: Summer vs. Winter, 120V vs. 240V',
+  title: 'Hot Tub Electricity Cost per Month: What the Spec Sheet Can Tell You',
   metaTitle: 'Hot Tub Electricity Cost per Month: Summer vs Winter',
   metaDescription:
-    'A typical 350-gallon hot tub uses about 268 kWh a month in summer and 570 kWh in winter. See the monthly cost at the May 2026 EIA average rate, 120V vs 240V differences, standby loss, and what a good cover saves.',
+    'Keeping a hot tub warm costs more than running the jets. Use its standby watts to estimate the monthly cost in summer and winter, and find waste.',
   status: 'published',
-  costBenchmark: { rateCentsPerKwh: 18.44, period: 'May 2026' },
+  costBenchmark: INSIGHT_COST_BENCHMARK,
   publishedAt: '2026-08-23',
-  updatedAt: '2026-11-17',
+  updatedAt: '2026-12-22',
   category: 'appliances',
   canonicalTopic: 'august-2026-hot-tub-electricity-consumption-operating-cost-benchmark',
   intentFingerprint:
     'august-2026-hot-tub-electricity-consumption-kwh-standby-active-jet-heating-cost-benchmark',
   primaryIntent:
-    'Quantify August 2026 residential hot tub electricity consumption, monthly operating costs ($25 to $140+/mo), standby thermal losses (130W to 500W+), active jet pump and heater draws (1.5 kW to 8.5 kW), 120V plug-and-play vs 240V hardwired thermodynamics, summer vs winter heating degree multipliers, state-level rate impacts, and cover insulation savings using May 2026 EIA electricity data and California Energy Commission (CEC) Title 20 / ANSI-APSP-14 standards.',
+    'Estimate the monthly electricity cost of a hot tub from its standby watts and local weather, and spot avoidable heat loss.',
   primaryQuery: 'how much electricity does a hot tub use per month',
   secondaryQueries: [
     'hot tub electricity cost per month',
-    'hot tub wattage standby vs running',
+    'hot tub power consumption winter vs summer',
     '120v vs 240v hot tub electricity cost',
-    'hot tub power consumption kwh winter vs summer',
     'how to lower hot tub electric bill',
   ],
   geography: 'united-states',
-  reportingPeriod: 'August 2026 (May 2026 EIA Electricity Releases)',
+  reportingPeriod: 'September 2026 electricity',
   authorName: 'Jaynesh Shingala',
-  updateCadence: 'monthly',
+  updateCadence: 'annual',
   noindex: false,
-  summary:
-    'Operating a standard 350-gallon residential hot tub consumes 220 to 320 kWh per month in warm summer weather ($40.57 to $59.01/month) and surges to 450 to 650 kWh per month in cold winter conditions ($82.98 to $119.86/month) at the May 2026 EIA national average residential electricity rate of 18.44¢/kWh. Standby thermal dissipation accounts for 70% to 80% of total electrical consumption, drawing a continuous baseline of 145 Watts in modern full-foam models versus 520+ Watts in spas with waterlogged or degraded covers. While 120V "plug-and-play" spas (1.0–1.44 kW heater) avoid dedicated electrical installation costs, their control interlocks disable the heater while high-speed jet pumps are active, causing water temperatures to drop 2°F to 4°F per hour during winter soaks compared to 240V (4.0–5.5 kW) hardwired systems.',
+  summary: `A hot tub rated at 200 watts of standby power costs roughly ${usd(warm.cost, 0)} a month to keep hot in warm weather and ${usd(cold.cost, 0)} in a cold month, at the September 2026 U.S. average rate of ${INSIGHT_RATE_CENTS}¢/kWh. Standby watts, listed on many spec sheets, is the number to compare. The jets are a small part of the bill for most owners.`,
   keyFindings: [
-    'Data Provenance Transparency: This analysis clearly separates official empirical inputs (EIA residential rate of 18.44¢/kWh; ANSI/APSP/ICC-14 test standards; CEC Title 20 spa efficiency limits) from EnergyBillLab model assumptions (350-gallon spa capacity; 102°F thermostat setpoint; 3 weekly 45-minute sessions; 145W full-foam vs 520W waterlogged cover standby baseloads) and derived calculated results ($40.57–$59.01/mo summer cost; $82.98–$119.86/mo winter cost; 2.48x seasonal temperature gradient surge; $437.76–$1,976.00 annual multi-state cost spread).',
-    'Standby Loss Dominance: Up to 75% of a hot tub’s monthly power bill is consumed by maintaining resting water temperature (102°F) against ambient air conduction and evaporation, rather than spinning the hydrotherapy jet pumps.',
-    'Seasonal Temperature Delta Multiplier: When ambient outdoor temperatures drop from 75°F in August to 35°F in January, the thermal temperature gradient (ΔT) increases by 2.48x (27°F vs 67°F), driving monthly electricity consumption from 268 kWh ($49.36/mo) up to 570 kWh ($105.11/mo) for an identical usage schedule.',
-    'Waterlogged Cover Penalty: A saturated foam core cover loses up to 85% of its thermal resistance (R-value collapses from R-14 down to R-2), increasing continuous standby power draw from 180W to 520W+ and adding $35 to $55 per month in wasted electricity.',
-    '120V vs. 240V Electrical Constraints: 120V / 15A spas cannot energize the heater and high-speed jet pump simultaneously without tripping circuit breakers. 240V / 50A installations supply up to 9.6 kW continuous capacity, enabling simultaneous 5.5 kW heating and dual 1,500W jet operation.',
-    'Floating Thermal Blanket ROI: Placing a $35 closed-cell floating thermal blanket on the water surface underneath the hard cover cuts surface vapor evaporation by 85%, reducing standby heater duty cycle by 15% to 25% and saving $8 to $18 per month ($96 to $216/year).',
-    'State Electricity Price Disparity: Operating a standard 350-gallon hot tub year-round (3,800 kWh/year) costs $568.10/year ($47.34/mo) in Washington (14.95¢/kWh) and $624.72/year ($52.06/mo) in Texas (16.44¢/kWh), but climbs to $1,263.50/year ($105.29/mo) in California (33.25¢/kWh) and $1,976.00/year ($164.67/mo) in Hawaii (52.00¢/kWh).',
-  ],
-  bodyParagraphs: [
-    'Installing a backyard hot tub is one of the most common causes of unexplained residential electric bill spikes. According to the California Energy Commission (CEC) and the Pool & Hot Tub Alliance (PHTA), a standard 300-to-450-gallon portable electric spa holds 2,500 to 3,750 pounds of water heated to 100°F–104°F, creating a continuous thermal radiator exposed to outdoor wind, rain, and freezing ambient temperatures.',
-    'Based on May 2026 U.S. Energy Information Administration (EIA) data, with the national average residential electricity rate at 18.44¢ per kilowatt-hour, running a standard hot tub costs $45 to $65 per month during mild summer weather and $85 to $140+ per month during winter. In high-cost utility territories such as California (33.25¢/kWh) or New England (28.14¢/kWh), winter spa operation frequently exceeds $160 to $190 per month.',
-    'Many homeowners assume that power consumption is primarily driven by how often they activate the hydrotherapy jet pumps. In reality, thermodynamic modeling and ANSI/APSP/ICC-14 test data confirm that standby heat loss—the continuous electrical energy required to keep 350 gallons of water at 102°F 24 hours a day—accounts for 70% to 80% of annual electricity consumption. Active soaking with jet pumps running contributes just 20% to 30% of total kilowatt-hours.',
-    'Understanding the electrical distinctions between 120V "plug-and-play" units and 240V hardwired systems, tracking the physics of thermal conduction through covers, and evaluating seasonal temperature gradients allows hot tub owners to eliminate hundreds of dollars in unnecessary energy waste while preserving optimal hydrotherapy performance.',
+    `Every 100 watts of standby power adds ${kwh(monthlyKwh(100))} kWh, or about ${usd(monthlyKwh(100) * INSIGHT_RATE)}, to an average month.`,
+    `Running 1.5 kW jets for 45 minutes, 12 times a month, uses about ${kwh(jetKwh, 1)} kWh, or ${usd(jetKwh * INSIGHT_RATE)}.`,
+    'A 240-volt tub is not automatically more expensive to run than a 120-volt one. It heats faster, but holding the same water at the same temperature takes the same energy.',
   ],
   sections: [
     {
-      heading: '1. Engineering Physics: Standby Thermal Dissipation vs. Active Jet Heating',
+      heading: 'Start with the standby watts',
       paragraphs: [
-        'A hot tub’s total monthly electrical energy consumption is the sum of resting standby maintenance energy and active hydrotherapy energy:',
-        'Total Electrical Energy (kWh/month) = Standby Maintenance Energy (kWh) + Active Jet & Heating Energy (kWh)',
-        'Standby thermal maintenance is governed by Fourier’s Law of thermal conduction through the insulated shell and top cover, combined with surface evaporative mass transfer:',
-        'Standby Power Draw (Watts) = [ (U_shell × A_shell) + (U_cover × A_cover) ] × (T_water - T_ambient) + P_circulation',
-        'Where U is the overall heat transfer coefficient (BTU/(hr·sq ft·°F)), A is the surface area (typically ~35 sq ft for the top cover and ~65 sq ft for the insulated perimeter shell), T_water is the thermostat setpoint (102°F), T_ambient is the outdoor ambient temperature, and P_circulation is the continuous or scheduled filtration pump power (typically 120W to 250W).',
-        'Active hydrotherapy energy is calculated from the electrical input ratings of the booster jet pumps and the supplemental resistance heater:',
-        'Active Energy per Session (kWh) = [ (P_jets (kW) + P_heater (kW)) × Session Duration (hours) ]',
-        'Where dual 2.0 HP continuous-duty jet pumps draw 3.0 kW (1,500W each) and a standard 240V electric resistance heating element draws 4.0 kW to 5.5 kW.',
-        'Table: Data Provenance & Methodology Lineage Breakdown',
-        '| Lineage Category | Parameter / Metric | Value & Specification | Primary Source / Methodology Reference |',
-        '| :--- | :--- | :--- | :--- |',
-        '| Official Government Data | U.S. National Average Residential Electricity Rate | 18.44 ¢/kWh ($0.1844/kWh) | EIA Form EIA-861M / Electric Power Monthly (May 2026 Data Release) |',
-        '| Official Government Data | Residential Spa Standby Efficiency Standard | ANSI/APSP/ICC-14 / CEC Title 20 | California Energy Commission & Pool and Hot Tub Alliance |',
-        '| Model Assumption | Standard Spa Water Capacity | 350 Gallons (2,917 lbs of water) | Standard 4-to-6 Person Residential Spa Baseline |',
-        '| Model Assumption | Thermostat Setpoint Temperature | 102.0°F (Continuous 24/7/365 setpoint) | Standard Residential Hydrotherapy Setpoint |',
-        '| Model Assumption | Usage Schedule | 3 Sessions / Week (45 minutes each) | Standard Household Recreational Profile |',
-        '| Model Assumption | Ambient Temperature Swings | Summer: 75°F (ΔT=27°F); Winter: 35°F (ΔT=67°F) | U.S. Climatic Average Seasonal Gradients |',
-        '| EnergyBillLab Calculation | Summer Monthly Operating Cost (267.7 kWh) | $49.36 / month | (189.7 kWh standby + 78.0 kWh active) × $0.1844/kWh |',
-        '| EnergyBillLab Calculation | Winter Monthly Operating Cost (570.0 kWh) | $105.11 / month | (455.0 kWh standby + 115.0 kWh active) × $0.1844/kWh |',
-        '| EnergyBillLab Calculation | Waterlogged Cover Annual Penalty | +$419.99 / year (+2,277.6 kWh/yr) | 520W saturated draw vs 260W factory standard draw |',
-        '| EnergyBillLab Calculation | Annual National Operating Cost Total | $700.72 / year (3,800 kWh/year) | 3,800 kWh/yr × $0.1844/kWh ($58.39/mo average) |',
+        'Standby power is the average electricity a covered tub uses to stay hot and filter its water when nobody is in it. Makers measure it with a standard test, so it works well for comparing models. Look for “standby power” or “standby watts” on the spec sheet or the energy label.',
+        '| Standby rating | Electricity per month | Cost per month |',
+        '| :--- | ---: | ---: |',
+        ...HOT_TUB_STANDBY_EXAMPLES.map(
+          ({ watts, energy, cost }) => `| ${watts} W | ${kwh(energy)} kWh | ${usd(cost)} |`,
+        ),
+        'If you are choosing between two tubs, multiply the difference in standby watts by 8.76 to get the difference in kWh per year. A 100-watt gap is 876 kWh.',
       ],
     },
     {
-      heading: '2. Component Power Draw: Heaters, Pumps, and Electrical Ratings',
+      heading: 'Winter can more than double the cost',
       paragraphs: [
-        'To accurately model hot tub energy consumption, homeowners must examine the exact electrical power draw of each internal component:',
-        '• Electric Resistance Heater Elements:',
-        '  - 120V Standard Heater: Rated at 1.0 kW to 1.44 kW (draws 8.3A to 12.0A at 120V). Generates 3,412 to 4,913 BTU/hr of heat.',
-        '  - 240V Standard Heater: Rated at 4.0 kW to 5.5 kW (draws 16.7A to 22.9A at 240V). Generates 13,648 to 18,766 BTU/hr of heat, heating water 3.5 to 4 times faster than a 120V element.',
-        '• Circulation & Jet Booster Pumps:',
-        '  - Dedicated 24/7 Circulation Pump: Draws 100W to 180W (0.8A to 1.5A) to continuously circulate water through the filtration cartridge and ozone generator (2.4 to 4.3 kWh/day).',
-        '  - Two-Speed Primary Pump (Low Speed): Draws 250W to 450W for timed 2-hour daily filtration cycles.',
-        '  - Jet Booster Pumps (High Speed): 1.5 HP to 2.5 HP pumps draw 1,200W to 1,800W each. Spas with dual pumps draw 2,400W to 3,600W when massage jets are engaged at full speed.',
-        '• Auxiliary Electronics & Ozone/UV Generators:',
-        '  - Control board, digital topside touchpad, LED perimeter lighting, and CD ozonator draw 15W to 45W continuous standby baseload.',
+        'Heat loss follows the gap between the water and the outdoor air. The table takes a tub rated at 200 watts and adjusts it for the average outdoor temperature, with the water at 102°F.',
+        '| Weather | Average outdoor temperature | Electricity per month | Cost per month |',
+        '| :--- | ---: | ---: | ---: |',
+        ...HOT_TUB_SEASON_EXAMPLES.map(
+          ({ label, airTemp, energy, cost }) =>
+            `| ${label} | ${airTemp}°F | ${kwh(energy)} kWh | ${usd(cost)} |`,
+        ),
+        'This is a simple estimate. Wind, rain, a worn cover and time spent with the lid open all push the real figure higher.',
       ],
     },
     {
-      heading: '3. Standby Power Draw Benchmark across Insulation Grades (ANSI/APSP-14)',
+      heading: 'How much tubs vary',
       paragraphs: [
-        'Under California Energy Commission Title 20 and ANSI/APSP/ICC-14 testing standards (measured in a 60°F test chamber with water maintained at 102°F), maximum allowable normalized standby power is capped at P_norm = 5 × (Volume)^(2/3) Watts. For a 350-gallon spa, the legal ceiling is 248.3 Watts.',
-        'Evaluating actual standby power draw across insulation quality tiers at the May 2026 EIA national average electricity rate (18.44¢/kWh) demonstrates the critical financial value of cabinet insulation and cover integrity:',
-        '• Ultra-Efficient Full-Foam Spa + R-18 Tapered Cover (145 Watts Continuous Draw):',
-        '  - Daily Standby: 3.48 kWh/day · Monthly Standby: 105.8 kWh/month ($19.51/month) · Annual Standby: 1,270.2 kWh/year ($234.22/year). High-density expanding closed-cell foam fills the entire cabinet cavity, locking plumbing in place and preventing convective heat loops.',
-        '• Standard Factory Perimeter Foam Spa + R-12 Cover (260 Watts Continuous Draw):',
-        '  - Daily Standby: 6.24 kWh/day · Monthly Standby: 189.7 kWh/month ($34.98/month) · Annual Standby: 2,277.6 kWh/year ($419.99/year). Insulation applied only to the outer cabinet panels, leaving air gaps around internal plumbing.',
-        '• Poorly Insulated / Thermal-Wrap Spa (380 Watts Continuous Draw):',
-        '  - Daily Standby: 9.12 kWh/day · Monthly Standby: 277.3 kWh/month ($51.13/month) · Annual Standby: 3,328.8 kWh/year ($613.83/year). Thin reflective foil wrap without solid polyurethane foam.',
-        '• Waterlogged / Degraded Cover Spa (520 Watts Continuous Draw):',
-        '  - Daily Standby: 12.48 kWh/day · Monthly Standby: 379.4 kWh/month ($69.96/month) · Annual Standby: 4,555.2 kWh/year ($839.98/year). When the vapor barrier fails and EPS foam absorbs moisture, thermal conductivity increases by 15x to 20x, wasting +$419.99/year in pure escaping heat.',
+        'The Department of Energy modeled portable spas in 2022 while considering efficiency standards. The gap between the least and most efficient designs was more than three to one.',
+        '| Standard hot tub in the DOE model | Electricity per year | Cost at the U.S. average |',
+        '| :--- | ---: | ---: |',
+        ...DOE_YEARLY.map(
+          ({ label, annualKwh, cost }) => `| ${label} | ${kwh(annualKwh)} kWh | ${usd(cost)} |`,
+        ),
+        'These are averages across owners, and many of the modeled owners shut the tub down for part of the year. If yours stays hot all year, expect to use more. The figures cover standby use with the cover on.',
       ],
     },
     {
-      heading: '4. Summer vs. Winter Heating Thermodynamics: The 2.5x Seasonal Surge',
+      heading: '120-volt or 240-volt?',
       paragraphs: [
-        'Because thermal conduction and evaporative cooling are directly proportional to the temperature differential (ΔT = T_water - T_ambient), hot tub power consumption varies radically across the four seasons.',
-        'Benchmarking a standard 350-gallon, 240V hot tub used 3 times per week for 45 minutes across seasonal temperature profiles shows:',
-        '• Summer Baseline (August · 75°F Average Ambient · ΔT = 27°F):',
-        '  - Standby Maintenance: 189.7 kWh/month ($34.98/mo)',
-        '  - Active Jet & Heating Use: 78.0 kWh/month ($14.38/mo)',
-        '  - Total Summer Bill Impact: 267.7 kWh/month ($49.36/month at 18.44¢/kWh).',
-        '• Moderate Shoulder Season (May/October · 55°F Average Ambient · ΔT = 47°F):',
-        '  - Standby Maintenance: 310.0 kWh/month ($57.16/mo)',
-        '  - Active Jet & Heating Use: 92.0 kWh/month ($16.96/mo)',
-        '  - Total Shoulder Bill Impact: 402.0 kWh/month ($74.13/month at 18.44¢/kWh).',
-        '• Cold Winter Season (January · 35°F Average Ambient · ΔT = 67°F):',
-        '  - Standby Maintenance: 455.0 kWh/month ($83.90/mo)',
-        '  - Active Jet & Heating Use: 115.0 kWh/month ($21.21/mo)',
-        '  - Total Winter Bill Impact: 570.0 kWh/month ($105.11/month at 18.44¢/kWh).',
-        '• Extreme Winter Cold Snap with Waterlogged Cover (January · 20°F Ambient · ΔT = 82°F):',
-        '  - Standby Maintenance: 730.0 kWh/month ($134.61/mo)',
-        '  - Active Jet & Heating Use: 160.0 kWh/month ($29.50/mo)',
-        '  - Total Severe Winter Impact: 890.0 kWh/month ($164.12/month at 18.44¢/kWh; $295.93/month in California @ 33.25¢/kWh).',
+        'A 120-volt tub plugs into a dedicated outlet and has a small heater. Many models pause the heater while the jets run on high, so the water cools during a long winter soak. A 240-volt tub needs an electrician, recovers heat faster, and can usually heat and run the jets together.',
+        'Choose between them on comfort and installation cost. For the monthly bill, insulation and the cover matter more than the voltage.',
       ],
     },
     {
-      heading: '5. 120V "Plug-and-Play" vs. 240V Hardwired: Electrical Trade-Offs',
+      heading: 'Where to look when the bill is too high',
       paragraphs: [
-        'A major decision for spa buyers is choosing between a 120V / 15A "plug-and-play" model and a 240V / 50A hardwired model. While 120V units plug directly into an existing outdoor GFCI outlet, their operational thermodynamics differ significantly:',
-        '• The 120V Circuit Bottleneck & Heater Interlock:',
-        '  - A standard 120V / 15A household circuit delivers a maximum continuous safe load of 1,440 Watts (12A × 120V under the 80% National Electrical Code rule). A 20A circuit delivers 1,920 Watts.',
-        '  - A 1.5 HP jet pump draws approximately 1,200 Watts on high speed. Because running both the 1,440W heater and the 1,200W pump would draw 2,640 Watts (22A) and instantly trip the breaker, 120V spa controllers feature a mandatory hardware interlock: whenever the jets are switched to high speed, the heater automatically turns off.',
-        '  - Thermal Consequence: During a winter soak at 30°F ambient, without active heat input, 350 gallons of water lose 2°F to 4°F per hour through surface evaporation and aeration. After a 45-minute session, the water drops from 102°F to 99°F–98°F. Furthermore, recovering that lost temperature at a slow 1.0 kW–1.44 kW heating rate takes 3.5 to 5 hours.',
-        '• 240V / 50A Hardwired Performance:',
-        '  - A dedicated 240V / 50A circuit delivers 9,600 Watts (40A continuous capacity), allowing a 5.5 kW heater (5,500W) and dual 2.0 HP jet pumps (3,000W) to run simultaneously with 1,100W of overhead to spare.',
-        '  - Thermal Consequence: The heater actively matches thermal losses during cold winter hydrotherapy, holding an exact 102°F temperature indefinitely. Initial heat-up time from a 55°F garden hose fill takes 6 to 8 hours on 240V versus 24 to 36 hours on 120V.',
-        '• Energy Efficiency Reality: Because electric resistance heating operates at 100% efficiency regardless of voltage (1 kWh of electricity produces exactly 3,412 BTU of heat whether delivered at 120V or 240V), a 120V spa does not consume less total energy to heat water than a 240V spa—it simply heats at one-fourth the speed.',
-      ],
-    },
-    {
-      heading: '6. State-by-State Monthly Hot Tub Operating Cost Matrix',
-      paragraphs: [
-        'Because residential electricity rates vary by more than 4.2x across the contiguous United States, geographic location is the single largest determinant of total monthly hot tub operating expenses.',
-        'Benchmarking a standard 350-gallon hot tub (268 kWh/month summer baseline; 570 kWh/month winter heating load; 3,800 kWh/year annual average) across May 2026 EIA state electricity rates reveals:',
-        '• Washington (14.95¢/kWh · Low-Cost Hydroelectric):',
-        '  - Summer: $40.07/mo · Winter: $85.22/mo · Annual Total: $568.10/year ($47.34/month average).',
-        '• Florida (15.17¢/kWh · Warm Southern Climate):',
-        '  - Summer: $40.66/mo · Winter: $86.47/mo · Annual Total: $576.46/year ($48.04/month average). Mild winter temperatures keep annual heating degree hours low.',
-        '• Texas (16.44¢/kWh · Competitive Retail Market):',
-        '  - Summer: $44.06/mo · Winter: $93.71/mo · Annual Total: $624.72/year ($52.06/month average).',
-        '• U.S. National Average (18.44¢/kWh · EIA National Baseline):',
-        '  - Summer: $49.42/mo · Winter: $105.11/mo · Annual Total: $700.72/year ($58.39/month average).',
-        '• Pennsylvania (21.55¢/kWh · Mid-Atlantic Climate):',
-        '  - Summer: $57.75/mo · Winter: $122.83/mo · Annual Total: $818.90/year ($68.24/month average).',
-        '• New England (28.14¢/kWh · Northeast Regional Division):',
-        '  - Summer: $75.42/mo · Winter: $160.40/mo · Annual Total: $1,069.32/year ($89.11/month average). Sub-zero winter cold snaps push monthly winter bills higher.',
-        '• New York (29.93¢/kWh · High Delivery & Transmission Charges):',
-        '  - Summer: $80.21/mo · Winter: $170.60/mo · Annual Total: $1,137.34/year ($94.78/month average).',
-        '• California (33.25¢/kWh · Tiered & TOU Peak Tariffs):',
-        '  - Summer: $89.11/mo · Winter: $189.53/mo · Annual Total: $1,263.50/year ($105.29/month average). Poorly insulated spas exceed $280/mo during winter heating spikes.',
-        '• Hawaii (52.00¢/kWh · Island Generation):',
-        '  - Summer: $139.36/mo · Winter: $296.40/mo · Annual Total: $1,976.00/year ($164.67/month average).',
-      ],
-    },
-    {
-      heading: '7. Actionable Engineering Strategies to Cut Hot Tub Power Bills by 30% to 50%',
-      paragraphs: [
-        'Homeowners can reduce monthly hot tub electricity expenses substantially by applying targeted thermal insulation and scheduling controls:',
-        '1. Inspect and Replace Waterlogged Covers: If your hot tub cover feels heavy, water has penetrated the protective vapor barrier and soaked the expanded polystyrene (EPS) foam core. Water is a thermal conductor (k = 0.60 W/m·K vs k = 0.03 W/m·K for dry foam). Replacing a saturated cover with a dense R-16 to R-18 tapered cover (5-inch to 3-inch taper) saves $35 to $55 per month in cold weather, paying back a $350 replacement cover in less than one winter.',
-        '2. Add a Floating Thermal Blanket: Placing a $35 closed-cell thermal bubble blanket directly on the water surface beneath the hard cover forms an airtight vapor barrier. Evaporation accounts for over 60% of total heat loss from open hot water vessels; blocking vapor transmission reduces standby heater run time by 15% to 25% ($8 to $18/month saved).',
-        '3. Utilize Smart Temperature Setbacks: If you use the spa only on weekends, lowering the thermostat from 102°F to 96°F during Sunday night through Thursday reduces the thermal gradient (ΔT) against outdoor air, saving 10% to 15% on weekday standby energy. Reheating 350 gallons by 6°F on a 240V system takes just 1.5 hours on Friday afternoon (drawing ~8.2 kWh = $1.51), yielding a net weekly savings of $3.50 to $6.00.',
-        '4. Schedule Filtration Cycles for Off-Peak TOU Hours: In California and other regions with Time-of-Use rates, peak power between 4 PM and 9 PM can cost 45¢ to 60¢/kWh compared to 15¢ to 22¢/kWh off-peak. Program the topside controller to run the 2-hour daily filtration cycles and secondary heat boosts during super-off-peak hours (e.g., 11 PM to 7 AM).',
-        '5. Install Windbreak Fencing: High winds strip heat from the spa cabinet via forced convection, accelerating heat loss by up to 200%. Positioning the hot tub adjacent to a privacy fence, deck wall, or landscape windbreak preserves thermal boundaries and lowers winter cycling frequency.',
-        '6. Model customized equipment power draw, appliance duty cycles, and state-specific bill impacts with our Appliance Energy Cost Calculator and Electricity Bill Analyzer.',
+        'Check the cover first. If it has become heavy, the foam has soaked up water and no longer insulates well. Steam escaping around the edge or snow melting on top of the tub before it melts elsewhere points the same way.',
+        'Then check the settings. Long filter cycles, a high set temperature and an air blower left on all add hours of use. Lower the temperature if you will be away for a week or more. If freezing weather is possible, follow the maker’s instructions and never simply switch the tub off.',
+        'To measure it, read your electric meter before bed and again in the morning on a night when little else is running. Do it once with the tub on and once with it off at the breaker for a few hours in mild weather. The difference is a fair estimate of standby use.',
       ],
     },
   ],
-  practicalExample:
-    'A homeowner in Ohio purchases a standard 350-gallon 240V hot tub with a 5.5 kW heater and dual 2.0 HP jet pumps. During August, with outdoor temperatures averaging 74°F, maintaining the water at 102°F for 3 weekly hydrotherapy sessions consumes 268 kWh, adding $49.42 to their monthly electric bill at the national average rate of 18.44¢/kWh. In January, with outdoor temperatures dropping to 30°F, continuous standby heat loss surges, driving monthly consumption to 585 kWh ($107.87/month). Upon inspecting the spa, the homeowner discovers the cover has become waterlogged (weighing over 70 lbs). By replacing the cover with an energy-certified R-18 locking thermal cover ($380) and floating a $32 thermal blanket on the water surface, standby heat loss drops by 42% (saving 185 kWh/month in winter). The homeowner saves $34.11/month during the 6-month cold season ($204.66/winter), achieving a full financial payback on the new cover in under two seasons while enjoying warmer, more consistent water temperatures.',
-  methodologyNotes:
-    'Thermal dissipation calculations, standby power loss coefficients, and normalized energy consumption models are derived from California Energy Commission (CEC) Title 20 Appliance Efficiency Regulations (Sections 1601–1609) and ANSI/APSP/ICC-14 (American National Standard for Portable Electric Spa Energy Efficiency) standardized test procedures. Calculations model a standard 350-gallon (2,919 lbs water) portable electric spa with 35 sq. ft. of surface area and 65 sq. ft. of cabinet wall area across temperature differentials (ΔT = T_water - T_ambient) ranging from 27°F (summer) to 82°F (extreme winter). Heat transfer equations incorporate Fourier’s conduction law, Stephan-Boltzmann radiation, and latent heat of vaporization mass transfer. Hydrotherapy active load modeling assumes dual 2.0 HP continuous-duty jet pumps (3.0 kW total electrical draw) and a 5.5 kW (240V) or 1.44 kW (120V) electric resistance heater element. Electricity rate benchmarks are derived from official U.S. Energy Information Administration (EIA) Form EIA-861M data releases for the May 2026 reporting period (National Average: 18.44¢/kWh; WA: 14.95¢/kWh; TX: 16.44¢/kWh; FL: 15.17¢/kWh; PA: 21.55¢/kWh; NY: 29.93¢/kWh; CA: 33.25¢/kWh; HI: 52.00¢/kWh).',
+  practicalExample: `A tub rated at 200 watts, in a month that averages 35°F, uses about ${kwh(cold.energy)} kWh to stay hot. Twelve 45-minute sessions add about ${kwh(jetKwh, 1)} kWh for the jets. The total is about ${usd((cold.energy + jetKwh) * INSIGHT_RATE)}, before any extra heat lost while the cover is off.`,
+  methodologyNotes: `Costs use the EIA U.S. residential average of ${INSIGHT_RATE_CENTS}¢/kWh for September 2026 and a 730-hour month. The seasonal table scales standby power with the temperature gap, starting from the 102°F water and 56°F air in the DOE test method. It treats all standby power as heat loss, although a small part runs pumps and controls. An earlier version of this article gave higher monthly figures and accessory savings that we could not trace to a source. They were removed on December 22, 2026.`,
   sources: [
     {
-      organization: 'U.S. Energy Information Administration (EIA)',
-      title: 'July 2026 Electric Power Monthly Archive (Table 5.6.A May 2026 Data)',
-      url: 'https://www.eia.gov/electricity/monthly/archive/july2026.zip',
-      topic:
-        'May 2026 U.S. national and state residential electricity rates (18.44¢/kWh national average)',
+      organization: 'U.S. Department of Energy, Federal Register',
+      title: 'Energy Conservation Standards for Portable Electric Spas (November 2022)',
+      url: 'https://www.federalregister.gov/documents/2022/11/17/2022-24290/energy-conservation-program-energy-conservation-standards-for-portable-electric-spas',
+      topic: 'Annual energy use by efficiency level and energy use model',
     },
     {
-      organization: 'California Energy Commission (CEC)',
-      title:
-        'Title 20 Appliance Efficiency Regulations & MAEDbS Database for Portable Electric Spas',
-      url: 'https://www.energy.ca.gov/rules-and-regulations/appliance-efficiency-regulations-title-20',
-      topic:
-        'Normalized standby power regulatory limits (P_norm = 5 · V^(2/3) Watts) and energy certification test methods',
+      organization: 'U.S. Department of Energy, Federal Register',
+      title: 'Test Procedure for Portable Electric Spas (June 2023)',
+      url: 'https://www.federalregister.gov/documents/2023/06/13/2023-11782/energy-conservation-program-test-procedure-for-portable-electric-spas',
+      topic: 'How standby loss is measured',
     },
     {
-      organization: 'National Institute of Standards and Technology',
-      title: 'Test Procedure for Portable Electric Spas',
-      url: 'https://sibr.nist.gov/record/energy-conservation-program-test-procedure-portable-electric-spas-1',
-      topic: 'Standards incorporated by reference for portable spa tests',
-    },
-    {
-      organization: 'California Energy Commission',
-      title: 'Experimental Study of Portable Electric Spa Standby Power',
-      url: 'https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=8328&tn=73027',
-      topic: 'Measured portable electric spa standby behavior',
-    },
-    {
-      organization: 'National Electrical Manufacturers Association (NEMA)',
-      title: 'NEMA Standards Publication: Motors and Generators & Residential Electrical Loads',
-      url: 'https://www.nema.org/standards',
-      topic:
-        'Single-phase induction motor power factor, jet pump electrical draw (HP to Watts conversion), and 120V vs 240V branch circuit capacities',
+      organization: 'U.S. Energy Information Administration',
+      title: 'Electric Power Monthly, Table 5.3',
+      url: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3',
+      topic: 'September 2026 U.S. residential electricity price',
     },
   ],
   relatedRoutes: [
-    '/tools/pool-pump-cost-calculator',
-    '/tools/electric-water-heater-cost-calculator',
     '/tools/appliance-energy-cost-calculator',
-    '/electricity-bill-analyzer',
-    '/electricity-rates',
-    '/electricity-rates/california',
-    '/appliances',
+    '/tools/pool-pump-cost-calculator',
+    '/tools/bill-spike-detective',
     '/guides/why-is-my-electric-bill-so-high',
-    '/data-sources',
-    '/methodology',
+    '/electricity-rates',
   ],
 };

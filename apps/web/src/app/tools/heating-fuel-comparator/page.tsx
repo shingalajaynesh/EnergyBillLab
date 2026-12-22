@@ -41,7 +41,7 @@ const faqs = [
   {
     question: 'How much more expensive is electric resistance heating than a heat pump?',
     answer:
-      'Electric resistance baseboards and furnace heat strips operate at a COP of 1.0 (1 kWh = 3,412 BTU). Modern inverter heat pumps deliver a seasonal COP between 2.5 and 3.5, providing 2.5 to 3.5 times more heat per kilowatt-hour of electricity, cutting annual heating bills by 60% to 70%.',
+      'Electric resistance baseboards and furnace heat strips operate at a COP of 1.0 (1 kWh = 3,412 BTU). Modern inverter heat pumps deliver a seasonal COP between 2.5 and 3.5, providing 2.5 to 3.5 times more heat per kilowatt-hour of electricity, which works out to roughly 60% to 70% less heating electricity than electric resistance heat at those COPs.',
   },
 ];
 
@@ -103,9 +103,8 @@ export default function HeatingFuelComparatorPage() {
       </section>
 
       <DataSourceNote>
-        Energy conversion constants from U.S. Energy Information Administration (EIA) Thermal
-        Equivalence Tables and U.S. DOE Building America Research Benchmarks (August 2026 Reference
-        Data).
+        Fuel heat content uses standard energy conversion factors published by the U.S. Energy
+        Information Administration (EIA). Efficiency values are the ones you enter.
       </DataSourceNote>
 
       <RelatedLinks links={relatedLinks} />

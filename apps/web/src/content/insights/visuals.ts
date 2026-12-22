@@ -1,6 +1,13 @@
+import { usd } from './insight-rates';
 import type { VisualBarItem } from '@/components/technical-visual-card';
 
 import { WATER_HEATER_COST_EXAMPLES } from './articles/august-2026-electric-tankless-vs-storage-vs-heat-pump-water-heater-cost-benchmark';
+import { FAN_SIZE_EXAMPLES } from './articles/august-2026-whole-house-fan-vs-central-ac-cooling-cost-benchmark';
+import { HOT_TUB_SEASON_EXAMPLES } from './articles/august-2026-hot-tub-electricity-consumption-operating-cost-benchmark';
+import { COOKTOP_COST_EXAMPLES } from './articles/august-2026-induction-vs-electric-vs-gas-cooktop-energy-cost-benchmark';
+import { AUX_SAME_HEAT_EXAMPLES } from './articles/august-2026-heat-pump-auxiliary-heat-strip-cost-benchmark';
+import { TANK_TEMPERATURE_EXAMPLES } from './articles/august-2026-electric-water-heater-standby-loss-temperature-setpoint-benchmark';
+import { BATTERY_ENERGY_EXAMPLES } from './articles/august-2026-home-battery-storage-usable-capacity-round-trip-efficiency-benchmark';
 import { EV_CHARGING_COST_EXAMPLES } from './articles/august-2026-ev-vs-gas-car-fuel-cost-per-100-miles-benchmark';
 
 import { MAY_2026_SPREAD_EXAMPLES } from './articles/august-2026-state-residential-electricity-price-spread-benchmark';
@@ -346,39 +353,15 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
 
   // 10. Home Battery Storage Usable Capacity & Round-Trip Efficiency
   'home-battery-round-trip-efficiency': {
-    title: '13.5 kWh Home Battery Usable Energy & AC Efficiency Delivery',
-    subtitle:
-      'Energy retained after Depth of Discharge (DoD) limits and AC round-trip conversion losses',
-    badge: 'Efficiency Physics',
-    badgeType: 'primary',
-    items: [
-      {
-        label: 'Nominal Battery Cell Rating',
-        displayValue: '13.50 kWh',
-        value: 13.5,
-        color: 'neutral',
-        subLabel: '100% total theoretical electrochemical storage capacity',
-      },
-      {
-        label: 'Usable DC Discharge Capacity (90% Depth of Discharge)',
-        displayValue: '12.15 kWh',
-        value: 12.15,
-        color: 'warning',
-        subLabel: '10% buffer retained by battery management system to prevent cell degradation',
-      },
-      {
-        label: 'Delivered AC Household Electricity (88% Round-Trip Efficiency)',
-        displayValue: '10.69 kWh',
-        value: 10.69,
-        color: 'success',
-        highlight: true,
-        badge: 'Real-World Output',
-        subLabel:
-          'Actual usable electricity available to power home circuits during outage or peak TOU',
-      },
-    ],
-    footerNote:
-      'Engineering Reality: Due to inverter AC-to-DC conversion and cell internal resistance, expect ~10.7 kWh of usable AC power from a 13.5 kWh battery.',
+    title: 'Where the energy goes in one battery cycle',
+    subtitle: 'Delivering 13.5 kWh at 85% round-trip efficiency',
+    items: BATTERY_ENERGY_EXAMPLES.map(({ label, value }) => ({
+      label,
+      displayValue: `${value.toFixed(1)} kWh`,
+      value,
+      color: label.startsWith('Lost') ? 'warning' : 'primary',
+    })),
+    footerNote: 'You pay for everything bought from the grid, including the part that is lost.',
   },
 
   // 11. Natural Gas vs Electric Heating Cost Per MMBtu Benchmark
@@ -808,38 +791,16 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
 
   // 24. August 2026 Induction vs Electric Radiant vs Gas Cooktop Energy Cost Benchmark
   'induction-vs-electric-vs-gas-cooktop-cost': {
-    title: 'Cooktop Annual Operating Cost & Thermal Efficiency Benchmark',
-    subtitle:
-      'Annual energy expense for 1 hour of daily cooking at 18.44¢/kWh electricity and $19.73/Mcf (≈ $1.90/therm) natural gas',
-    badge: 'Efficiency Matrix',
-    badgeType: 'primary',
-    items: [
-      {
-        label: 'Smooth Radiant Electric Range (74% efficiency · 588 kWh/yr)',
-        displayValue: '$108.43/yr',
-        value: 108.43,
-        color: 'danger',
-        subLabel: 'Intermittent surface conduction with 26% wasted thermal heat transfer',
-      },
-      {
-        label: 'Induction Cooktop (85% efficiency · 511 kWh/yr)',
-        displayValue: '$94.23/yr',
-        value: 94.23,
-        color: 'success',
-        highlight: true,
-        badge: 'Best Thermal Efficiency',
-        subLabel: 'Direct electromagnetic pan heating saves 77 kWh/yr vs radiant electric',
-      },
-      {
-        label: 'Standard Natural Gas Range (40% efficiency · 32.85 therms/yr)',
-        displayValue: '$62.56/yr',
-        value: 62.56,
-        color: 'warning',
-        subLabel: 'Low commodity fuel cost but 60% of combustion heat escapes into kitchen air',
-      },
-    ],
-    footerNote:
-      'Thermal Physics: Induction transfers 85% to 90% of energy directly into cookware, generating minimal ambient waste heat compared to 5,400 BTU/hr of waste heat from open gas flames.',
+    title: 'Cooktop energy cost per year',
+    subtitle: 'The same amount of cooking on each type, electricity at 18.17¢/kWh',
+    items: COOKTOP_COST_EXAMPLES.map(({ label, energy, cost }) => ({
+      label,
+      displayValue: usd(cost),
+      subLabel: energy,
+      value: cost,
+      color: label.startsWith('Gas') ? 'warning' : 'primary',
+    })),
+    footerNote: 'Gas is shown at two monthly prices because its average price changes by season.',
   },
 
   // 25. August 2026 Ductless Mini-Split Heat Pump Operating Cost Benchmark
@@ -891,7 +852,7 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
     subtitle: 'A 2.5 kW air conditioner over 30 days at 18.44¢/kWh',
     items: THERMOSTAT_RUNTIME_EXAMPLES.map(({ hours, kwh, cost }) => ({
       label: `${hours} hours of active cooling per day`,
-      displayValue: `$${cost.toFixed(2)}`,
+      displayValue: usd(cost),
       subLabel: `${kwh} kWh over 30 days`,
       value: cost,
       color: 'primary',
@@ -997,136 +958,44 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
 
   // 29. August 2026 Electric Water Heater Standby Heat Loss & Temperature Setpoint Benchmark
   'water-heater-temperature-setting-standby-loss': {
-    title: 'Electric Water Heater Annual Electricity Expense by Setpoint & Insulation',
-    subtitle:
-      'Calculated for a 50-gallon tank (60 gal/day hot water demand) at May 2026 EIA average of 18.44¢/kWh',
-    badge: '19% Total Savings',
-    badgeType: 'success',
-    items: [
-      {
-        label: '140°F Factory Setting (Uninsulated Tank · 4,866 kWh/yr)',
-        displayValue: '$897.19/yr',
-        value: 897.19,
-        color: 'danger',
-        subLabel: '876 kWh/yr wasted in standby loss · Scald risk in 5 seconds',
-      },
-      {
-        label: '140°F + R-10 Insulation Blanket (4,515 kWh/yr)',
-        displayValue: '$832.57/yr',
-        value: 832.57,
-        color: 'warning',
-        subLabel: '526 kWh/yr standby loss · Saves $64.62/yr via external thermal barrier',
-      },
-      {
-        label: '120°F DOE Recommended Setting (Uninsulated Tank · 4,194 kWh/yr)',
-        displayValue: '$773.35/yr',
-        value: 773.35,
-        color: 'primary',
-        subLabel: '642 kWh/yr standby loss · Saves $123.84/yr with zero scald risk',
-      },
-      {
-        label: '120°F + R-10 Blanket & Pipe Foam (3,938 kWh/yr)',
-        displayValue: '$726.24/yr',
-        value: 726.24,
-        color: 'success',
-        highlight: true,
-        badge: 'Optimal Efficiency',
-        subLabel: '387 kWh/yr standby loss · Saves $170.95/yr ($14.25/mo) vs factory baseline',
-      },
-    ],
-    footerNote:
-      'Thermodynamic Principle: Standby heat loss is proportional to delta-T (tank vs ambient temperature). Lowering setpoint from 140°F to 120°F reduces continuous heat transmission by 26.7% while eliminating tap scalding hazards.',
+    title: 'Yearly cost of heat lost from the tank',
+    subtitle: '50-gallon electric tank in a 65°F room, at 18.17¢/kWh',
+    items: TANK_TEMPERATURE_EXAMPLES.map(({ temperature, energy, cost }) => ({
+      label: `Set to ${temperature}°F`,
+      displayValue: usd(cost),
+      subLabel: `${energy.toFixed(0)} kWh per year`,
+      value: cost,
+      color: 'primary',
+    })),
+    footerNote: 'Tank heat loss only. Heating the water you use is a separate, larger cost.',
   },
 
   // 30. August 2026 Heat Pump Auxiliary Electric Resistance Heat Strip Benchmark
   'heat-pump-auxiliary-heat-cost': {
-    title: 'Heat Pump Heating Cost per Hour: Compressor vs 5 kW–15 kW Auxiliary Heat Strips',
-    subtitle:
-      'Hourly electricity cost and power draw delivering 34,120 BTU/hr of heat at May 2026 U.S. average rate of 18.44¢/kWh',
-    badge: '3.2x Cost Spread',
-    badgeType: 'primary',
-    items: [
-      {
-        label: '15 kW Heavy Auxiliary Heat Strips (COP = 1.0 · 15,000W)',
-        displayValue: '$2.77 / hr',
-        value: 2.77,
-        color: 'danger',
-        subLabel: '15.0 kWh/hr · Extreme cold snap or large home secondary heating stage',
-      },
-      {
-        label: '10 kW Standard Auxiliary Heat Strips (COP = 1.0 · 10,000W)',
-        displayValue: '$1.84 / hr',
-        value: 1.84,
-        color: 'danger',
-        subLabel: '10.0 kWh/hr · Standard 3-ton residential air handler backup resistance elements',
-      },
-      {
-        label: '5 kW Single-Stage Auxiliary Strip (COP = 1.0 · 5,000W)',
-        displayValue: '$0.92 / hr',
-        value: 0.92,
-        color: 'warning',
-        subLabel: '5.0 kWh/hr · Low-stage supplemental heat or defrost cycle air tempering',
-      },
-      {
-        label: 'Inverter Heat Pump Compressor Mode (COP = 3.2 @ 40°F · 3,125W)',
-        displayValue: '$0.58 / hr',
-        value: 0.58,
-        color: 'success',
-        highlight: true,
-        badge: 'Lowest Cost',
-        subLabel:
-          '3.13 kWh/hr · Moves ambient heat with 320% efficiency, saving $1.26/hr vs 10 kW strips',
-      },
-    ],
-    footerNote:
-      'Thermodynamic Principle: Electric resistance heat strips have a COP of 1.0 (1W = 3.412 BTU). Running 10 kW heat strips costs 3.2 times more per hour than heating with the heat pump compressor.',
+    title: 'Cost of the same 10 kWh of heat',
+    subtitle: 'About 34,000 Btu, at 18.17¢/kWh',
+    items: AUX_SAME_HEAT_EXAMPLES.map(({ label, cop, energy, cost }) => ({
+      label,
+      displayValue: usd(cost),
+      subLabel: `${energy.toFixed(1)} kWh of electricity`,
+      value: cost,
+      color: cop === 1 ? 'warning' : 'primary',
+    })),
+    footerNote: 'COP is the heat delivered divided by the electricity used.',
   },
 
   // 31. August 2026 Hot Tub Electricity Consumption & Operating Cost Benchmark
   'hot-tub-electricity-cost': {
-    title: 'Hot Tub Monthly Electricity Expense & Power Consumption Benchmark',
-    subtitle:
-      'Calculated for a standard 350-gallon spa across insulation grades and operating conditions at May 2026 U.S. average 18.44¢/kWh',
-    badge: 'Standby vs Active Impact',
-    badgeType: 'primary',
-    items: [
-      {
-        label: 'Winter Cold Climate + Waterlogged Cover (570 kWh/mo · 770W effective)',
-        displayValue: '$105.11/mo',
-        value: 105.11,
-        color: 'danger',
-        subLabel:
-          '35°F ambient · Saturated cover causes massive top-surface convective & evaporative heat loss',
-      },
-      {
-        label: 'Standard 240V Spa in Winter (35°F Ambient · 450 kWh/mo · 608W effective)',
-        displayValue: '$82.98/mo',
-        value: 82.98,
-        color: 'warning',
-        subLabel:
-          'R-12 cover · 67°F temperature delta increases standby heater cycling to maintain 102°F',
-      },
-      {
-        label: 'Standard 240V Spa in Summer (75°F Ambient · 268 kWh/mo · 362W effective)',
-        displayValue: '$49.36/mo',
-        value: 49.36,
-        color: 'primary',
-        subLabel:
-          '190 kWh standby + 78 kWh active jet use (3x/wk @ 45 min) · Typical warm-weather baseline',
-      },
-      {
-        label: 'ENERGY STAR / Full-Foam Optimized Spa (Summer · 160 kWh/mo · 216W effective)',
-        displayValue: '$29.65/mo',
-        value: 29.65,
-        color: 'success',
-        highlight: true,
-        badge: 'High-Efficiency Eco',
-        subLabel:
-          'R-18 full foam + floating thermal blanket · Saves $19.71/mo (40.8% reduction vs standard)',
-      },
-    ],
-    footerNote:
-      'Thermodynamic Fact: Over 70% of a hot tub’s monthly electrical consumption comes from continuous standby heat maintenance, not the jet pumps. Top surface evaporative loss accounts for up to 60% of total standby heat loss.',
+    title: 'Monthly cost to keep a hot tub warm',
+    subtitle: 'A tub rated at 200 W standby, water at 102°F, at 18.17¢/kWh',
+    items: HOT_TUB_SEASON_EXAMPLES.map(({ label, airTemp, energy, cost }) => ({
+      label: `${label} (${airTemp}°F average)`,
+      displayValue: usd(cost),
+      subLabel: `${energy.toFixed(0)} kWh`,
+      value: cost,
+      color: 'primary',
+    })),
+    footerNote: 'Estimates with the cover on. Jets and time with the lid open are extra.',
   },
 
   // 32. August 2026 Ceiling Fan Electricity Consumption & AC Thermostat Setback Savings Benchmark
@@ -1223,55 +1092,40 @@ export const INSIGHT_VISUAL_CONFIGS: Record<string, InsightVisualConfig> = {
   },
 
   'whole-house-fan-vs-central-ac-cost': {
-    title: 'Electricity cost per modeled evening',
-    subtitle: 'A 250 W fan, a 3 kW central AC, and a flat rate of $0.20/kWh',
-    items: [
-      {
-        label: 'Whole-house fan running for 4 hours',
-        displayValue: '$0.20',
-        value: 0.2,
-        color: 'primary',
-      },
-      {
-        label: 'Central AC running for 20 minutes',
-        displayValue: '$0.20',
-        value: 0.2,
-        color: 'warning',
-      },
-      {
-        label: 'Central AC running for 40 minutes',
-        displayValue: '$0.40',
-        value: 0.4,
-        color: 'warning',
-      },
-    ],
-    footerNote:
-      'Four fan hours break even at 20 minutes of AC runtime avoided. The bars compare operating costs at the stated runtimes. Cooling and humidity depend on outdoor conditions.',
+    title: 'AC time a fan must replace to break even',
+    subtitle: 'Fan running 4 hours, compared with a 3 kW central AC',
+    items: FAN_SIZE_EXAMPLES.map(({ watts, energy, breakEvenMinutes }) => ({
+      label: `${watts} W fan`,
+      displayValue: `${breakEvenMinutes.toFixed(0)} minutes`,
+      subLabel: `${energy.toFixed(2)} kWh per evening`,
+      value: breakEvenMinutes,
+      color: 'primary',
+    })),
+    footerNote: 'AC time beyond these minutes is where the savings start.',
   },
 
   'ev-vs-gas-car-cost-per-100-miles': {
-    title: 'Modeled fuel cost for the same 100 miles',
-    subtitle: 'Illustrative driving and charging scenarios',
+    title: 'Fuel cost for the same 100 miles',
+    subtitle: '18.17¢/kWh at home (September 2026) and $3.393 per gallon (December 14, 2026)',
     items: EV_CHARGING_COST_EXAMPLES.map(({ label, cost }) => ({
       label,
-      displayValue: `$${cost.toFixed(2)} per 100 miles`,
+      displayValue: usd(cost),
       value: cost,
-      color: 'primary',
+      color: label.startsWith('Gas') ? 'warning' : 'primary',
     })),
-    footerNote:
-      'The cost changes with the EV’s wall energy use, the gas car’s MPG, and the prices you pay.',
+    footerNote: 'The EV uses 30 kWh per 100 miles, measured at the wall.',
   },
 
   'tankless-vs-tank-vs-heat-pump-water-heater-cost': {
-    title: 'Modeled water heater electricity costs',
-    subtitle: 'Illustrative annual use at 18.44¢/kWh',
+    title: 'Electricity cost per year by water heater type',
+    subtitle: 'For a home where a standard tank uses 4,000 kWh a year, at 18.17¢/kWh',
     items: WATER_HEATER_COST_EXAMPLES.map(({ label, annualKwh, annualCost }) => ({
       label,
-      displayValue: `$${annualCost.toFixed(2)} per year`,
-      subLabel: `${annualKwh.toLocaleString('en-US')} kWh per year assumed`,
+      displayValue: usd(annualCost),
+      subLabel: `${annualKwh.toLocaleString('en-US')} kWh per year`,
       value: annualCost,
       color: 'primary',
     })),
-    footerNote: 'Use the annual kWh for the models on your quotes and your own electricity rate.',
+    footerNote: 'Use the annual kWh on each model’s EnergyGuide label and your own rate.',
   },
 };

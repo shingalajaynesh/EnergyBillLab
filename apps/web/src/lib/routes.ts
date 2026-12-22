@@ -343,7 +343,7 @@ const restPublicRoutes = [
   },
   {
     description:
-      'Author profile, engineering background, and published energy research by Jaynesh Shingala.',
+      'Who runs Energy Bill Lab and which guides and data updates Jaynesh Shingala has written.',
     group: 'company',
     href: '/authors/jaynesh-shingala',
     label: 'Jaynesh Shingala',

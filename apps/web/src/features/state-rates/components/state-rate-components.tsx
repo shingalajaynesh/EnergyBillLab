@@ -14,6 +14,11 @@ import {
 } from '@ant-design/icons';
 
 import type { PublishedStateConfig } from '@/config/published-states';
+import {
+  type StateGuide,
+  US_HEATING_FUEL_2020,
+  US_HOUSEHOLD_USE_2024,
+} from '@/content/state-guides';
 import type { StatePageViewModel } from '@/lib/server/get-state-page-data';
 import { monthLabel, type StateRateAnalysis } from '@/features/state-rates/state-rate-analysis';
 
@@ -452,5 +457,167 @@ export function StateRateAnalysisSection({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/* 10. Hand-written local guide: household use, how prices are set, bill help */
+const usd = (value: number) =>
+  `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+function formatReviewedDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(Date.UTC(year!, month! - 1, day)).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function StateLocalGuideSection({
+  stateName,
+  guide,
+  latestRateCents,
+  latestRateMonth,
+}: {
+  stateName: string;
+  guide: StateGuide;
+  latestRateCents: number | null;
+  latestRateMonth: string | null;
+}) {
+  const { household, heating } = guide;
+  const usageRows = [
+    {
+      label: 'Average electricity use per month (2024)',
+      state: `${household.avgMonthlyKwh.toLocaleString('en-US')} kWh`,
+      us: `${US_HOUSEHOLD_USE_2024.avgMonthlyKwh.toLocaleString('en-US')} kWh`,
+    },
+    {
+      label: 'Average electric bill per month (2024)',
+      state: usd(household.avgMonthlyBill),
+      us: usd(US_HOUSEHOLD_USE_2024.avgMonthlyBill),
+    },
+    {
+      label: 'Homes heated mainly by electricity (2020)',
+      state: `${heating.electricity}%`,
+      us: `${US_HEATING_FUEL_2020.electricity}%`,
+    },
+    ...(heating.naturalGas !== undefined
+      ? [
+          {
+            label: 'Homes heated mainly by natural gas (2020)',
+            state: `${heating.naturalGas}%`,
+            us: `${US_HEATING_FUEL_2020.naturalGas}%`,
+          },
+        ]
+      : []),
+    // Propane and fuel oil rows appear only where they heat a meaningful share of homes.
+    ...(heating.propane !== undefined && heating.propane >= 5
+      ? [
+          {
+            label: 'Homes heated mainly by propane (2020)',
+            state: `${heating.propane}%`,
+            us: `${US_HEATING_FUEL_2020.propane}%`,
+          },
+        ]
+      : []),
+    ...(heating.fuelOil !== undefined && heating.fuelOil >= 5
+      ? [
+          {
+            label: 'Homes heated mainly by fuel oil or kerosene (2020)',
+            state: `${heating.fuelOil}%`,
+            us: `${US_HEATING_FUEL_2020.fuelOil}%`,
+          },
+        ]
+      : []),
+  ];
+
+  const typicalBillNow =
+    latestRateCents !== null ? (household.avgMonthlyKwh * latestRateCents) / 100 : null;
+
+  return (
+    <>
+      <section className={styles.sectionCard} aria-labelledby="household-use-heading">
+        <h2 id="household-use-heading" className={styles.sectionTitle}>
+          How {stateName} Homes Use Electricity
+        </h2>
+        <div className={styles.tableScrollContainer}>
+          <table className={styles.dataTable}>
+            <caption>
+              {stateName} compared with the U.S. average. Use and bills: EIA, 2024. Heating fuel:
+              EIA Residential Energy Consumption Survey, 2020.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">{stateName}</th>
+                <th scope="col">U.S. average</th>
+              </tr>
+            </thead>
+            <tbody>
+              {usageRows.map((row) => (
+                <tr key={row.label}>
+                  <td>{row.label}</td>
+                  <td style={{ fontWeight: 600 }}>{row.state}</td>
+                  <td>{row.us}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.guideParagraph}>{guide.usageNote}</p>
+        {typicalBillNow !== null && latestRateMonth ? (
+          <p className={styles.guideParagraph}>
+            At the {latestRateMonth} average rate of {latestRateCents!.toFixed(2)}¢ per kWh, the
+            2024 average of {household.avgMonthlyKwh.toLocaleString('en-US')} kWh would cost about{' '}
+            {usd(typicalBillNow)} a month. EIA&apos;s average rate includes fixed charges, so this
+            is a fair guide to a whole bill, but a single month&apos;s rate can differ from the
+            yearly average.
+          </p>
+        ) : null}
+      </section>
+
+      <section className={styles.sectionCard} aria-labelledby="price-setting-heading">
+        <h2 id="price-setting-heading" className={styles.sectionTitle}>
+          {guide.priceSetting.heading}
+        </h2>
+        {guide.priceSetting.paragraphs.map((paragraph) => (
+          <p key={paragraph} className={styles.guideParagraph}>
+            {paragraph}
+          </p>
+        ))}
+        <h3 className={styles.guideSubheading}>What to Check on Your Bill</h3>
+        <ul className={styles.findingsList}>
+          {guide.billChecks.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.sectionCard} aria-labelledby="bill-help-heading">
+        <h2 id="bill-help-heading" className={styles.sectionTitle}>
+          If You Are Struggling to Pay in {stateName}
+        </h2>
+        <ul className={styles.guideHelpList}>
+          {guide.billHelp.map((item) => (
+            <li key={item.name}>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                {item.name}
+              </a>
+              : {item.description}
+            </li>
+          ))}
+        </ul>
+        {guide.protections.map((item) => (
+          <p key={item} className={styles.guideParagraph}>
+            {item}
+          </p>
+        ))}
+        <p className={styles.guideReviewed}>
+          Local program details checked {formatReviewedDate(guide.reviewedAt)}. Amounts and dates
+          change, so confirm with the program before relying on them.
+        </p>
+      </section>
+    </>
   );
 }

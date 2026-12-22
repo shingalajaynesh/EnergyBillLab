@@ -258,7 +258,7 @@ export const contentPages = {
     description:
       'How Energy Bill Lab approaches privacy, cookies, analytics, advertising readiness, and data minimization.',
     path: '/privacy',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-12-22',
     related: ['/cookies', '/terms', '/disclaimer', '/contact'],
     sections: [
       {
@@ -271,22 +271,26 @@ export const contentPages = {
       {
         heading: 'Analytics and performance tools',
         paragraphs: [
-          'Energy Bill Lab uses privacy-respecting measurement platforms to analyze site usage and monitor technical performance.',
+          'Energy Bill Lab uses measurement tools to analyze site usage and monitor technical performance.',
           'These systems include Google Tag Manager (GTM) for tag orchestration, Google Analytics 4 (GA4) for aggregated traffic patterns, Microsoft Clarity for session behavior visualization, Vercel Analytics for privacy-first pageview metrics, and Vercel Speed Insights for Core Web Vitals performance monitoring.',
         ],
       },
       {
         heading: 'Advertising and Google AdSense',
         paragraphs: [
-          'Energy Bill Lab uses the Google AdSense tag for site verification and advertising. When ads are served, Google and its partners may use cookies, device identifiers, and information about visits to this and other sites to deliver and measure ads, subject to applicable settings and consent choices.',
-          'You can manage Google’s personalized advertising in My Ad Center. Google also explains which data it may receive from sites that use its services.',
+          'Energy Bill Lab uses the Google AdSense tag for site verification and advertising. When ads are served, third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s advertising cookies let Google and its partners serve ads based on those visits, subject to applicable settings and consent choices.',
+          'You can opt out of personalized advertising from Google in Ads Settings, and opt out of some third-party vendors’ use of cookies for personalized advertising at aboutads.info. Google also explains which data it may receive from sites that use its services.',
         ],
         links: [
           {
             label: 'How Google uses data from sites that use its services',
             href: 'https://policies.google.com/technologies/partner-sites',
           },
-          { label: 'Google My Ad Center', href: 'https://myadcenter.google.com/' },
+          { label: 'Google Ads Settings', href: 'https://adssettings.google.com/' },
+          {
+            label: 'Opt out of other vendors (aboutads.info)',
+            href: 'https://optout.aboutads.info/',
+          },
         ],
       },
       {

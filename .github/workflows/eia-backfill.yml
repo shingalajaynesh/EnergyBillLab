@@ -1,0 +1,66 @@
+name: EIA Rate History Backfill
+
+# Manual only. Re-imports a range of months so revised EIA values replace the
+# preliminary ones. Requires the repository secrets EIA_API_KEY and DATABASE_URL.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First month (YYYY-MM)
+        required: true
+        default: '2024-10'
+      end:
+        description: Last month (YYYY-MM)
+        required: true
+        default: '2026-09'
+      dry_run:
+        description: Dry run (fetch and validate only, no database writes)
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eia-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter=@energy-bill-lab/database build
+      - name: Run backfill
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$EIA_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
+            echo "::error::Add the EIA_API_KEY and DATABASE_URL repository secrets first."
+            exit 1
+          fi
+          for month in "$START" "$END"; do
+            if ! [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then
+              echo "::error::Months must be in YYYY-MM format."
+              exit 1
+            fi
+          done
+          args=(--start="$START" --end="$END")
+          if [ "$DRY_RUN" != "false" ]; then
+            args+=(--dry-run)
+          fi
+          pnpm data:eia:backfill "${args[@]}"

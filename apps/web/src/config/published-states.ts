@@ -38,9 +38,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'California',
     metaTitle: 'California Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View California residential electricity rates, average monthly household bills, EIA historical trends, and climate-driven energy drivers.',
+      'California electricity rates by month from EIA, what the average home uses and pays, how time-of-use plans work, and the CARE, FERA and Climate Credit programs.',
     overview:
-      'California residential electricity rates rank among the highest in the contiguous United States. Rates are driven by aggressive renewable energy procurement goals, wildfire mitigation infrastructure investments, grid modernization initiatives, and high peak summer cooling demand.',
+      'California has the highest residential electricity prices in the contiguous United States, but its homes use less electricity than almost any other state. Wildfire prevention, grid upgrades and clean-energy targets push the price per kWh up, while mild coastal weather and widespread natural gas heating keep use down.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -52,7 +52,7 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
       {
         title: 'Tiered & Time-of-Use Rate Structures',
         description:
-          'Investor-owned utilities (PG&E, SCE, SDG&E) heavily utilize mandatory Time-of-Use (TOU) rates where electricity costs peak during late afternoon and evening hours (4 p.m. to 9 p.m.).',
+          'Most residential customers of PG&E, SCE and SDG&E are on time-of-use plans by default, where electricity costs most in the late afternoon and evening, usually 4 p.m. to 9 p.m.',
       },
       {
         title: 'Wildfire Mitigation & Reliability Surcharges',
@@ -84,9 +84,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Texas',
     metaTitle: 'Texas Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Explore Texas average residential electricity rates, monthly power costs, ERCOT grid context, and retail choice price benchmarks.',
+      'Texas electricity rates by month from EIA, what the average home uses and pays, how to read an Electricity Facts Label, and disconnection protections.',
     overview:
-      'Texas operates the largest deregulated ERCOT electricity market in North America. While competitive retail providers offer fixed and variable plans, residential rates reflect natural gas generation pricing, rapid wind and solar expansion, and extreme summer air conditioning demand.',
+      'Most Texans choose their own electricity provider, so two neighbors can pay very different prices. The state average reflects natural gas prices, fast-growing wind and solar output, and heavy summer air conditioning use, which makes Texas homes some of the largest electricity users in the country.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -130,9 +130,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Florida',
     metaTitle: 'Florida Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Florida residential electricity rates, average monthly AC energy bills, utility fuel adjustments, and EIA rate trends.',
+      'Florida electricity rates by month from EIA, what the average home uses and pays, the fuel and storm charges on your bill, and where to get LIHEAP help.',
     overview:
-      'Florida residential electricity usage is dominated by year-round air conditioning and heat pump operation. Rates are regulated by the Florida Public Service Commission and closely linked to natural gas import costs and storm hardening infrastructure projects.',
+      'Florida homes use well above the national average amount of electricity, mostly for air conditioning, and few have natural gas. The Florida Public Service Commission sets rates for the large utilities, and two bill lines, the fuel charge and storm charges, explain many of the changes customers see.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -164,7 +164,7 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
         organization: 'Florida Public Service Commission (PSC)',
         title: 'Florida Electric Utility Rate Filings & Fuel Adjustments',
         name: 'Florida Public Service Commission (PSC)',
-        url: 'https://www.psc.state.fl.us/',
+        url: 'https://www.floridapsc.com/',
         supportedTopic: 'Utility fuel adjustment clauses and storm hardening riders',
       },
     ],
@@ -176,9 +176,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'New York',
     metaTitle: 'New York Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Discover New York residential electricity rates, NYC vs Upstate cost drivers, EIA monthly benchmarks, and delivery charge breakdowns.',
+      'New York electricity rates by month from EIA, what the average home uses and pays, NYC vs upstate costs, ESCO offers, and bill help.',
     overview:
-      'New York residential electricity rates reflect significant regional variations between New York City / Long Island (high transmission congestion and delivery costs) and Upstate New York (hydroelectric and nuclear generation supply).',
+      'New York homes use less electricity than almost any other state, but delivery charges keep the price per kWh high, especially in New York City and on Long Island. Households can buy supply from an ESCO or from their utility, which still delivers the power.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -222,9 +222,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Pennsylvania',
     metaTitle: 'Pennsylvania Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Compare Pennsylvania residential electricity rates, PAPUC Shop for Power benchmarks, PJM market context, and monthly cost averages.',
+      'Pennsylvania electricity rates by month from EIA, what the average home uses and pays, the December 2026 Price to Compare changes, and bill help.',
     overview:
-      'Pennsylvania is a major energy exporter within the PJM Interconnection grid. With a fully restructured retail market, residents can shop for competitive electricity suppliers or receive default service (Price to Compare) from regulated utilities.',
+      'Pennsylvania households can buy electricity from a competitive supplier or stay on their utility’s default service, priced at the Price to Compare. Generation is often about half of a home’s bill, so those default price changes, like the ones on December 1, 2026, matter even to people who never shop.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -236,7 +236,7 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
       {
         title: 'PAPUC "Price to Compare" Benchmark',
         description:
-          'Regulated distribution utilities (PECO, PPL, Duquesne Light, Met-Ed) adjust their default supply rate quarterly or bi-annually, serving as a shopping baseline.',
+          'Utilities such as PECO, PPL, Duquesne Light and Met-Ed reset their default supply price on set dates. It is the number to compare supplier offers against.',
       },
       {
         title: 'Dual Heating Demand',
@@ -268,9 +268,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Illinois',
     metaTitle: 'Illinois Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Examine Illinois residential electricity rates, ComEd and Ameren supply charges, CEJA clean energy legislation, and monthly power costs.',
+      'Illinois electricity rates by month from EIA, what the average home uses and pays, the Price to Compare, aggregation, and bill help.',
     overview:
-      'Illinois features a retail choice market split between the PJM region (northern Illinois / ComEd) and MISO region (central & southern Illinois / Ameren). High nuclear power capacity provides baseline zero-carbon generation.',
+      'Most Illinois homes heat with natural gas, so electric bills peak in summer. ComEd and Ameren deliver the power, and households can buy supply from a retail supplier, a town aggregation program or the utility.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -314,9 +314,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Ohio',
     metaTitle: 'Ohio Residential Electricity Rates: Latest EIA Data',
     metaDescription:
-      'Compare Ohio residential electricity rates, average monthly power costs, PUCO Standard Service Offer benchmarks, CRES supplier choice, and PJM market context.',
+      'Ohio electricity rates by month from EIA, what the average home uses and pays, how to use your Price to Compare, and PIPP Plus and winter reconnect help.',
     overview:
-      'Ohio residential customers operate within a deregulated retail electric choice market served by PJM. Households can choose an independent Certified Retail Electric Service (CRES) provider or default to local utility Standard Service Offer (SSO) rates.',
+      'Ohio households can buy electricity from a supplier they choose, through a community aggregation program, or from their utility’s standard offer. Delivery charges stay with the local utility either way, so the Price to Compare on your bill is the number to shop against.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -360,9 +360,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Georgia',
     metaTitle: 'Georgia Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Georgia residential electricity rates, Georgia Power baseline tariffs, Plant Vogtle nuclear impact, and monthly usage costs.',
+      'Georgia electricity rates by month from EIA, what the average home uses and pays, Georgia Power and EMC rates, and shutoff rules.',
     overview:
-      'Georgia residential electricity is provided under a traditionally regulated market framework dominated by Georgia Power, municipal utilities (MEAG), and Electric Membership Corporations (EMCs). Baseline rates reflect major nuclear expansion and warm climate cooling loads.',
+      "Georgia homes use about a quarter more electricity than average, mostly for summer cooling. Georgia Power's base rates are frozen through at least 2028, while EMCs and city utilities set their own prices.",
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -406,9 +406,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'North Carolina',
     metaTitle: 'North Carolina Residential Electricity Rates: Latest EIA Data',
     metaDescription:
-      'Explore North Carolina average residential electricity rates, monthly power bills, EIA Form EIA-861M retail sales data, Duke Energy regulated tariffs, and NCUC regulatory context.',
+      'North Carolina electricity rates by month from EIA, what the average home uses and pays, Duke Energy rates, heat pump bills, and bill help.',
     overview:
-      'North Carolina operates a regulated electricity market with service primarily provided by Duke Energy Carolinas and Duke Energy Progress. Rates are competitively priced compared to national benchmarks, supported by nuclear baseload and rapid utility solar growth.',
+      'About six in ten North Carolina homes heat with electricity, so many households see bill peaks in both summer and winter. Duke Energy serves most homes under rates set by the North Carolina Utilities Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -452,9 +452,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Michigan',
     metaTitle: 'Michigan Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Understand Michigan residential electricity rates, DTE Energy and Consumers Energy delivery tariffs, winter heating, and EIA rate trends.',
+      'Michigan electricity rates by month from EIA, what the average home uses and pays, DTE and Consumers time-of-use rates, and bill help.',
     overview:
-      'Michigan residential electricity rates reflect significant infrastructure modernization programs, coal plant retirements, and heavy winter weather conditions. Primary investor-owned utilities DTE Energy and Consumers Energy operate under MPSC oversight.',
+      'Only one in ten Michigan homes heats with electricity, so summer cooling drives the highest electric bills. DTE Energy and Consumers Energy serve most homes, and many homes are now on time-of-use rates.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -498,9 +498,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Arizona',
     metaTitle: 'Arizona Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View Arizona residential electricity rates, average monthly AC bills, ACC regulatory tariffs, and solar energy context.',
+      'Arizona electricity rates by month from EIA, what the average home uses and pays, APS, TEP and SRP plans, and summer shutoff rules.',
     overview:
-      'Arizona residential electricity consumption is driven heavily by extreme summer cooling demand. Regulated by the Arizona Corporation Commission (ACC), major utilities like Arizona Public Service (APS) and Salt River Project (SRP) utilize time-of-use (TOU) rates and demand charges during summer peak hours.',
+      'Arizona homes use about a quarter more electricity than average, almost all for air conditioning. APS and TEP are regulated by the Arizona Corporation Commission, while SRP sets its own rates through an elected board.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -510,14 +510,14 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
           'Summer temperatures exceeding 110°F drive continuous AC compressor operation, creating dramatic summer usage spikes across Arizona households.',
       },
       {
-        title: 'Mandatory & Optional TOU Tariffs',
+        title: 'Time-of-Use and Demand Plans',
         description:
-          'APS and SRP offer structured Time-of-Use plans with high super-peak rates during hot weekday afternoon hours (3 p.m. to 7 p.m. or 4 p.m. to 7 p.m.).',
+          'APS, TEP and SRP offer plans where weekday late-afternoon and evening use costs much more in summer. Check your plan’s on-peak hours on your bill or the utility’s rate page.',
       },
       {
         title: 'Solar & Palo Verde Nuclear Generation',
         description:
-          'Arizona generates substantial carbon-free power from rooftop/utility solar and the Palo Verde Nuclear Generating Station, the nation’s largest nuclear plant by net generation.',
+          'Arizona generates substantial carbon-free power from rooftop/utility solar and the Palo Verde Nuclear Generating Station, one of the largest nuclear plants in the country.',
       },
     ],
     sources: [
@@ -544,9 +544,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Virginia',
     metaTitle: 'Virginia Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Virginia residential electricity rates, Dominion Energy tariffs, VCEA clean energy goals, and monthly power bills.',
+      'Virginia electricity rates by month from EIA, what the average home uses and pays, Dominion rider charges, and shutoff rules.',
     overview:
-      'Virginia operates a regulated electricity market dominated by Dominion Energy Virginia and Appalachian Power. Rates reflect rapid data center growth in Northern Virginia, offshore wind buildouts, and the Virginia Clean Economy Act (VCEA) decarbonization targets.',
+      'Half of Virginia homes heat with electricity and summers are long and humid, so use runs about 20% above average. Dominion Energy Virginia and Appalachian Power serve most homes under rates set by the State Corporation Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -590,9 +590,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Washington',
     metaTitle: 'Washington Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Explore Washington residential electricity rates, abundant hydroelectric power benchmarks, BPA regional supply, and CETA clean energy rules.',
+      'Washington electricity rates by month from EIA, what the average home uses and pays, public utility rates, and winter heat bills.',
     overview:
-      'Washington state benefits from abundant hydroelectric power along the Columbia River basin, resulting in residential electricity rates that rank among the lowest in the United States. Regulated by the UTC, rates are influenced by seasonal snowpack levels and the Clean Energy Transformation Act (CETA).',
+      'More than half of Washington homes heat with electricity, so bills peak in winter. Hydropower keeps the price per kWh among the lowest in the country, and many homes are served by public utilities that set their own rates.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -636,9 +636,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'New Jersey',
     metaTitle: 'New Jersey Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Compare New Jersey residential electricity rates, BGC basic generation service auctions, BPU regulations, and PJM market trends.',
+      'New Jersey electricity rates by month from EIA, what the average home uses and pays, BGS supply prices, the USF credit, and winter rules.',
     overview:
-      'New Jersey operates a restructured retail electric choice market within the PJM Interconnection. Regulated distribution utilities (PSE&G, JCP&L, Atlantic City Electric, Rockland Electric) procure default generation supply through annual BGS state auctions.',
+      'New Jersey homes use less electricity than average but pay a higher price per kWh. Utilities deliver the power, and households can buy supply from a third-party supplier or take the default Basic Generation Service price.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -682,9 +682,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Massachusetts',
     metaTitle: 'Massachusetts Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Discover Massachusetts residential electricity rates, ISO New England market drivers, DPU tariffs, and winter energy supply spikes.',
+      'Massachusetts electricity rates by month from EIA, what the average home uses and pays, basic service prices, aggregation, and bill help.',
     overview:
-      'Massachusetts residential electricity rates rank among the highest in the nation due to ISO New England natural gas pipeline constraints, regional capacity pricing, and ambitious clean energy mandates. Consumers can select competitive suppliers or default basic service.',
+      "Massachusetts has some of the highest electricity prices in the country. Homes use less than average, and households can buy supply from their utility's basic service, a town aggregation program or a competitive supplier.",
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -728,9 +728,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Tennessee',
     metaTitle: 'Tennessee Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Tennessee residential electricity rates, TVA wholesale power benchmarks, local power company distribution, and seasonal trends.',
+      "Tennessee electricity rates by month from EIA, what the average home uses and pays, TVA's fuel cost adjustment, and local power companies.",
     overview:
-      'Tennessee operates under a unique public power structure anchored by the Tennessee Valley Authority (TVA), a federally owned corporation. Local municipal systems and electric cooperatives distribute TVA power to residential customers across the state.',
+      'Tennessee homes use about a third more electricity than average, and six in ten heat with electricity. Power comes from the Tennessee Valley Authority and is sold by local power companies that set their own retail rates.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -774,9 +774,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Indiana',
     metaTitle: 'Indiana Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Understand Indiana residential electricity rates, IURC utility regulation, coal-to-gas generation shifts, and monthly household energy costs.',
+      'Indiana electricity rates by month from EIA, what the average home uses and pays, fuel adjustments, winter shutoff rules, and bill help.',
     overview:
-      'Indiana residential electricity is provided under a traditional regulated utility framework overseen by the Indiana Utility Regulatory Commission (IURC). Major utilities (AES Indiana, CenterPoint, Duke Energy Indiana, NIPSCO, Indiana Michigan Power) operate integrated generation and distribution.',
+      'Indiana homes use slightly more electricity than the U.S. average, and about a quarter heat with electricity. Five investor-owned utilities serve most homes under rates set by the Indiana Utility Regulatory Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -820,9 +820,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Missouri',
     metaTitle: 'Missouri Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Examine Missouri residential electricity rates, Ameren Missouri and Evergy tariffs, MPSC regulation, and seasonal energy trends.',
+      'Missouri electricity rates by month from EIA, what the average home uses and pays, summer rates, the Cold Weather Rule, and bill help.',
     overview:
-      'Missouri operates a regulated electricity market with primary service provided by Ameren Missouri and Evergy. Overseen by the Missouri Public Service Commission (MPSC), rates are supported by nuclear power (Callaway Plant), coal, and natural gas generation.',
+      'Missouri homes use about 16% more electricity than average, mainly for summer cooling. Ameren Missouri, Evergy and Liberty serve many homes under rates set by the Missouri Public Service Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -866,9 +866,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Maryland',
     metaTitle: 'Maryland Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Find Maryland residential electricity rates, Maryland PSC choice benchmarks, EmPOWER efficiency programs, and PJM grid context.',
+      'Maryland electricity rates by month from EIA, what the average home uses and pays, Standard Offer Service prices, and bill help.',
     overview:
-      'Maryland is a deregulated retail electric choice state within the PJM Interconnection. Households can choose a competitive supplier or receive default Standard Offer Service (SOS) from regulated utilities like BGE, Pepco, Delmarva Power, and Potomac Edison.',
+      'Maryland homes use a little more electricity than average and pay more than the U.S. average bill. Utilities deliver the power, and households can buy supply from a competitive supplier or take Standard Offer Service.',
     marketType: 'Retail Choice / Deregulated Market',
     isPublished: true,
     keyFactors: [
@@ -912,21 +912,21 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Wisconsin',
     metaTitle: 'Wisconsin Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Learn about Wisconsin residential electricity rates, PSCW regulated tariffs, We Energies benchmarks, and winter heating loads.',
+      'Wisconsin electricity rates by month from EIA, what the average home uses and pays, fixed charges, winter shutoff rules, and bill help.',
     overview:
-      'Wisconsin operates a traditionally regulated utility market supervised by the Public Service Commission of Wisconsin (PSCW). Major utilities (We Energies, Wisconsin Public Service, Alliant Energy, Xcel Energy) operate bundled generation, transmission, and distribution networks.',
+      'Most Wisconsin homes heat with natural gas or propane, so electric use is about a quarter below average. Investor-owned and municipal utilities serve homes under rates set by the Public Service Commission of Wisconsin.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
       {
-        title: 'PSCW Quadrennial & Biennial Rate Reviews',
+        title: 'PSCW Rate Reviews',
         description:
-          'The PSCW conducts strict rate reviews, setting authorized utility return on equity (ROE) and capital recovery for grid reliability investments.',
+          'The Public Service Commission of Wisconsin reviews utility rates, usually every two years, and sets the return utilities may earn on grid and power plant investments.',
       },
       {
-        title: 'Severe Upper Midwest Winter Climate',
+        title: 'Gas Heat and Summer Peaks',
         description:
-          'Long, cold winters drive heavy space heating, water heating, and engine block heater electrical loads across Wisconsin homes.',
+          'Long, cold winters are mostly met with natural gas and propane. Only about one in seven Wisconsin homes heats with electricity, so summer air conditioning usually brings the highest electric bills.',
       },
       {
         title: 'Point Beach Nuclear & Renewable Buildouts',
@@ -959,9 +959,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Colorado',
     metaTitle: 'Colorado Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View Colorado residential electricity rates, average monthly household bills, Colorado PUC utility regulation, and clean energy transition drivers.',
+      'Colorado electricity rates by month from EIA, what the average home uses and pays, Xcel time-of-use pricing, and bill help.',
     overview:
-      'Colorado operates a regulated electric utility structure overseen by the Colorado Public Utilities Commission (Colorado PUC). Investor-owned Xcel Energy (Public Service Company of Colorado) and Black Hills Energy serve major population centers, alongside municipal systems and electric co-ops. Rates reflect Colorado’s clean energy transition goals, wind and solar expansion, and high winter space heating demand.',
+      'Three in four Colorado homes heat with natural gas, and many need little air conditioning, so electric use is well below average. Xcel Energy serves many homes, and many of its Colorado homes are now on time-of-use pricing.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -976,9 +976,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
           'Colorado ranks among leading Western states in onshore wind generation and utility-scale solar across the Front Range, balancing baseline power delivery with renewable integration.',
       },
       {
-        title: 'Mountain Climate & Winter Heating Load',
+        title: 'Gas Heat and Mild Summers',
         description:
-          'Cold winter temperatures across high-elevation regions create significant winter heating and natural gas cost interdependencies.',
+          'About three in four Colorado homes heat with natural gas, and dry summers mean many homes run little air conditioning. That keeps average electricity use well below the national figure.',
       },
     ],
     sources: [
@@ -1012,9 +1012,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Minnesota',
     metaTitle: 'Minnesota Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Explore Minnesota average residential electricity rates, monthly bills, MPUC tariffs, and clean energy transition goals.',
+      'Minnesota electricity rates by month from EIA, what the average home uses and pays, the Cold Weather Rule, fuel charges, and bill help.',
     overview:
-      'Minnesota operates a regulated utility market under the oversight of the Minnesota Public Utilities Commission (MPUC). Investor-owned utilities like Xcel Energy and Minnesota Power serve residential homes alongside strong electric co-ops. Rates reflect MISO grid integration, severe cold-weather heating load, and statutory clean energy goals.',
+      'Most Minnesota homes heat with natural gas, and about 15% use propane. Xcel Energy, Minnesota Power and Otter Tail Power serve many homes under rates set by the Minnesota Public Utilities Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1024,9 +1024,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
           'Minnesota state policies mandate clean electricity goals, accelerating coal plant retirements and renewable energy buildouts.',
       },
       {
-        title: 'Severe Cold-Weather Heating Load',
+        title: 'Gas and Propane Heat',
         description:
-          'Sub-zero winter temperatures drive heavy electric space and water heating demand across Minnesota homes during peak winter months.',
+          'Most Minnesota homes heat with natural gas, and about 15% use propane. Electric heating is less common, at about one in seven homes, though heat pumps are growing.',
       },
       {
         title: 'MISO Regional Grid & Wind Integration',
@@ -1065,9 +1065,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'South Carolina',
     metaTitle: 'South Carolina Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze South Carolina residential electricity rates, Dominion and Duke Energy tariffs, PSC regulation, and nuclear baseload data.',
+      'South Carolina electricity rates by month from EIA, what the average home uses and pays, Dominion, Duke and Santee Cooper rates, and bill help.',
     overview:
-      'South Carolina operates a regulated electricity market framework supervised by the South Carolina Public Service Commission (PSC). Dominant investor-owned utilities Dominion Energy South Carolina and Duke Energy Carolinas/Progress serve residential households alongside Santee Cooper and electric cooperatives. Rates reflect high summer air conditioning usage and heavy nuclear baseload generation.',
+      'Nearly two-thirds of South Carolina homes heat with electricity, and summers are long and hot. Dominion Energy, Duke Energy, the state-owned Santee Cooper and cooperatives serve the state.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1118,9 +1118,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Alabama',
     metaTitle: 'Alabama Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Alabama residential electricity rates, Alabama Power tariffs, APSC rate stabilization mechanisms, and summer cooling demand.',
+      'Alabama electricity rates by month from EIA, what the average home uses and pays, Alabama Power seasonal rates, and shutoff rules.',
     overview:
-      'Alabama operates a traditionally regulated utility market led by Alabama Power (a Southern Company subsidiary) alongside municipal systems and rural electric cooperatives. Supervised by the Alabama Public Service Commission (APSC), residential rates are supported by a diverse generation mix of natural gas, nuclear power, coal, and hydroelectric facilities.',
+      'Alabama had the second-highest average electric bill in the lower 48 states in 2024. Homes use about a third more electricity than average, and nearly two-thirds heat with electricity.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1171,9 +1171,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Louisiana',
     metaTitle: 'Louisiana Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Examine Louisiana residential electricity rates, Entergy tariffs, LPSC regulation, natural gas generation, and storm recovery riders.',
+      'Louisiana electricity rates by month from EIA, what the average home uses and pays, fuel and storm charges, and shutoff rules.',
     overview:
-      'Louisiana operates a regulated electricity market framework supervised by the Louisiana Public Service Commission (LPSC) and the New Orleans City Council. Entergy Louisiana, Entergy New Orleans, and Cleco Power serve the majority of residential customers. Rates reflect natural gas generation reliance, industrial load balances, and severe weather storm recovery riders.',
+      'Louisiana homes used more electricity than homes in any other state in 2024, but a low price keeps the average bill below the national figure. Most power comes from natural gas, so fuel costs move bills.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1224,9 +1224,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Kentucky',
     metaTitle: 'Kentucky Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Discover Kentucky residential electricity rates, KPSC utility regulation, coal-to-gas transition drivers, and average power costs.',
+      'Kentucky electricity rates by month from EIA, what the average home uses and pays, fuel and environmental surcharges, and bill help.',
     overview:
-      'Kentucky operates a regulated electric utility structure overseen by the Kentucky Public Service Commission (KPSC). Major investor-owned utilities LG&E, KU, and Duke Energy Kentucky serve households alongside TVA distributors and rural electric co-ops. Rates reflect a historically coal-heavy generation fleet transitioning to natural gas and solar.',
+      'Kentucky homes use about a fifth more electricity than average, and about half heat with electricity. A price below the national average keeps the typical bill under the U.S. figure.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1277,9 +1277,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Oregon',
     metaTitle: 'Oregon Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Learn about Oregon residential electricity rates, OPUC regulated tariffs, PGE and PacifiCorp benchmarks, and Columbia River hydro supply.',
+      'Oregon electricity rates by month from EIA, what the average home uses and pays, PGE and Pacific Power discounts, and shutoff rules.',
     overview:
-      'Oregon residential electricity is served by investor-owned utilities Portland General Electric (PGE) and PacifiCorp (Pacific Power) under Oregon Public Utility Commission (OPUC) regulation, alongside consumer-owned PUDs and co-ops. Rates reflect abundant Columbia River basin hydroelectric power, state clean energy targets, and wildfire mitigation costs.',
+      'Almost half of Oregon homes heat with electricity, so bills peak in winter. Portland General Electric and Pacific Power serve most homes under rates set by the Oregon Public Utility Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1330,9 +1330,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Oklahoma',
     metaTitle: 'Oklahoma Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Compare Oklahoma residential electricity rates, OG&E and PSO tariffs, OCC regulation, and wind power generation context.',
+      'Oklahoma electricity rates by month from EIA, what the average home uses and pays, OG&E and PSO rates, heat and cold rules, and bill help.',
     overview:
-      'Oklahoma operates a regulated electric utility market overseen by the Oklahoma Corporation Commission (OCC). Primary investor-owned utilities Oklahoma Gas and Electric (OG&E) and Public Service Company of Oklahoma (PSO/AEP) serve residential load alongside rural electric cooperatives. Rates are supported by abundant wind energy generation and natural gas plants.',
+      'Oklahoma homes use about a quarter more electricity than average, mostly for summer cooling. A low price keeps bills below the U.S. average, and most power comes from natural gas and wind.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1383,9 +1383,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Connecticut',
     metaTitle: 'Connecticut Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Connecticut residential electricity rates, PURA Choice benchmarks, Eversource and UI tariffs, and ISO New England winter trends.',
+      'Connecticut electricity rates by month from EIA, what the average home uses and pays, standard service prices, and winter protection.',
     overview:
-      'Connecticut operates under a retail supplier choice framework with regulated distribution utilities Eversource (CL&P) and United Illuminating (UI) handling power delivery, while customers can select competitive retail suppliers or receive default Standard Service rates. Rates reflect ISO New England winter gas pipeline bottlenecks and regional transmission costs.',
+      'Connecticut had the highest average electric bill in the lower 48 states in 2024. Eversource and United Illuminating deliver the power, and households can buy supply from standard service or a competitive supplier.',
     marketType: 'Retail supplier choice with regulated distribution',
     isPublished: true,
     keyFactors: [
@@ -1436,9 +1436,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Iowa',
     metaTitle: 'Iowa Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Iowa residential electricity rates, IUC regulation, MidAmerican and Alliant Energy tariffs, and nation-leading wind energy generation.',
+      'Iowa electricity rates by month from EIA, what the average home uses and pays, MidAmerican and Alliant rates, and winter rules.',
     overview:
-      'Iowa operates a regulated electric utility market supervised by the Iowa Utilities Commission (IUC). Investor-owned MidAmerican Energy and Alliant Energy (Interstate Power and Light) serve major urban centers, flanked by consumer-owned municipal systems and rural electric co-ops. Iowa leads the nation in wind power reliance, generating a major share of its electricity from wind energy.',
+      "Iowa homes use close to the national average amount of electricity, but a lower price keeps bills below average. Much of the state's power comes from wind, and about one in eight homes heats with propane.",
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1490,9 +1490,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Nevada',
     metaTitle: 'Nevada Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View Nevada residential electricity rates, average monthly household bills, PUCN utility regulation, solar generation, and desert cooling drivers.',
+      'Nevada electricity rates by month from EIA, what the average home uses and pays, NV Energy rates, temperature shutoff limits, and bill help.',
     overview:
-      'Nevada operates a regulated electric utility structure under the Public Utilities Commission of Nevada (PUCN). NV Energy (operating as Nevada Power in southern Nevada and Sierra Pacific Power in northern Nevada) serves the vast majority of residential households. Rates reflect high summer air conditioning loads in desert climates, utility-scale solar generation expansion, and Western grid power transfers.',
+      'Nevada homes use slightly more electricity than average, mostly for summer cooling in the south. NV Energy serves most homes, with separate rates for the Las Vegas area and northern Nevada.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1543,9 +1543,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Arkansas',
     metaTitle: 'Arkansas Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Explore Arkansas residential electricity rates, Entergy Arkansas tariffs, APSC regulation, and seasonal energy bill benchmarks.',
+      'Arkansas electricity rates by month from EIA, what the average home uses and pays, Entergy Arkansas charges, and shutoff rules.',
     overview:
-      'Arkansas operates a traditionally regulated electric utility market overseen by the Arkansas Public Service Commission (APSC). Investor-owned Entergy Arkansas serves the majority of residential homes alongside Southwestern Electric Power Company (SWEPCO), Oklahoma Gas & Electric (OG&E), and electric cooperatives. Rates reflect natural gas, nuclear, and hydroelectric generation portfolios.',
+      'Arkansas homes use about a fifth more electricity than average, but one of the lower prices in the country keeps bills below the U.S. figure. Entergy Arkansas is the largest utility, alongside many cooperatives.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1596,9 +1596,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Mississippi',
     metaTitle: 'Mississippi Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Mississippi residential electricity rates, Entergy Mississippi tariffs, MPSC regulation, natural gas reliance, and cooling loads.',
+      'Mississippi electricity rates by month from EIA, what the average home uses and pays, Entergy and TVA power charges, and bill help.',
     overview:
-      'Mississippi operates a regulated utility framework supervised by the Mississippi Public Service Commission (MPSC). Primary investor-owned utilities Entergy Mississippi and Mississippi Power serve residential load alongside municipal distribution systems and rural electric cooperatives. Rates reflect heavy summer cooling loads and reliance on natural gas and nuclear generation.',
+      'Mississippi homes use about a third more electricity than average, and the average bill is higher too. Entergy Mississippi, Mississippi Power, cooperatives and TVA-supplied utilities serve the state.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1649,9 +1649,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Kansas',
     metaTitle: 'Kansas Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Kansas residential electricity rates, Evergy regulated tariffs, KCC regulation, SPP wind power, and seasonal energy trends.',
+      'Kansas electricity rates by month from EIA, what the average home uses and pays, Evergy summer rates, the Cold Weather Rule, and bill help.',
     overview:
-      'Kansas operates a regulated electric utility structure overseen by the Kansas Corporation Commission (KCC). Evergy (formed by the merger of Westar Energy and KCP&L) serves the major metropolitan centers alongside electric cooperatives and municipal utilities. Rates are supported by strong wind power generation, SPP regional grid integration, and dual seasonal climate demands.',
+      'Kansas homes use about the national average amount of electricity, and most heat with natural gas. Evergy serves the largest cities under rates set by the Kansas Corporation Commission.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1702,9 +1702,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Utah',
     metaTitle: 'Utah Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Discover Utah residential electricity rates, Rocky Mountain Power tariffs, UPSC regulation, and regional energy transition benchmarks.',
+      'Utah electricity rates by month from EIA, what the average home uses and pays, Rocky Mountain Power tiers, and HEAT bill help.',
     overview:
-      'Utah operates a regulated electric utility market supervised by the Utah Public Service Commission (UPSC). Rocky Mountain Power (a division of PacifiCorp) provides service to the majority of residential households alongside municipal power systems. Rates reflect a historically coal-supported fleet transitioning toward utility solar, natural gas, and regional grid resources.',
+      'Utah has the highest share of homes heating with natural gas of any state, and the second-lowest average electric bill in 2024. Rocky Mountain Power serves most homes.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1755,9 +1755,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Nebraska',
     metaTitle: 'Nebraska Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Learn about Nebraska public power residential electricity rates, NPPD and OPPD benchmarks, and public power district cost structures.',
+      'Nebraska electricity rates by month from EIA, what the average home uses and pays, public power rates, and bill help.',
     overview:
-      'Nebraska is the only U.S. state served entirely by publicly owned electric utilities, including public power districts, municipal utilities, and electric cooperatives. Oversight is distributed among local governing boards and the Nebraska Power Review Board.',
+      'Nebraska is the only state where every home is served by a publicly owned utility. Rates are set by local boards, and a low price kept the average bill well below the U.S. figure in 2024.',
     marketType: 'Public power-only utility structure',
     isPublished: true,
     keyFactors: [
@@ -1789,7 +1789,7 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
         organization: 'Nebraska Power Review Board',
         title: 'Nebraska Public Power District Oversight & Annual Reports',
         name: 'Nebraska Power Review Board',
-        url: 'https://prb.nebraska.gov/',
+        url: 'https://powerreview.nebraska.gov/',
         supportedTopic: 'Public power non-profit model and utility oversight',
       },
       {
@@ -1808,9 +1808,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'New Mexico',
     metaTitle: 'New Mexico Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Compare New Mexico residential electricity rates, PNM tariffs, NMPRC regulation, solar/wind growth, and desert climate energy costs.',
+      'New Mexico electricity rates by month from EIA, what the average home uses and pays, PNM, El Paso Electric and SPS rates, and bill help.',
     overview:
-      'New Mexico operates a regulated electricity market framework supervised by the New Mexico Public Regulation Commission (NMPRC). Public Service Company of New Mexico (PNM) and Southwestern Public Service (SPS/Xcel Energy) serve primary population centers alongside electric co-ops. Rates reflect transition away from coal toward expanded utility solar, wind generation, and desert cooling loads.',
+      'New Mexico had the lowest average electric bill of any state in 2024. Homes use about a quarter less electricity than average, and three in four heat with natural gas.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1861,9 +1861,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'West Virginia',
     metaTitle: 'West Virginia Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Examine West Virginia residential electricity rates, Appalachian Power and Mon Power tariffs, WVPSC regulation, and coal generation context.',
+      'West Virginia electricity rates by month from EIA, what the average home uses and pays, fuel charges, shutoff rules, and bill help.',
     overview:
-      'West Virginia operates a traditional regulated electric utility market overseen by the Public Service Commission of West Virginia (WVPSC). Service is provided primarily by Appalachian Power, Wheeling Power (AEP), Monongahela Power, and Potomac Edison (FirstEnergy). Rates reflect a historically coal-dominant generation fleet, mountain terrain delivery costs, and grid reliability upgrades.',
+      'West Virginia homes use about a fifth more electricity than average, and nearly half heat with electricity. Appalachian Power, Mon Power and Potomac Edison serve most homes.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1914,9 +1914,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Idaho',
     metaTitle: 'Idaho Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Find Idaho residential electricity rates, Idaho Power benchmarks, IPUC regulation, Snake River hydro generation, and seasonal bill drivers.',
+      "Idaho electricity rates by month from EIA, what the average home uses and pays, Idaho Power's yearly power cost adjustment, and bill help.",
     overview:
-      'Idaho operates a regulated electric utility structure supervised by the Idaho Public Utilities Commission (IPUC). Investor-owned Idaho Power, Avista Utilities, and Rocky Mountain Power serve residential homes alongside consumer-owned utilities. Rates benefit from low-cost Snake River basin hydroelectric generation, balanced by growing agricultural and summer cooling loads.',
+      'Idaho homes use a little more electricity than average, but hydropower keeps the price among the lowest in the country. Idaho Power, Avista and Rocky Mountain Power serve most homes.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -1967,9 +1967,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Hawaii',
     metaTitle: 'Hawaii Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Understand Hawaii residential electricity rates, HECO tariffs, HPUC regulation, island grid oil fuel costs, and rooftop solar adoption.',
+      'Hawaii electricity rates by month from EIA, what the average home uses and pays, the monthly fuel charge, and bill help.',
     overview:
-      'Hawaii operates isolated island electric grids regulated by the Hawaii Public Utilities Commission (HPUC). Hawaiian Electric Companies (HECO, MECO, HELCO) serve Oahu, Maui, and Hawaii Island, while Kauai Island Utility Cooperative (KIUC) serves Kauai. Because island grids rely historically on imported petroleum fuel, Hawaii residential electricity rates rank highest in the nation.',
+      'Hawaii homes use the least electricity of any state but pay the highest price and the highest average bill. Each island has its own grid, and much of the power still comes from imported oil.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2021,9 +2021,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Maine',
     metaTitle: 'Maine Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View Maine residential electricity rates, CMP and Versant delivery tariffs, MPUC regulation, ISO New England trends, and hydro/wind supply.',
+      'Maine electricity rates by month from EIA, what the average home uses and pays, standard offer prices, delivery charges, and bill help.',
     overview:
-      'Maine operates a restructured electricity market where transmission and distribution are handled by investor-owned utilities Central Maine Power (CMP) and Versant Power, while retail supply is competitive. Rates reflect ISO New England regional grid conditions, winter heating demands, and imported hydroelectric power.',
+      'Maine homes use much less electricity than average, but the price per kWh is high. Central Maine Power and Versant deliver the power, and households can take the standard offer or a competitive supplier.',
     marketType: 'Retail supplier choice with regulated distribution',
     isPublished: true,
     keyFactors: [
@@ -2074,9 +2074,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'New Hampshire',
     metaTitle: 'New Hampshire Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Explore New Hampshire residential electricity rates, Eversource NH tariffs, NHPUC regulation, Seabrook nuclear baseload, and ISO New England metrics.',
+      'New Hampshire electricity rates by month from EIA, what the average home uses and pays, default service prices, and the EAP discount.',
     overview:
-      'New Hampshire operates a competitive electric choice market where regulated distribution utilities (Eversource NH, Liberty Utilities, Unitil, and NHEC) deliver power while customers can choose retail energy suppliers. Rates reflect ISO New England transmission costs, winter gas constraints, and nuclear baseload generation.',
+      'New Hampshire has some of the highest electricity prices in the country. Utilities deliver the power, and households can take default energy service or buy from a competitive supplier.',
     marketType: 'Retail supplier choice with regulated distribution',
     isPublished: true,
     keyFactors: [
@@ -2127,9 +2127,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Rhode Island',
     metaTitle: 'Rhode Island Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Rhode Island residential electricity rates, Rhode Island Energy tariffs, RIPUC regulation, offshore wind growth, and ISO New England benchmarks.',
+      'Rhode Island electricity rates by month from EIA, what the average home uses and pays, Last Resort Service prices, and winter protection.',
     overview:
-      'Rhode Island operates under a retail electric choice framework where Rhode Island Energy (a PPL Corporation subsidiary) manages electric distribution while consumers can select competitive suppliers or receive Last Resort Service. Rates reflect ISO New England capacity costs and coastal climate cooling demand.',
+      'Rhode Island homes use less electricity than average but pay a high price per kWh. Rhode Island Energy delivers the power, and households can take Last Resort Service or a competitive supplier.',
     marketType: 'Retail supplier choice with regulated distribution',
     isPublished: true,
     keyFactors: [
@@ -2180,9 +2180,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Vermont',
     metaTitle: 'Vermont Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Review Vermont residential electricity rates, Green Mountain Power tariffs, VPUC regulation, Canadian hydro imports, and winter heating loads.',
+      'Vermont electricity rates by month from EIA, what the average home uses and pays, Green Mountain Power rates, and bill help.',
     overview:
-      'Vermont operates a traditionally regulated electric utility market supervised by the Vermont Public Utility Commission (VPUC). Green Mountain Power serves the majority of residential homes alongside municipal electric departments and electric co-ops. Rates reflect high renewable energy integration, regional hydro imports, and severe winter space heating load.',
+      'Vermont homes use less electricity than average, and few heat with it, though heat pumps are spreading. Green Mountain Power serves most homes, alongside municipal utilities and cooperatives.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2197,9 +2197,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
           'Long-term contracts for Hydro-Québec energy and local hydroelectric dams supply low-carbon baseline power across Vermont.',
       },
       {
-        title: 'Severe Northern Winter Climate',
+        title: 'Heating Fuels and Heat Pumps',
         description:
-          'Cold winter temperatures require significant electric space and water heating consumption, driving seasonal household utility costs.',
+          'Most Vermont homes still heat with fuel oil, propane or wood. Electric heat pumps are growing, and Green Mountain Power and Efficiency Vermont offer incentives for them.',
       },
     ],
     sources: [
@@ -2233,9 +2233,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Delaware',
     metaTitle: 'Delaware Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Compare Delaware residential electricity rates, Delmarva Power tariffs, Delaware PSC regulation, PJM market rules, and summer cooling trends.',
+      'Delaware electricity rates by month from EIA, what the average home uses and pays, Delmarva Standard Offer prices, and bill help.',
     overview:
-      'Delaware operates a restructured retail electric choice market within the PJM Interconnection. Regulated distribution utility Delmarva Power (an Exelon company) delivers power to residential homes alongside Delaware Electric Cooperative and municipal systems. Rates reflect PJM grid capacity pricing and coastal summer cooling loads.',
+      'Delaware homes use slightly more electricity than average. Delmarva Power delivers to most homes, where households can take Standard Offer Service or a competitive supplier, and a cooperative serves much of the south.',
     marketType: 'Retail supplier choice with regulated distribution',
     isPublished: true,
     keyFactors: [
@@ -2286,9 +2286,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Montana',
     metaTitle: 'Montana Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Examine Montana residential electricity rates, NorthWestern Energy tariffs, MPSC regulation, hydro and wind power, and severe winter demand.',
+      'Montana electricity rates by month from EIA, what the average home uses and pays, NorthWestern Energy charges, and winter rules.',
     overview:
-      'Montana operates a regulated electric utility structure supervised by the Montana Public Service Commission (MPSC). Investor-owned NorthWestern Energy serves the majority of residential urban households alongside rural electric cooperatives. Rates reflect a generation mix of hydroelectricity, coal, natural gas, and wind, alongside extreme winter heating loads.',
+      'Montana homes use close to the national average amount of electricity, and most heat with natural gas or propane. NorthWestern Energy serves most of western and central Montana.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2339,9 +2339,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'South Dakota',
     metaTitle: 'South Dakota Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Find South Dakota residential electricity rates, Xcel and Otter Tail Power benchmarks, SDPUC regulation, wind and hydro power trends.',
+      'South Dakota electricity rates by month from EIA, what the average home uses and pays, utility and co-op rates, and bill help.',
     overview:
-      'South Dakota operates a regulated electric utility structure overseen by the South Dakota Public Utilities Commission (SDPUC). Investor-owned utilities (Northern States Power / Xcel, Otter Tail Power, Black Hills Energy, Northwestern Energy) serve households alongside municipal power systems and rural electric co-ops. Rates benefit from abundant wind energy and Missouri River hydroelectric dams.',
+      'South Dakota homes use about 15% more electricity than average, and 14% heat with propane. Investor-owned utilities, cooperatives and city utilities all serve parts of the state.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2392,9 +2392,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'North Dakota',
     metaTitle: 'North Dakota Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Understand North Dakota residential electricity rates, MDU and Otter Tail tariffs, NDPSC regulation, lignite coal and wind generation.',
+      'North Dakota electricity rates by month from EIA, what the average home uses and pays, electric heat rates, and bill help.',
     overview:
-      'North Dakota operates a regulated electric utility structure supervised by the North Dakota Public Service Commission (NDPSC). Primary investor-owned utilities Montana-Dakota Utilities (MDU), Otter Tail Power, and Xcel Energy serve urban households alongside strong rural electric co-ops. Rates rank among the lowest nationwide due to abundant coal, wind, and hydro generation resources.',
+      'North Dakota homes use about a fifth more electricity than average, and a third heat with electricity through long winters. One of the lowest prices in the country keeps bills below average.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2445,9 +2445,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Wyoming',
     metaTitle: 'Wyoming Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'Analyze Wyoming residential electricity rates, Rocky Mountain Power tariffs, WPSC regulation, coal and wind generation power export.',
+      'Wyoming electricity rates by month from EIA, what the average home uses and pays, Rocky Mountain Power and Black Hills rates, and bill help.',
     overview:
-      'Wyoming operates a regulated electric utility market overseen by the Wyoming Public Service Commission (WPSC). Rocky Mountain Power (PacifiCorp) and Black Hills Energy serve primary load centers alongside rural electric cooperatives. Rates benefit from abundant coal and wind resources across large geographic delivery territories.',
+      'Wyoming homes use exactly the national average amount of electricity, but a lower price keeps bills about $35 a month below the U.S. figure. Most homes heat with natural gas.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [
@@ -2498,9 +2498,9 @@ export const PUBLISHED_STATES: Record<string, PublishedStateConfig> = {
     name: 'Alaska',
     metaTitle: 'Alaska Residential Electricity Rates & Monthly Cost',
     metaDescription:
-      'View Alaska residential electricity rates, Railbelt utility benchmarks, RCA regulation, isolated grid diesel generation, and rural cost drivers.',
+      'Alaska electricity rates by month from EIA, what the average home uses and pays, Railbelt fuel charges, and Power Cost Equalization.',
     overview:
-      'Alaska operates non-interconnected regional electrical systems regulated by the Regulatory Commission of Alaska (RCA). Railbelt utilities (Chugach Electric, Matanuska Electric, Golden Valley Electric) serve urban centers from Anchorage to Fairbanks, while remote rural microgrids rely on diesel generation. Statewide average rates reflect natural gas, hydro, and high remote fuel delivery costs.',
+      'Alaska homes use about a third less electricity than average because most heat with natural gas or heating oil. Prices differ widely between Railbelt cities and rural communities on diesel power.',
     marketType: 'Regulated Utility Market',
     isPublished: true,
     keyFactors: [

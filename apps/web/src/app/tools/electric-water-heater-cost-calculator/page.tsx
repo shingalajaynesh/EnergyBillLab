@@ -41,7 +41,7 @@ const faqs = [
   {
     question: 'How much money does switching to a hybrid heat pump water heater save?',
     answer:
-      'Hybrid heat pump water heaters draw about 500W to 600W instead of 4,500W, using up to 70% less electricity. According to ENERGY STAR, switching from electric resistance to a hybrid heat pump saves the average household $330 to $400 per year on electric bills.',
+      'Hybrid heat pump water heaters draw about 500W to 600W instead of 4,500W, using up to 70% less electricity. ENERGY STAR estimates savings of about $270 a year for a two-person household, $410 for three people, and $550 for four, assuming 14.6¢/kWh. Savings are larger where electricity costs more.',
   },
 ];
 

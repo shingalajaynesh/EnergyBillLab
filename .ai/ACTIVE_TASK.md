@@ -70,8 +70,57 @@
   - PASS - format, typecheck, lint, test (517 web), `build:web` (150/150).
   - Open: `/natural-gas-rates` is indexable but excluded from the sitemap unless `NATURAL_GAS_LAUNCH_ENABLED`/`NATURAL_GAS_DATA_AVAILABLE` and `NATURAL_GAS_DATA_VERIFIED` are `true` in production — owner to confirm.
   - Suggested Commit: `refactor(insights): consolidate 20 insights into 8 with plain slugs and 308 redirects`
+- Accuracy audit (December 22, 2026): AdSense status is still the Nov 28, 2026 "Low value content" decision, which predates the Dec 3/9/15 deployments. No manual actions, security issues, or Policy center issues.
+  - DONE - Corrected claims that contradicted the cited agency: smart thermostat (8% / $50 per ENERGY STAR), pool pump, heat pump water heater, dehumidifier humidity range and savings. Removed unsupported refrigerator, dryer, and portable AC percentages, and the RECS/ASHRAE "August 2026 Reference" notes on the scorecard and heating comparator.
+  - DONE - Replaced dead source links (energy.gov Energy Saver pages, FTC templates, Nebraska Power Review Board); added third-party vendor cookie and opt-out wording to `/privacy`.
+  - PASS - format, typecheck, lint, test (517 web), `build:web`.
+  - OPEN - Historical state rates in the database are stale: Sep 2025 differs from EIA final values in 45 of 50 states, and the year-over-year direction is wrong for Indiana, Kentucky, and Nevada. Rhode Island, Vermont, and South Dakota have only one month of history. Owner approved the backfill on December 22, 2026, but EIA refused the local network (HTTP 403 "Access Denied" with a valid key), so nothing was written. Run `.github/workflows/eia-backfill.yml` (manual, dry run by default; needs `EIA_API_KEY` and `DATABASE_URL` secrets). The default URL in `eia-sync.yml` returns 404, so confirm the daily sync is working. `/data-sources` or `/methodology` text says revised records are updated, so this must be true.
+  - OPEN - The 8 published insights still use May 2026 rates and dense templated wording ("Data Provenance", "Thermodynamic Fact"); rewrite in plain language with current rates.
+  - Suggested Commit: `fix(content): correct agency claims, dead source links, and privacy ad disclosure`
 - Remaining before requesting AdSense review (earliest Dec 5, 2026):
   1. Deploy updated commit and verify live routes, redirects, and September 2026 electricity & natural gas benchmarks.
   2. Submit updated `sitemap.xml` (148 URLs) in Search Console and request AdSense review on/after Dec 5, 2026.
 - Governance: no Git write commands; all changes left unstaged.
 - Suggested Commit: `fix(data): sync September 2026 EIA electricity & natural gas benchmarks and eliminate stale rates across evergreen guides & calculators`
+
+## Insight rewrite (December 22, 2026)
+
+- Rewrote the 8 indexed Insights in plain language. URLs, IDs and publish dates are unchanged.
+- Costs are computed from one pinned rate in `apps/web/src/content/insights/insight-rates.ts`
+  (EIA September 2026, 18.17 cents/kWh). When the site benchmark moves on, the pages show the
+  automatic rate-update note.
+- Charts read the same exported figures as the article tables.
+- Material corrections, disclosed on the pages: water heater 140F to 120F savings ($124 to about
+  $20 a year), cooktop energy (DOE test cycle), hot tub use (DOE model), battery losses, and the
+  unsourced heat pump lockout savings range (removed).
+- `tests/insight-plain-language.test.ts` guards jargon, snippet length, table shape, and
+  chart/text agreement for indexed Insights.
+- Suggested commit: `fix(insights): rewrite 8 articles in plain language with sourced figures`
+
+## State page local guides (December 22, 2026)
+
+- First 5 states with hand-written, sourced local guides: Texas, California, Florida, Ohio,
+  Pennsylvania. Data lives in `apps/web/src/content/state-guides.ts`; rendered by
+  `StateLocalGuideSection` only for states that have a guide.
+- Each guide adds: 2024 EIA average use and bill (Table 5A), main heating fuel (EIA RECS 2020),
+  how prices are set, what to check on the bill, and bill help with verified official links.
+- Each guide's `reviewedAt` must be updated whenever its program amounts or dates are rechecked.
+  Ohio's reconnect order and HEAP dates, and Pennsylvania's December 2026 Price to Compare
+  figures, are time-limited.
+- All 50 states now have a guide (second pass, same day). The other 45 live in
+  `apps/web/src/content/state-guide-data/{northeast,south,midwest,west}.ts`; shared types,
+  U.S. benchmarks and common sources are in `shared.ts`. No state needed `noindex`.
+- Household figures were cross-checked against a fresh copy of EIA Table 5A (all 50 match), and
+  every "% above/below average" claim was checked against it. Shutoff rules come from the LIHEAP
+  Clearinghouse disconnect table (April 2026). All 123 guide URLs were fetched; broken ones were
+  replaced, and phone numbers not shown on the linked page were removed.
+- Propane and fuel oil heating rows show only where the share is 5% or more; the natural gas row
+  is omitted where EIA withholds the figure (Hawaii).
+- The 45 states' `metaDescription` and `overview` were rewritten in plain language, and wrong key
+  factors were corrected (Arizona SRP is not ACC-regulated; CO, MN, WI, VT do not mainly use
+  electric heat).
+- Bug fix: `getStatePageData` cached the whole page model, including editorial config, in the
+  Next data cache, which survives builds and deployments. Text edits to a state page could stay
+  invisible for up to 24 hours. Config is now always taken from the current build
+  (`tests/state-page-data-cache.test.ts`).
+- Suggested commit: `feat(states): add sourced local guides to all 50 state rate pages`

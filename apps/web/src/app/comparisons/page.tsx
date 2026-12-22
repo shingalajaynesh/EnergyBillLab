@@ -35,12 +35,12 @@ const faqs = [
   {
     question: 'Why are heat pumps significantly cheaper to run than electric resistance heating?',
     answer:
-      'Electric resistance heaters convert 1 unit of electricity into 1 unit of heat (100% efficiency, COP 1.0). Heat pumps move ambient outdoor thermal energy indoors, delivering 2.5 to 4.0 units of heat per unit of electricity (250%–400% efficiency, COP 2.5–4.0), cutting heating bills by 50% to 60%.',
+      'Electric resistance heaters convert 1 unit of electricity into 1 unit of heat (100% efficiency, COP 1.0). Heat pumps move ambient outdoor thermal energy indoors, delivering 2.5 to 4.0 units of heat per unit of electricity (250%–400% efficiency, COP 2.5–4.0), which means 60% to 75% less heating electricity than resistance heat at those COPs. Savings shrink in very cold weather, when COP falls or backup heat strips run.',
   },
   {
     question: 'What is the operating cost difference between window AC and portable AC units?',
     answer:
-      'Window air conditioners achieve higher efficiency (EER 11.0–12.0) and seal directly into the window. Single-hose portable AC units expel exhaust through a duct that pulls warm outdoor air back into the room through cracks, increasing energy consumption by 30% to 40%.',
+      'Window air conditioners achieve higher efficiency (EER 11.0–12.0) and seal directly into the window. Single-hose portable AC units expel exhaust through a duct that pulls warm outdoor air back into the room through cracks, so they usually run longer to cool the same space.',
   },
   {
     question: 'How do Time-of-Use (TOU) electricity rates impact appliance cost comparisons?',

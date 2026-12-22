@@ -21,22 +21,19 @@ describe('Insight rate-update note', () => {
     expect(update?.message).toContain('18.16¢/kWh (August 2026), 1.5% lower');
   });
 
-  it('marks every published Insight that calculates costs at an older benchmark', () => {
-    const stale = insightsRegistry.filter(
-      (a) => a.status === 'published' && JSON.stringify(a).includes('18.44'),
-    );
-    expect(stale.length).toBeGreaterThan(0);
-    for (const article of stale) {
-      expect(article.costBenchmark, article.slug).toEqual({
-        rateCentsPerKwh: 18.44,
-        period: 'May 2026',
-      });
-      expect(
-        getInsightRateUpdate(article.costBenchmark, {
-          rateCentsPerKwh: CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh,
-          period: CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod,
-        }),
-      ).not.toBeNull();
+  it('shows the note only when a published Insight uses a rate other than the current benchmark', () => {
+    const site = {
+      rateCentsPerKwh: CANONICAL_ELECTRICITY_SNAPSHOT.priceCentsPerKwh,
+      period: CANONICAL_ELECTRICITY_SNAPSHOT.displayPeriod,
+    };
+    const published = insightsRegistry.filter((a) => a.status === 'published');
+    expect(published.length).toBeGreaterThan(0);
+    for (const article of published) {
+      expect(article.costBenchmark, article.slug).toBeDefined();
+      const rate = article.costBenchmark!.rateCentsPerKwh;
+      expect(JSON.stringify(article), article.slug).toContain(String(rate));
+      const note = getInsightRateUpdate(article.costBenchmark, site);
+      expect(note === null, article.slug).toBe(Math.abs(rate - site.rateCentsPerKwh) < 0.01);
     }
   });
 });

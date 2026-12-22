@@ -26,7 +26,7 @@ const faqs = [
   {
     question: 'How is the Home Energy Efficiency Letter Grade calculated?',
     answer:
-      'The score (0–100) and letter grade (A+ to F) are modeled using building science principles from ASHRAE 90.2 and the U.S. Department of Energy (DOE) Residential Energy Consumption Survey (RECS). The tool scores five core thermal and mechanical components: building envelope/insulation (30 pts), primary heating system (25 pts), air conditioning efficiency (15 pts), domestic water heating (15 pts), and window draft resistance (15 pts).',
+      'The score (0–100) and letter grade (A+ to F) come from Energy Bill Lab’s own simplified points model, not an official rating. The tool scores five core thermal and mechanical components: building envelope/insulation (30 pts), primary heating system (25 pts), air conditioning efficiency (15 pts), domestic water heating (15 pts), and window draft resistance (15 pts).',
   },
   {
     question: 'What is estimated annual energy waste?',
@@ -94,8 +94,9 @@ export default function HomeEnergyScorecardPage() {
       </section>
 
       <DataSourceNote>
-        Calculations benchmarked against U.S. Department of Energy (DOE) RECS baseline data and
-        ASHRAE Standard 90.2 residential building energy models (August 2026 Reference Baseline).
+        The score is Energy Bill Lab’s own simplified model. It is not a DOE Home Energy Score, a
+        HERS rating, or an ASHRAE compliance result, and it does not replace a professional energy
+        audit.
       </DataSourceNote>
 
       <RelatedLinks links={relatedLinks} />

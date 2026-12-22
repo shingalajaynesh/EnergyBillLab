@@ -67,14 +67,14 @@ describe('August 2026 EV vs. Gasoline Car Fuel Cost & eGallon Benchmark Insight'
 
   it('models the change in fuel cost as public charging increases', () => {
     expect(EV_CHARGING_COST_EXAMPLES.map(({ cost }) => cost.toFixed(2))).toEqual([
-      '6.15',
-      '7.92',
-      '14.59',
-      '15.00',
+      '5.45',
+      '7.06',
+      '12.12',
+      '13.50',
     ]);
-    expect(august2026EvVsGasCarFuelCostPer100MilesBenchmark.summary).toContain('43.8¢/kWh');
-    expect(august2026EvVsGasCarFuelCostPer100MilesBenchmark.methodologyNotes).toContain(
-      'EPA label consumption already accounts for charging losses',
+    expect(august2026EvVsGasCarFuelCostPer100MilesBenchmark.summary).toContain('40.4¢/kWh');
+    expect(JSON.stringify(august2026EvVsGasCarFuelCostPer100MilesBenchmark.sections)).toContain(
+      'The EPA label already includes the electricity lost while charging',
     );
   });
 });

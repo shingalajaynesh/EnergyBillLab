@@ -40,7 +40,7 @@ const faqs = [
     question:
       'What is the annual operating cost difference between single-speed and variable-speed pumps?',
     answer:
-      'According to ENERGY STAR, upgrading from an old single-speed pool pump to a certified variable-speed pump saves an average of $350 to $560 per year on household electric bills, paying for itself in under two seasons.',
+      'It depends on the pump you are replacing. ENERGY STAR currently estimates that a certified in-ground pump saves about $50 a year compared with a standard new pump. Replacing an old single-speed pump that runs many hours a day can save much more, because a variable-speed pump can move the same water slowly at far lower wattage. Enter both wattages and run times above to compare your own case.',
   },
 ];
 

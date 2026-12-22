@@ -1184,39 +1184,36 @@ export const GUIDE_VISUAL_CONFIGS: Record<string, GuideVisualConfig> = {
   },
 
   'how-much-can-a-smart-thermostat-save': {
-    title: 'Smart Thermostat Energy Savings Breakdown',
-    subtitle:
-      'Annual household heating and cooling bill reductions verified by EPA and Energy Star',
-    badge: '8%–12% Annual Cut',
+    title: 'What 8% Off Heating and Cooling Looks Like',
+    subtitle: 'Illustrative yearly savings using the 8% average published by ENERGY STAR',
+    badge: 'About 8%',
     badgeType: 'success',
     items: [
       {
-        label: 'Unmanaged Manual Thermostat (Constant 70°F heating / 72°F cooling)',
-        displayValue: '$1,250 / yr HVAC baseline',
-        value: 1250.0,
-        color: 'danger',
-        subLabel: 'Heats and cools empty home during work hours and overnight sleep',
-      },
-      {
-        label: 'Basic Programmable Thermostat with Fixed Schedules',
-        displayValue: '$1,160 / yr ($90 saved)',
-        value: 1160.0,
-        color: 'warning',
-        subLabel: '7.2% savings · Requires manual programming and schedule adherence',
-      },
-      {
-        label: 'ENERGY STAR Smart Thermostat (Geofencing + Learning)',
-        displayValue: '$1,110 / yr ($140 saved)',
-        value: 1110.0,
+        label: 'Home spending $1,800 a year on heating and cooling',
+        displayValue: '$144 / yr saved',
+        value: 144,
         color: 'success',
         highlight: true,
-        badge: '11.2% Savings',
-        subLabel:
-          'Automatically setbacks temperature when occupants leave; pre-cools before peak TOU',
+        subLabel: '$1,800 × 8%',
+      },
+      {
+        label: 'Home spending $1,200 a year on heating and cooling',
+        displayValue: '$96 / yr saved',
+        value: 96,
+        color: 'primary',
+        subLabel: '$1,200 × 8%',
+      },
+      {
+        label: 'Home spending $600 a year on heating and cooling',
+        displayValue: '$48 / yr saved',
+        value: 48,
+        color: 'primary',
+        subLabel: '$600 × 8%',
       },
     ],
     footerNote:
-      'Utility Rebates: Most electric and gas utilities offer instant $50 to $100 rebates on ENERGY STAR smart thermostats, making payback nearly immediate.',
+      'Some utilities offer rebates on certified smart thermostats. Check with yours before you buy.',
   },
 
   'should-you-turn-off-the-air-conditioner-when-away': {

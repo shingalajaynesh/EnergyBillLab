@@ -514,3 +514,44 @@
   line-height: 1.6;
   color: var(--ebl-text-muted, #475467);
 }
+
+/* Local state guide */
+.guideSubheading {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ebl-text, #182230);
+  margin: 24px 0 10px;
+}
+
+.guideParagraph {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ebl-text-muted, #475467);
+  margin: 0 0 14px;
+  max-width: 800px;
+}
+
+.guideHelpList {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guideHelpList li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ebl-text-muted, #475467);
+}
+
+.guideHelpList a {
+  font-weight: 600;
+}
+
+.guideReviewed {
+  font-size: 0.8125rem;
+  color: var(--ebl-text-subtle, #667085);
+  margin: 16px 0 0;
+}

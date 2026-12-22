@@ -21,15 +21,14 @@ export default function GuideSmartThermostatSavingsPage() {
       <section className={styles.section}>
         <h2>How Much Can a Smart Thermostat Save?</h2>
         <p>
-          According to independent field research by <strong>ENERGY STAR</strong> and the{' '}
-          <strong>U.S. Department of Energy (DOE)</strong>, certified smart thermostats save
-          households an average of <strong>8% to 12% on heating bills</strong> and{' '}
-          <strong>15% on cooling bills</strong>.
+          <strong>ENERGY STAR</strong> says the average home with a certified smart thermostat saves
+          about <strong>8% on heating and cooling costs, or $50 a year</strong>.
         </p>
         <p>
-          For a typical U.S. household spending $1,200 annually on heating and cooling, a smart
-          thermostat delivers <strong>$100 to $180 in annual electric bill savings</strong>, paying
-          back its initial purchase price ($120–$250) in 1 to 2 years.
+          Your own result depends on what you spend now. At 8%, a household that spends $1,200 a
+          year on heating and cooling would save about <strong>$96 a year</strong>, so a $200
+          thermostat would pay for itself in about two years. If you already turn the temperature
+          back at night and when you are out, expect less.
         </p>
       </section>
 
@@ -62,51 +61,47 @@ export default function GuideSmartThermostatSavingsPage() {
       </section>
 
       <section className={styles.section}>
-        <h2>Smart Thermostat Savings across Climate Regions & Rates</h2>
+        <h2>What 8% Saves at Different Heating and Cooling Costs</h2>
         <div className={styles.tableWrapper}>
           <table
-            aria-label="Smart thermostat annual savings across HVAC bill levels and utility rates"
+            aria-label="Smart thermostat annual savings and payback by heating and cooling cost"
             className={styles.dataTable}
           >
-            <caption>Smart Thermostat Savings: Annual HVAC Expense vs. Utility Rates</caption>
+            <caption>Annual Savings at 8% and Payback on a $200 Thermostat</caption>
             <thead>
               <tr>
-                <th scope="col">Annual HVAC Spend</th>
-                <th scope="col">Annual kWh Saved (12% Avg)</th>
-                <th scope="col">Savings at 15 ¢/kWh</th>
-                <th scope="col">Savings at 20 ¢/kWh</th>
-                <th scope="col">Savings at 30 ¢/kWh</th>
+                <th scope="col">Yearly heating and cooling cost</th>
+                <th scope="col">Savings at 8%</th>
+                <th scope="col">Payback on $200</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Moderate Climate ($800/yr HVAC)</td>
-                <td>480 kWh</td>
-                <td>$72.00</td>
-                <td>$96.00</td>
-                <td>$144.00</td>
+                <td>$600</td>
+                <td>$48</td>
+                <td>4.2 years</td>
               </tr>
               <tr>
-                <td>Typical Home ($1,200/yr HVAC)</td>
-                <td>720 kWh</td>
-                <td>$108.00</td>
-                <td>$144.00</td>
-                <td>$216.00</td>
+                <td>$800</td>
+                <td>$64</td>
+                <td>3.1 years</td>
               </tr>
               <tr>
-                <td>Extreme Climate ($1,800/yr HVAC)</td>
-                <td>1,080 kWh</td>
-                <td>$162.00</td>
-                <td>$216.00</td>
-                <td>$324.00</td>
+                <td>$1,200</td>
+                <td>$96</td>
+                <td>2.1 years</td>
+              </tr>
+              <tr>
+                <td>$1,800</td>
+                <td>$144</td>
+                <td>1.4 years</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className={styles.tableFootnote}>
-          * Note: Savings percentages based on ENERGY STAR certified smart thermostat benchmark
-          studies (8%–12% heating, 15% cooling). Figures represent illustrative calculation
-          assumptions.
+          * 8% is the ENERGY STAR average. The $200 price is an example; a utility rebate shortens
+          the payback.
         </p>
       </section>
 

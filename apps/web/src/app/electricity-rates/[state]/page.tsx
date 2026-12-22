@@ -19,8 +19,10 @@ import {
   RateHistoryTable,
   RateSummaryGrid,
   StateDriverGrid,
+  StateLocalGuideSection,
   StateRateAnalysisSection,
 } from '@/features/state-rates/components/state-rate-components';
+import { getStateGuide } from '@/content/state-guides';
 import { buildStateRateAnalysis } from '@/features/state-rates/state-rate-analysis';
 import { createPageMetadata } from '@/lib/metadata';
 import type { PublicRouteHref } from '@/lib/routes';
@@ -105,6 +107,12 @@ export default async function StateElectricityRatePage({ params }: Props) {
       .filter((code): code is string => Boolean(code)),
   });
 
+  const guide = getStateGuide(config.slug);
+  const sources = [
+    ...config.sources,
+    ...(guide?.sources ?? []).filter((s) => !config.sources.some((c) => c.url === s.url)),
+  ];
+
   const monthlyRateNote =
     'This is a monthly reporting rate snapshot rather than a single calendar-year average. Your own bill also includes fixed customer charges, delivery tariffs, and taxes that vary by utility.';
 
@@ -129,6 +137,15 @@ export default async function StateElectricityRatePage({ params }: Props) {
           ) : null}
 
           <StateRateAnalysisSection stateName={config.name} analysis={analysis} />
+
+          {guide ? (
+            <StateLocalGuideSection
+              stateName={config.name}
+              guide={guide}
+              latestRateCents={pageData.latestStateRate?.priceCentsPerKwh ?? null}
+              latestRateMonth={pageData.latestSourceMonthFormatted}
+            />
+          ) : null}
 
           {/* About This Rate */}
           <section className={styles.sectionCard} aria-labelledby="about-rate-heading">
@@ -191,7 +208,7 @@ export default async function StateElectricityRatePage({ params }: Props) {
           Official Data Sources & Editorial Citations
         </h2>
         <ul className={styles.sourcesList}>
-          {config.sources.map((src) => (
+          {sources.map((src) => (
             <li key={src.url}>
               <a href={src.url} target="_blank" rel="noopener noreferrer">
                 {src.name}

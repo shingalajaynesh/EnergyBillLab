@@ -34,12 +34,12 @@ const faqs = [
   {
     question: 'How many loads of laundry does an average household do per week?',
     answer:
-      'According to ENERGY STAR data, the average American family does 5 to 7 loads of laundry per week (approximately 300 loads per year), totaling 750–1,050 kWh annually for drying alone.',
+      'ENERGY STAR says the average American family washes about 300 loads of laundry a year, or roughly 6 a week. If every load went through an electric dryer using 2.5 to 3.5 kWh, drying would take about 750 to 1,050 kWh a year.',
   },
   {
     question: 'Does cleaning the lint trap reduce electric dryer bills?',
     answer:
-      'Yes. A clogged lint filter or restricted ductwork impedes airflow, causing the moisture sensor to extend cycle duration by 15–20 minutes per load, increasing energy consumption by 25% to 35%.',
+      'Yes. A clogged lint filter or restricted ductwork impedes airflow, so clothes take longer to dry and each load uses more electricity. As an example, a 60-minute cycle that stretches to 75 minutes at the same power uses about 25% more.',
   },
 ];
 

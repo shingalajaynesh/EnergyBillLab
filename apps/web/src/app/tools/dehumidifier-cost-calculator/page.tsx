@@ -29,12 +29,12 @@ const faqs = [
   {
     question: 'What is the most energy-efficient humidistat setting for a basement?',
     answer:
-      'The EPA and ENERGY STAR recommend setting basement humidistats between 45% and 50% relative humidity. Setting it below 40% forces the compressor to run nearly continuously without providing additional moisture protection.',
+      'ENERGY STAR describes 30% to 50% relative humidity as the generally accepted range for a building, and warns that higher levels may promote mold. A setting near 50% stays inside that range while asking the compressor to do the least work; lower settings make it run longer.',
   },
   {
     question: 'Why do ENERGY STAR certified dehumidifiers save so much power?',
     answer:
-      'ENERGY STAR certified dehumidifiers feature higher-efficiency refrigeration coils and improved fan aerodynamics, removing at least 1.9 liters of water per kilowatt-hour (L/kWh) compared to 1.3 L/kWh for standard units, saving 20% to 30% on electric bills.',
+      'ENERGY STAR certified dehumidifiers feature higher-efficiency refrigeration coils and improved fan aerodynamics, so they remove the same amount of moisture with less electricity. ENERGY STAR states that certified models use about 20% less energy than a similarly sized conventional unit. Compare the integrated energy factor (L/kWh) on the label: higher is better.',
   },
   {
     question: 'Does running a dehumidifier lower summer air conditioning costs?',

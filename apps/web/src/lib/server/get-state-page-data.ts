@@ -268,13 +268,21 @@ function createUnavailableStateViewModel(config: PublishedStateConfig): StatePag
   };
 }
 
-export function getStatePageData(slug: string): Promise<StatePageViewModel | null> {
-  return unstable_cache(
-    () => getStatePageDataUncached(slug),
-    ['state-page-data', slug.toLowerCase()],
+export async function getStatePageData(slug: string): Promise<StatePageViewModel | null> {
+  const normalizedSlug = slug.toLowerCase();
+  const config = PUBLISHED_STATES[normalizedSlug];
+  if (!config) return null;
+
+  const cached = await unstable_cache(
+    () => getStatePageDataUncached(normalizedSlug),
+    ['state-page-data', normalizedSlug],
     {
       revalidate: 86400, // 24 hours
-      tags: ['eia-residential-rates', `state-rate-${slug.toLowerCase()}`],
+      tags: ['eia-residential-rates', `state-rate-${normalizedSlug}`],
     },
   )();
+
+  // The data cache outlives builds and deployments, so only rate data may come from it.
+  // Editorial config (overview, key factors, links) always comes from the current build.
+  return cached ? { ...cached, config } : null;
 }

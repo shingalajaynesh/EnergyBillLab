@@ -342,10 +342,10 @@ export const energyGuides: Record<string, GuideDefinition> = {
         url: 'https://www.energystar.gov/products/refrigerators',
       },
       {
-        organization: 'Federal Trade Commission',
-        title: 'EnergyGuide Label Templates',
-        topic: 'Examples of EnergyGuide labels and required fields',
-        url: 'https://search.ftc.gov/business-guidance/resources/energyguide-labels-templates-manufacturers',
+        organization: 'ENERGY STAR',
+        title: 'Flip Your Fridge Calculator',
+        topic: 'Estimated energy use of older refrigerators compared with certified models',
+        url: 'https://www.energystar.gov/products/refrigerators/flip-your-fridge',
       },
     ],
     relatedRoutes: [
@@ -813,9 +813,9 @@ export const energyGuides: Record<string, GuideDefinition> = {
       },
       {
         organization: 'U.S. Department of Energy',
-        title: 'Estimating Appliance and Home Electronic Energy Use',
-        topic: 'Estimating energy and operating cost from power, runtime, and electricity price',
-        url: 'https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use',
+        title: 'Energy Savers: Tips on Saving Money and Energy at Home (PDF)',
+        topic: 'Home electronics and appliance energy use, including standby power',
+        url: 'https://www.energy.gov/sites/prod/files/2013/06/f2/energy_savers.pdf',
       },
       {
         organization: 'U.S. Energy Information Administration',
@@ -867,9 +867,9 @@ export const energyGuides: Record<string, GuideDefinition> = {
       },
       {
         organization: 'U.S. Department of Energy',
-        title: 'Estimating Appliance and Home Electronic Energy Use',
-        topic: 'Estimating energy and operating cost from power, runtime, and electricity price',
-        url: 'https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use',
+        title: 'Energy Savers: Tips on Saving Money and Energy at Home (PDF)',
+        topic: 'Home electronics and appliance energy use, including standby power',
+        url: 'https://www.energy.gov/sites/prod/files/2013/06/f2/energy_savers.pdf',
       },
       {
         organization: 'U.S. Energy Information Administration',
@@ -1543,10 +1543,10 @@ export const energyGuides: Record<string, GuideDefinition> = {
     h1Title: 'How Much Can a Smart Thermostat Save on Your Energy Bill?',
     breadcrumbLabel: 'Smart Thermostat Savings',
     description:
-      'Discover smart thermostat energy savings (ENERGY STAR: 8%–12% heating, 15% cooling), automated setbacks, geofencing detection, and ROI payback periods.',
+      'ENERGY STAR puts average smart thermostat savings at about 8% of heating and cooling costs, or $50 a year. See what that means for your bill and how long payback takes.',
     eyebrow: 'Thermostat Energy Guide',
     datePublished: '2026-07-26',
-    updatedAt: '2026-07-26',
+    updatedAt: '2026-12-22',
     category: 'Home Efficiency & Envelope',
     primaryCalculatorHref: '/electricity-bill-analyzer',
     primaryCalculatorLabel: 'Electricity Bill Analyzer',
@@ -1554,18 +1554,17 @@ export const energyGuides: Record<string, GuideDefinition> = {
       'Analyze your household electric statement to estimate heating and cooling savings from smart thermostat setbacks.',
     actionLabel: 'Analyze Your Electric Bill',
     summaryTakeaways: [
-      'According to ENERGY STAR research, certified smart thermostats save households an average of 8% to 12% on heating bills and 15% on cooling bills.',
+      'ENERGY STAR says the average home saves about 8% on heating and cooling costs, or $50 a year, with a certified smart thermostat.',
       'Saving energy relies on automated temperature setbacks (setting the thermostat 7°F to 10°F back for 8 hours daily while asleep or away).',
-      'Annual financial savings typically range from $50 to $180 depending on local utility rates, climate severity, and HVAC equipment type.',
+      'At 8%, a home that spends $1,200 a year on heating and cooling would save about $96. Homes that already use setbacks will usually save less.',
     ],
     sections: [],
     sources: [
       {
         organization: 'ENERGY STAR',
-        title: 'Smart Thermostats Energy Efficiency Specification & Savings Benchmarks',
-        topic:
-          'Independent energy savings field studies, 8%–12% heating / 15% cooling benchmarks, and occupancy detection algorithms',
-        url: 'https://www.energystar.gov/products/smart_thermostats',
+        title: 'Technical Bulletin: ENERGY STAR Certified Smart Thermostats (PDF)',
+        topic: 'Average savings of 8% on heating and cooling costs, or $50 per year',
+        url: 'https://www.energystar.gov/sites/default/files/asset/document/Technical_Bulletin_ENERGY_STAR_Smart_Thermostats_508.pdf',
       },
     ],
     relatedRoutes: [
@@ -1692,11 +1691,10 @@ export const energyGuides: Record<string, GuideDefinition> = {
     sections: [],
     sources: [
       {
-        organization: 'U.S. Department of Energy',
-        title: 'Attic Insulation Guide & Recommended R-Values by Climate Zone',
-        topic:
-          'R-value thermal resistance standards, climate zone recommendations (Zones 1–7), conductive heat transfer, and energy savings',
-        url: 'https://www.energy.gov/energysaver/insulation',
+        organization: 'ENERGY STAR',
+        title: 'Recommended Home Insulation R-Values',
+        topic: 'Recommended insulation R-values by climate zone',
+        url: 'https://www.energystar.gov/saveathome/seal_insulate/identify-problems-you-want-fix/diy-checks-inspections/insulation-r-values',
       },
       {
         organization: 'ENERGY STAR',

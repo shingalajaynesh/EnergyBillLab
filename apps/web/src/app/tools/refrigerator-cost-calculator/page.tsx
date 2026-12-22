@@ -39,7 +39,7 @@ const faqs = [
   {
     question: 'How does kitchen ambient temperature affect refrigerator bills?',
     answer:
-      'For every 10°F increase in ambient room temperature above 70°F (such as in a hot garage or during summer without AC), refrigerator energy consumption increases by roughly 20% to 25% due to higher thermal transfer through the door seals.',
+      'A warmer room, such as a hot garage or a kitchen without AC in summer, makes a refrigerator use more electricity because more heat leaks through its walls and door seals and the compressor runs longer. The size of the increase varies by model, so a plug-in watt meter is the best way to measure yours.',
   },
 ];
 
